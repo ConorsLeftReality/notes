@@ -30,6 +30,7 @@
         <ul class="list-arrow">
         <li><a href="#sec-format">Exam Format</a></li>
         <li><a href="#sec-q1">Q1 - Short Questions (40 marks)</a></li>
+        <li><a href="#sec-cloud">Cloud and Virtualisation (Q1)</a></li>
         <li><a href="#sec-os">Q2 (a) - Operating System (12 marks)</a></li>
         <li><a href="#sec-vm">Q2 (b) - Virtual Memory (8 marks)</a></li>
         <li><a href="#sec-samphire">Q2 (c) - Samphire (20 marks)</a></li>
@@ -89,11 +90,57 @@
                     <li><b>Op-code</b> - the part of an instruction saying which operation to do. More op-code bits = more instructions, more address bits = more memory reachable, but a longer instruction</li>
                     <li><b>Same mnemonic, different op-codes</b> - <code>mov al,15</code> (D0), <code>mov al,[15]</code> (D1) and <code>mov [15],al</code> (D2) are all MOV but different machine instructions, because the operand types differ</li>
                     <li><b>Stack</b> - last in, first out (LIFO). SP points to the next free spot. Samphire's stack starts at BF and grows down</li>
-                    <li><b>Cloud stack</b> (if asked) - IaaS: you manage the apps, data, runtime, middleware and O/S. PaaS: you manage the apps and data. SaaS: you manage nothing</li>
+                    <li><b>Bits need context</b> - the same bits can be a number, a character, an instruction or a colour. It depends how they're interpreted</li>
+                    <li><b>Why a 4-byte text file takes 4KB on disk</b> - disk space is handed out in blocks</li>
                 </ul>
 
-            <h3>Levels of abstraction (top to bottom)</h3>
-                <p><b>Problem-oriented language</b> &rarr; <b>Assembly language</b> &rarr; <b>Operating system machine</b> &rarr; <b>Instruction Set Architecture (ISA)</b> &rarr; <b>Microarchitecture</b> &rarr; <b>Digital logic</b>. Be able to write a sentence on each.</p>
+            <h3>Levels of abstraction (see Lectures 2 and 3)</h3>
+                <ul>
+                    <li><b>Level 5 - Problem-oriented language:</b> high-level languages for application programmers (C, Java, Python). Translated by a <b>compiler</b></li>
+                    <li><b>Level 4 - Assembly language:</b> a symbolic form of the levels below, for system programmers. Translated by an <b>assembler</b>. From here up, languages use words and abbreviations</li>
+                    <li><b>Level 3 - Operating system machine:</b> a hybrid of ISA instructions plus system calls. Adds memory organisation and running 2 or more programs at once</li>
+                    <li><b>Level 2 - ISA:</b> the machine code instructions, defined in the manufacturer's manual. Either run directly by the hardware or interpreted by level 1</li>
+                    <li><b>Level 1 - Microarchitecture:</b> registers, ALU, control unit and the data path, built from level 0</li>
+                    <li><b>Level 0 - Digital logic:</b> gates (AND, OR, NAND, NOR, XOR, NOT) working on 1s and 0s (5V and 0V)</li>
+                </ul>
+                <p><b>System software</b> is the layers that translate high-level operations into simple instructions: the <b>OS</b>, <b>compilers</b>, <b>assemblers</b> and <b>loaders</b> (which put code into memory).</p>
+
+            <h3>Inside the CPU (Lecture 3)</h3>
+                <ul>
+                    <li><b>Control unit (CU)</b> - fetches an instruction, inspects it, sets up the data path and starts the data flowing</li>
+                    <li><b>ALU</b> - arithmetic (+ - &times; &divide;) and logic (AND, OR, NOT, shift, rotate)</li>
+                    <li><b>Registers</b> - hold a small amount of data inside the CPU. Data registers hold operands and results, control registers hold control info</li>
+                    <li><b>Data path</b> - picks 1 or 2 registers, sends them through the ALU and stores the result in a register</li>
+                    <li><b>Buses</b> - the data bus carries data, the instruction bus carries instructions, the control bus carries control signals</li>
+                    <li>The CPU runs the <b>fetch, decode, execute</b> cycle</li>
+                </ul>
+                <p><b>Samphire's registers:</b> AL, BL, CL and DL are general purpose (8 bits, 0-255 or -128 to 127). <b>IP</b> holds the address of the current instruction. <b>SR</b> holds the flags (<b>Z</b>ero, <b>S</b>ign, <b>O</b>verflow, <b>I</b>nterrupt). <b>SP</b> points to the next free stack location.</p>
+
+            <h3>The 8 great ideas in computer architecture (Lecture 4)</h3>
+                <ol>
+                    <li><b>Moore's law</b> - integrated circuit resources double every 18-24 months</li>
+                    <li><b>Abstraction</b> to simplify design - gives modularity, portability, scalability and standardisation</li>
+                    <li><b>Make the common case fast</b> (Amdahl's law), e.g. <code>inc</code> instead of <code>add al, 01</code></li>
+                    <li><b>Performance via parallelism</b> - run tasks at the same time</li>
+                    <li><b>Performance via pipelining</b> - like an assembly line or a bucket brigade. Only as fast as the slowest stage</li>
+                    <li><b>Performance via prediction</b> - guess and start working early, if a wrong guess is cheap to fix</li>
+                    <li><b>Dependability via redundancy</b> - spare components take over or detect failures</li>
+                    <li><b>Hierarchy of memories</b> - capacity, speed, cost: pick 2</li>
+                </ol>
+
+            <h3>Memory extras (Lecture 8)</h3>
+                <ul>
+                    <li>We want memory to be <b>fast, reliable, durable and inexpensive</b></li>
+                    <li>The ideal memory has zero access time, infinite capacity, zero cost and infinite bandwidth. But <b>bigger means slower</b> and <b>more bandwidth means more cost</b></li>
+                    <li>Memory becomes a bottleneck if data can't arrive as fast as the CPU processes it</li>
+                </ul>
+
+            <h3>Why program in assembly? (Lecture 10)</h3>
+                <ul>
+                    <li><b>Performance</b> - smaller and faster code, for embedded and real-time systems like flight control</li>
+                    <li><b>Access to the machine</b> - things like interrupt handlers and device controllers need full hardware access</li>
+                    <li>The downside: it only runs on one family of machines</li>
+                </ul>
 
             <h3>Different RAM (see <a href="../week_4/7_october_2026.html">Lecture 8</a>)</h3>
                 <div class="table-wrap">
@@ -180,6 +227,53 @@ add 1           1101 0011  = D3
 check: MSB is 1 so it's negative,
 -128 + 64 + 16 + 2 + 1 = -45</code></pre>
                 </div>
+
+    </section>
+
+    <section class="note-section" id="sec-cloud">
+
+        <h2>Cloud and Virtualisation</h2>
+            <p>This was taught in <a href="../week_11/23_november_2026_cloud.html">Lecture 20</a>, and the 2022/23 paper asked for the NIST definition. It isn't listed in the Q2 breakdown, so expect it in Q1.</p>
+
+            <aside class="callout definition">
+                <span class="callout-title">NIST definition of cloud computing</span>
+                <p>"A model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g. networks, servers, storage, applications and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction."</p>
+                <p>Short version: on-demand network access to a shared pool of resources that can be handed out and released quickly, with very little management.</p>
+            </aside>
+
+            <h3>5 essential characteristics</h3>
+                <ol>
+                    <li><b>On-demand self-service</b> - get resources yourself, without asking a person</li>
+                    <li><b>Broad network access</b> - use it over the network from any device</li>
+                    <li><b>Resource pooling</b> - the provider's resources are shared between many customers</li>
+                    <li><b>Rapid elasticity</b> - scale up and down quickly</li>
+                    <li><b>Measured service</b> - usage is metered, so you pay for what you use</li>
+                </ol>
+
+            <h3>3 service models</h3>
+                <p>Stack: 1 Applications, 2 Data, 3 Runtime, 4 Middleware, 5 O/S, 6 Virtualization, 7 Servers, 8 Storage, 9 Networking</p>
+                <ul>
+                    <li><b>IaaS:</b> you manage 1-5. Raw VMs, storage and networks, e.g. run your own OS</li>
+                    <li><b>PaaS:</b> you manage 1-2. Deploy your own app on their platform</li>
+                    <li><b>SaaS:</b> you manage nothing. Just use the app, e.g. Gmail</li>
+                </ul>
+
+            <h3>4 deployment models</h3>
+                <ul>
+                    <li><b>Private</b> - one organisation only</li>
+                    <li><b>Community</b> - shared by organisations with the same concerns</li>
+                    <li><b>Public</b> - open to anyone</li>
+                    <li><b>Hybrid</b> - 2 or more joined together, e.g. bursting from private to public when busy</li>
+                </ul>
+
+            <h3>Hardware virtualisation</h3>
+                <ul>
+                    <li><b>Host</b> - the physical server</li>
+                    <li><b>Hypervisor</b> - software that creates and runs the VMs and keeps them isolated</li>
+                    <li><b>Virtual machine (guest)</b> - a software copy of a whole computer, with its own OS</li>
+                    <li><b>Pros:</b> cheaper (less space and power), easier backup and management, VMs can be moved between servers to spread the load</li>
+                    <li><b>Cons:</b> needs decent hardware, security (the provider controls your data), availability (the provider can go down)</li>
+                </ul>
 
     </section>
 
