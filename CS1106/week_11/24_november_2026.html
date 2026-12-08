@@ -53,6 +53,12 @@
                 <p>Y is functionally dependent on X (<b>X &rarr; Y</b>) if whenever two rows agree on X, they're guaranteed to agree on Y too</p>
             </aside>
 
+            <aside class="callout definition">
+                <span class="callout-title">Transitive Dependency</span>
+                <p>A non-key column depends on the primary key <b>only through another non-key column</b>: if <b>X &rarr; Y</b> and <b>Y &rarr; Z</b> (and Y isn't a key), then X &rarr; Z is transitive</p>
+                <p>E.G. MovieID &rarr; Director &rarr; Director Country. The country is a fact about the director, not the movie, so 3NF moves it into its own Directors table</p>
+            </aside>
+
     </section>
 
     <section class="note-section" id="sec-example">
