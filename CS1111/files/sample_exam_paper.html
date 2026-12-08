@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CS1111 - Sample Exam Paper</title>
+
+    <link rel="stylesheet" href="../../win95.css">
+    <link rel="stylesheet" href="../../notes.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#c0c0c0">
+</head>
+
+<body class="win95-desktop">
+
+<div class="window notepad">
+
+    <div class="title-bar">
+    <div class="title-bar-text">CS1111 - Sample Exam Paper - Notepad</div>
+    </div>
+
+    <div class="notepad-body">
+
+    <h1>CS1111 - Sample Exam Paper</h1>
+    <p class="note-meta">Practice &middot; CS1111 &middot; Made-up paper in the Winter 2026 layout, NOT an official paper &middot; See the <a href="winter_exam_revision.html">Winter Exam Revision</a></p>
+
+
+    <fieldset>
+        <legend>Contents</legend>
+        <ul class="list-arrow">
+        <li><a href="#sec-rules">Instructions</a></li>
+        <li><a href="#sec-q1">Question 1 (40 marks)</a></li>
+        <li><a href="#sec-q2a">Question 2 (a) - Operating System (12 marks)</a></li>
+        <li><a href="#sec-q2b">Question 2 (b) - Virtual Memory (8 marks)</a></li>
+        <li><a href="#sec-q2c">Question 2 (c) - Samphire (20 marks)</a></li>
+
+        <!--
+        <li><a href="#sec-id">SECTION_NAME</a></li>
+        -->
+
+        </ul>
+    </fieldset>
+
+
+    <section class="note-section" id="sec-rules">
+
+        <h2>Instructions</h2>
+            <ul>
+                <li><b>90 minutes. 80 marks. Answer ALL questions.</b></li>
+                <li>Non-programmable calculators allowed. <b>No Samphire code sheet</b></li>
+                <li>Show your workings</li>
+                <li>Aim for about 40 minutes on Q1 and 50 minutes on Q2</li>
+            </ul>
+
+            <aside class="callout">
+                <span class="callout-title">How to use this</span>
+                <p>Set a 90 minute timer and write your answers on paper first. Then click <b>Answer</b> under each part to mark yourself.</p>
+            </aside>
+
+    </section>
+
+    <section class="note-section" id="sec-q1">
+
+        <h2>Question 1 (40 marks)</h2>
+
+            <p><b>(a)</b> What do we mean by <b>locality of reference</b>? Name its two types. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Items close together tend to be accessed many times in a short period. <b>Temporal</b>: the same data is used again soon. <b>Spatial</b>: nearby addresses are used soon. Caches exploit both.</p>
+            </details>
+
+            <p><b>(b)</b> Compare DRAM and SRAM. Which is used for cache, and why? <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>DRAM stores a bit as charge on a capacitor (1 capacitor, 1 transistor). The charge leaks, so it must be refreshed. It's cheap and dense, so it's used for main memory. SRAM uses cross-coupled inverters (6 transistors) and needs no refresh. It's faster but more expensive, so it's used for <b>cache</b>, where speed matters and the size is small.</p>
+            </details>
+
+            <p><b>(c)</b> Give the <b>even</b> parity bit for <code>10110110</code> and the <b>odd</b> parity bit for <code>01110000</code>. Show your working. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>10110110 has five 1s. That's odd, so the even parity bit is <b>1</b>.</p>
+                <p>01110000 has three 1s. That's already odd, so the odd parity bit is <b>0</b>.</p>
+            </details>
+
+            <p><b>(d)</b> Give two limitations of parity checking. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>It can detect an error but can't tell which bit is wrong, so it can't correct it. If two bits flip, the parity still looks right, so the error goes unnoticed. (ECC fixes both.)</p>
+            </details>
+
+            <p><b>(e)</b> The 32-bit number <code>3A91C27E</code> is stored at addresses 200 to 203. Show the contents of each address in <b>big endian</b> and <b>little endian</b>. <b>(4 marks)</b></p>
+            <details><summary>Answer</summary>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th></th><th>200</th><th>201</th><th>202</th><th>203</th></tr></thead>
+                        <tr><td>Big endian</td><td>3A</td><td>91</td><td>C2</td><td>7E</td></tr>
+                        <tr><td>Little endian</td><td>7E</td><td>C2</td><td>91</td><td>3A</td></tr>
+                    </table>
+                </div>
+                <p>Big endian puts the most significant byte at the lowest address. Little endian puts the least significant byte there.</p>
+            </details>
+
+            <p><b>(f)</b> Convert 203 (decimal) to binary and hexadecimal. Show your steps. <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <div class="code-block">
+                    <div class="code-title">203_to_binary.txt</div>
+                    <pre><code>203 / 2 = 101 r 1
+101 / 2 =  50 r 1
+ 50 / 2 =  25 r 0
+ 25 / 2 =  12 r 1
+ 12 / 2 =   6 r 0
+  6 / 2 =   3 r 0
+  3 / 2 =   1 r 1
+  1 / 2 =   0 r 1
+read upwards: 1100 1011
+groups of 4:  1100 = C, 1011 = B  -&gt;  CB
+check: 128 + 64 + 8 + 2 + 1 = 203</code></pre>
+                </div>
+            </details>
+
+            <p><b>(g)</b> Represent -58 as an 8-bit two's complement number, in binary and hex. <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <div class="code-block">
+                    <div class="code-title">minus_58.txt</div>
+                    <pre><code>58 in binary    0011 1010
+flip every bit  1100 0101
+add 1           1100 0110  = C6
+check: -128 + 64 + 4 + 2 = -58</code></pre>
+                </div>
+            </details>
+
+            <p><b>(h)</b> How many address bits are needed for 256MB of byte-addressable memory? How many bytes can a 16-bit address reach? <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>256MB = 2<sup>8</sup> &times; 2<sup>20</sup> = 2<sup>28</sup>, so <b>28 bits</b>. A 16-bit address reaches 2<sup>16</sup> = <b>65,536 bytes (64KB)</b>.</p>
+            </details>
+
+            <p><b>(i)</b> Which of these hex addresses are correctly aligned for a 4-byte word: <code>1C</code>, <code>2A</code>, <code>40</code>? Explain. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>An aligned address is a multiple of 4, so its last 2 bits are 00. <b>1C</b> = 0001 1100 (28), aligned. <b>2A</b> = 0010 1010 (42), <b>not</b> aligned. <b>40</b> = 0100 0000 (64), aligned.</p>
+            </details>
+
+            <p><b>(j)</b> Name four addressing modes and give a Samphire example of each. <b>(4 marks)</b></p>
+            <details><summary>Answer</summary>
+                <ul>
+                    <li><b>Immediate</b>: <code>mov al, 15</code>. The value is in the instruction</li>
+                    <li><b>Register</b>: <code>add al, bl</code>. The value is in a register</li>
+                    <li><b>Direct</b>: <code>mov al, [15]</code>. The value is at the address given</li>
+                    <li><b>Register indirect</b>: <code>mov al, [bl]</code>. The value is at the address held in BL</li>
+                </ul>
+            </details>
+
+            <p><b>(k)</b> <code>mov al, 15</code> and <code>mov al, [15]</code> use the same mnemonic. Why do they need different op-codes? <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>The operands are different types. The first puts the number 15 in AL (immediate). The second reads memory address 15 (direct). The CPU has to do different things for each, so the op-code must tell it which (D0 vs D1).</p>
+            </details>
+
+            <p><b>(l)</b> Name the six levels of the abstract machine hierarchy, from top to bottom. <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Problem-oriented language (5), assembly language (4), operating system machine (3), instruction set architecture (2), microarchitecture (1), digital logic (0). Half a mark each.</p>
+            </details>
+
+            <p><b>(m)</b> What do we mean by an <b>assembler directive</b>? Give two examples. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>An instruction to the assembler that isn't translated into a machine instruction. For example <code>org 50</code> (put the following code at address 50) and <code>db 05</code> (put the byte 05 in memory). Labels and <code>end</code> also count.</p>
+            </details>
+
+            <p><b>(n)</b> Explain "make the common case fast" (Amdahl's law) with a Samphire example. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Speeding up what happens most often improves performance more than optimising rare cases. Adding 1 is very common, so Samphire has <code>inc al</code>. It's shorter than <code>add al, 01</code> and has its own hardware support.</p>
+            </details>
+
+            <p><b>(o)</b> Give the NIST definition of cloud computing. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>A model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (networks, servers, storage, applications, services) that can be rapidly provisioned and released with minimal management effort or service provider interaction.</p>
+            </details>
+
+            <p><b>(p)</b> What is a <b>hypervisor</b>? In IaaS, which layers does the customer manage? <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>A hypervisor is software that creates and runs virtual machines on a physical host and keeps them isolated from each other. In IaaS the customer manages the applications, data, runtime, middleware and O/S. The provider manages virtualisation, servers, storage and networking.</p>
+            </details>
+
+    </section>
+
+    <section class="note-section" id="sec-q2a">
+
+        <h2>Question 2 (a) - Operating System (12 marks)</h2>
+
+            <p><b>(i)</b> What is the Operating System Machine (OSM) level? How do system calls differ from ISA-level instructions? <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>The OSM level sits on top of the ISA. It has nearly all the ISA instructions plus new ones called <b>system calls</b>, which run predefined OS services, e.g. reading from a file. System calls are <b>interpreted</b>: the OS carries them out step by step. ISA instructions are carried out <b>directly</b> by the microarchitecture, without the OS.</p>
+            </details>
+
+            <p><b>(ii)</b> List the six categories of tasks an operating system performs. <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Processor management, memory management, device management, storage management, application interface, user interface.</p>
+            </details>
+
+            <p><b>(iii)</b> Explain how a multi-tasking OS switches between processes. List four things kept in a Process Control Block. <b>(4 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>The OS gives each process a number of CPU cycles. When they run out, it halts the process and saves its registers, stacks and queues to memory. It then loads the next waiting process's registers, stacks and queues and starts it. This is a <b>context switch</b>, done thousands of times a second.</p>
+                <p>PCB (any 4): process ID, pointers to the program and its data, register contents, flag states, memory upper and lower bounds, list of open files, priority, status of its I/O devices.</p>
+            </details>
+
+            <p><b>(iv)</b> What is thrashing, and how do threads help reduce it? <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Too many processes are running, so most CPU cycles go on context switching and little real work gets done. Threads do the CPU work of a process without needing a full PCB, so switching between them costs much less.</p>
+            </details>
+
+    </section>
+
+    <section class="note-section" id="sec-q2b">
+
+        <h2>Question 2 (b) - Virtual Memory (8 marks)</h2>
+
+            <p><b>(i)</b> What is a page fault, and what does the OS do when one happens? <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>The program refers to an address on a page that isn't in main memory. The OS reads the page in from disk, puts its new frame in the page table and reruns the instruction that caused the fault.</p>
+            </details>
+
+            <p><b>(ii)</b> Explain demand paging and the working set. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>Demand paging</b>: a page is only loaded when it's asked for, not in advance. The <b>working set</b> is the pages used by the most recent memory references. It changes slowly, so it can be preloaded when a program restarts.</p>
+            </details>
+
+            <p><b>(iii)</b> A machine has 32-bit virtual addresses, 8KB pages and 64KB of physical memory. How many bits are in the page offset, the virtual page number and the page frame number? <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <ul>
+                    <li>8KB = 2<sup>13</sup>, so the <b>offset is 13 bits</b></li>
+                    <li>Virtual page number = 32 - 13 = <b>19 bits</b></li>
+                    <li>64KB = 2<sup>16</sup>, so the physical address is 16 bits. Frame number = 16 - 13 = <b>3 bits</b> (8 frames)</li>
+                </ul>
+            </details>
+
+            <p><b>(iv)</b> Compare the LRU and FIFO page replacement algorithms. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>LRU</b> evicts the page used least recently, since it's probably not in the working set any more. <b>FIFO</b> evicts the page that has been in memory longest, even if it's used all the time, so it can throw out a busy page.</p>
+            </details>
+
+    </section>
+
+    <section class="note-section" id="sec-q2c">
+
+        <h2>Question 2 (c) - Samphire (20 marks)</h2>
+
+            <p>You are building a <b>countdown timer</b>. The user types a 2-digit number on the keyboard. The program shows it on the VDU and counts down to 00 with a delay between each step. While counting, the traffic lights show red-green (<code>84</code>). When it reaches 00, they switch to green-red (<code>30</code>). Then it starts again.</p>
+
+            <h3>Part 1 - Subroutines (10 marks)</h3>
+
+            <p><b>(i)</b> Write a subroutine at address <code>50</code> that reads two digit characters from the keyboard (tens, then units) and returns the number in <b>AL</b>. BL must be unchanged after the call. <b>(4 marks)</b></p>
+            <details><summary>Answer</summary>
+                <div class="code-block">
+                    <div class="code-title">read_number.asm</div>
+                    <pre><code>org 50         ; READNUM: returns the number in al
+  push bl        ; save bl
+  in 00          ; tens character
+  sub al, 30     ; ASCII to number
+  mul al, 0a     ; tens * 10
+  push al
+  pop bl         ; bl = tens * 10
+  in 00          ; units character
+  sub al, 30
+  add al, bl     ; al = tens * 10 + units
+  pop bl         ; restore bl
+  ret</code></pre>
+                </div>
+            </details>
+
+            <p><b>(ii)</b> Write a subroutine at address <code>70</code> that shows the number in <b>AL</b> as two digits at <code>C0</code> (tens) and <code>C1</code> (units). AL and BL must be unchanged after the call. <b>(4 marks)</b></p>
+            <details><summary>Answer</summary>
+                <div class="code-block">
+                    <div class="code-title">show_number.asm</div>
+                    <pre><code>org 70         ; SHOWNUM: displays al at c0 and c1
+  push al        ; save al and bl
+  push bl
+  push al
+  pop bl         ; bl = copy of the number
+  div al, 0a     ; al = tens
+  add al, 30     ; to ASCII
+  mov [c0], al
+  mod bl, 0a     ; bl = units
+  add bl, 30
+  mov [c1], bl
+  pop bl         ; restore in reverse order
+  pop al
+  ret</code></pre>
+                </div>
+            </details>
+
+            <p><b>(iii)</b> Write a delay subroutine at address <code>90</code>. It must leave every register unchanged. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <div class="code-block">
+                    <div class="code-title">delay.asm</div>
+                    <pre><code>org 90         ; DELAY
+  push bl
+  mov bl, 0
+wait:
+  inc bl
+  jnz wait       ; count up until bl overflows back to 0
+  pop bl
+  ret</code></pre>
+                </div>
+            </details>
+
+            <h3>Part 2 - The main program (10 marks)</h3>
+            <p>Write the main program, starting at address 00, using your subroutines. Keep the count in <b>CL</b>.</p>
+
+            <p><b>(i)</b> Set the traffic lights to red-green. <b>(1 mark)</b></p>
+            <p><b>(ii)</b> Read the starting number and store it in CL. <b>(2 marks)</b></p>
+            <p><b>(iii)</b> Show the current count on the VDU. <b>(1 mark)</b></p>
+            <p><b>(iv)</b> Wait for one delay. <b>(1 mark)</b></p>
+            <p><b>(v)</b> Take 1 from the count and repeat (iii) to (v) until it reaches 0. <b>(2 marks)</b></p>
+            <p><b>(vi)</b> Show 00, switch the lights to green-red, and start again. <b>(1 mark)</b></p>
+            <p><b>(vii)</b> Why must the subroutines push and pop the registers they use? <b>(1 mark)</b></p>
+            <p><b>(viii)</b> What would go wrong if a subroutine had a <code>push</code> without a matching <code>pop</code> before <code>ret</code>? <b>(1 mark)</b></p>
+
+            <details><summary>Answer</summary>
+                <div class="code-block">
+                    <div class="code-title">countdown_main.asm</div>
+                    <pre><code>start:
+  mov al, 84     ; (i) red-green
+  out 01
+  call 50        ; (ii) al = starting number
+  push al
+  pop cl         ; cl = count (no mov cl, al in Samphire)
+countdown:
+  push cl
+  pop al
+  call 70        ; (iii) show the count
+  call 90        ; (iv) delay
+  dec cl         ; (v) count - 1
+  jnz countdown  ;     repeat until 0
+  push cl        ; (vi) cl is 0, so show 00
+  pop al
+  call 70
+  mov al, 30     ;      green-red
+  out 01
+  jmp start      ;      start again
+
+; ... subroutines at 50, 70 and 90 from Part 1 ...
+
+end</code></pre>
+                </div>
+                <p><b>(vii)</b> The main program keeps values in registers (the count in CL, the number in AL). If a subroutine changed them without restoring them, the main program would carry on with the wrong values.</p>
+                <p><b>(viii)</b> <code>call</code> pushes the return address onto the stack, and <code>ret</code> pops it into IP. An extra value left on the stack would be popped as the "return address" instead, so the program would jump somewhere random.</p>
+            </details>
+
+            <aside class="callout">
+                <span class="callout-title">Check your answer</span>
+                <p>Paste it into the <a href="https://exuanbo.xyz/assembler-simulator/">online Samphire simulator</a> (linked on Canvas) and step through it. The main program finishes around address 24 and each subroutine fits before the next <code>org</code>, so nothing overlaps. If you type 00 the count wraps to FF and runs 255 times. A full answer could check for that first.</p>
+            </aside>
+
+    </section>
+
+    <!-- SECTION TEMPLATE -->
+    <!--
+
+    <section class="note-section" id="sec-id">
+
+        <h2>INTRODUCTION_SECTION</h2>
+            <p>ENTER_TEXT_HERE</p>
+
+    </section>
+
+    -->
+
+    <!-- INFO BUBBLE TEMPLATE -->
+    <!--
+
+    <aside class="callout">
+        <span class="callout-title">BUBBLE_TITLE</span>
+        <p></p>
+    </aside>
+
+    -->
+
+    <!-- CODE BLOCK TEMPLATE -->
+    <!--
+
+    <div class="code-block">
+        <div class="code-title">example_arithmetic_operation.sql</div>
+        <pre><code> WRITE_CODE_HERE
+
+        </code></pre>
+    </div>
+
+    -->
+
+    <!-- IMAGE BLOCK TEMPLATE -->
+    <!--
+
+    <figure class="note-image">
+        <img alt="ALTERNATIVE_TEXT_HERE" width="320"
+            src="FILEPATH_HERE">
+        <figcaption>CAPTION_HERE</figcaption>
+    </figure>
+
+    -->
+
+    </div>
+
+    <div class="status-bar">
+    <p class="status-bar-field">CS1111 - Sample Exam Paper</p>
+    <p class="status-bar-field">15 December 2026</p>
+    </div>
+</div>
+
+<!-- Taskbar -->
+<div class="taskbar">
+    <a class="start-button" href="../../index.html">Start</a>
+    <div class="taskbar-divider"></div>
+
+    <ul class="taskbar-nav">
+    <li><a class="taskbar-item" href="../cs1111_index.html">Back to CS1111 Home</a></li>
+    </ul>
+</div>
+
+</body>
+</html>
