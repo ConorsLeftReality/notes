@@ -22,16 +22,23 @@
     <div class="notepad-body">
 
     <h1>MA1001 - Winter Exam Revision</h1>
-    <p class="note-meta">Revision &middot; MA1001 &middot; Based on the Winter 2023, 2024 and 2025 papers</p>
+    <p class="note-meta">Revision &middot; MA1001 &middot; Based on the Winter 2026 practice final and the Canvas announcements</p>
 
 
     <fieldset>
         <legend>Contents</legend>
         <ul class="list-arrow">
         <li><a href="#sec-format">Exam Format</a></li>
-        <li><a href="#sec-papers">Past Papers</a></li>
-        <li><a href="#sec-q1-q3">Q1 to Q3</a></li>
-        <li><a href="#sec-q4-q6">Q4 to Q6</a></li>
+        <li><a href="#sec-papers">Practice Papers</a></li>
+        <li><a href="#sec-continuity">Continuity and Corners</a></li>
+        <li><a href="#sec-graphs">Graphs and Transformations</a></li>
+        <li><a href="#sec-logs">Logs and Powers</a></li>
+        <li><a href="#sec-diff">Differentiation</a></li>
+        <li><a href="#sec-tangents">Tangent Lines</a></li>
+        <li><a href="#sec-max">Increasing, Decreasing and Max/Min</a></li>
+        <li><a href="#sec-rates">Related Rates</a></li>
+        <li><a href="#sec-de">Differential Equations</a></li>
+        <li><a href="#sec-other">Could Still Come Up</a></li>
 
         <!--
         <li><a href="#sec-id">SECTION_NAME</a></li>
@@ -44,80 +51,200 @@
     <section class="note-section" id="sec-format">
 
         <h2>Exam Format</h2>
-            <p><b>1.5 hours, answer ALL 6 questions</b> (10 marks each in 2025). <b>No calculators.</b> A formula sheet (derivatives, integrals, trig) is given at the back.</p>
-            
+            <p>The final has the <b>same structure as the practice final</b> (Canvas, 23 November) and covers <b>all</b> the material in the module.</p>
+            <ul>
+                <li><b>18 multiple choice questions</b> in the practice final, 5 choices each. (e) is always "None of the above"</li>
+                <li><b>+4</b> for a right answer, <b>&minus;1</b> for a wrong one, <b>0</b> for a blank. 72 marks in total</li>
+                <li><b>1.5 hours</b> plus 15 minutes reading time, so about <b>5 minutes per question</b></li>
+                <li><b>Non-programmable calculator allowed</b></li>
+                <li>Formula tables are at the back (derivatives, integrals, trig, areas and volumes). <b>No log rules</b></li>
+                <li>Bring several sharpened <b>HB pencils</b> and an eraser. No pen</li>
+                <li><b>Workings get no marks</b>, only the boxes you fill in. Fill in your student number boxes too</li>
+            </ul>
+
             <aside class="callout">
-                <span class="callout-title">The same 6 questions every year</span>
-                <p>2023, 2024 and 2025 all had the exact same 6 types of question in the same order. Practise these 6 and you've practised the exam.</p>
+                <span class="callout-title">Should I guess?</span>
+                <p>A blind guess is worth 0 on average. If you can rule out <b>even one</b> option, guessing is worth it on average. Plugging the options back into the question is often the quickest way to do that.</p>
             </aside>
-            <ol>
-                <li>Piecewise function: values, increasing/decreasing, sketch it, sketch a transformed version</li>
-                <li>Solve a log equation</li>
-                <li>Equation of a tangent line</li>
-                <li>Related rates</li>
-                <li>Critical points, increasing/decreasing, sketch</li>
-                <li>Which function satisfies this differential equation?</li>
-            </ol>
+
+            <h3>What each practice question was about</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Topic</th><th>Questions</th></tr></thead>
+                    <tr><td><a href="#sec-continuity">Continuity and corners</a></td><td>1, 8</td></tr>
+                    <tr><td><a href="#sec-graphs">Graphs and transformations</a></td><td>3, 4</td></tr>
+                    <tr><td><a href="#sec-logs">Logs and powers</a></td><td>5, 17</td></tr>
+                    <tr><td><a href="#sec-diff">Differentiation</a> (implicit, inverse, chain, log)</td><td>7, 11, 12, 18</td></tr>
+                    <tr><td><a href="#sec-tangents">Tangent lines</a></td><td>6, 10</td></tr>
+                    <tr><td><a href="#sec-max">Increasing, decreasing and max/min</a></td><td>2, 15, 16</td></tr>
+                    <tr><td><a href="#sec-rates">Related rates</a></td><td>13, 14</td></tr>
+                    <tr><td><a href="#sec-de">Differential equations</a></td><td>9</td></tr>
+                </table>
+            </div>
             <p>See the <a href="https://claude.ai/artifact/XRTfX421EV9iZq4aiqbiQs">MA1001 Revision Deck</a> and <a href="../week_7/26_october_2026.html">Study Sesh 1</a></p>
 
     </section>
 
     <section class="note-section" id="sec-papers">
 
-        <h2>Past Papers</h2>
-            <p>From UCC's <a href="https://uccireland.sharepoint.com/sites/PastExamPapers">Past Exam Papers</a> site (needs your UCC login)</p>
+        <h2>Practice Papers</h2>
+            <h3>Same format as the exam (do these first)</h3>
             <ul>
-                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/Mathematics/MA1001Winter2025_26.pdf">Winter 2025/26</a></li>
-                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/Mathematics/MA1001Winter2024_25.pdf">Winter 2024/25</a></li>
-                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/Mathematics/MA1001Winter2023_24.pdf">Winter 2023/24</a></li>
-                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/Mathematics/MA1001Winter2022_23.pdf">Winter 2022/23</a> (not used for these notes, so good for a timed practice run)</li>
+                <li><a href="https://ucc.instructure.com/courses/98848/files/11070032?wrap=1">Practice final</a> and its <a href="https://ucc.instructure.com/courses/98848/files/11070033?wrap=1">brief solutions</a>. Do it timed. The examples on this page use different numbers, so they won't spoil it</li>
+                <li><a href="https://ucc.instructure.com/courses/98848/files/10879248?wrap=1">Practice midterm</a> and its <a href="https://ucc.instructure.com/courses/98848/files/10879249?wrap=1">complete solutions</a> (12 questions)</li>
             </ul>
 
-            <h3>Practice on Canvas</h3>
+            <h3>More practice on Canvas</h3>
             <ul>
                 <li><a href="https://ucc.instructure.com/courses/98848/modules/items/2975215">Practice Quiz 1</a>, <a href="https://ucc.instructure.com/courses/98848/modules/items/2975216">2</a>, <a href="https://ucc.instructure.com/courses/98848/modules/items/2975217">3</a> and <a href="https://ucc.instructure.com/courses/98848/modules/items/2975218">4</a></li>
                 <li><a href="https://ucc.instructure.com/courses/98848/modules/items/2975219">Practice term test 1</a></li>
             </ul>
 
+            <h3>Past papers (OLD format)</h3>
+            <p>These are written papers with no calculators, so <b>don't copy their layout</b>. Use them for extra practice on a topic. From UCC's <a href="https://uccireland.sharepoint.com/sites/PastExamPapers">Past Exam Papers</a> site (needs your UCC login)</p>
+            <ul>
+                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/Mathematics/MA1001Winter2025_26.pdf">Winter 2025/26</a>, <a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/Mathematics/MA1001Winter2024_25.pdf">2024/25</a> and <a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/Mathematics/MA1001Winter2023_24.pdf">2023/24</a> - piecewise functions, logs, tangents, related rates, sketching, differential equations</li>
+                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/Mathematics/MA1001Winter2022_23.pdf">Winter 2022/23</a> - differentiation rules, implicit differentiation, max/min, volume of a sphere</li>
+            </ul>
+
     </section>
 
-    <section class="note-section" id="sec-q1-q3">
+    <section class="note-section" id="sec-continuity">
 
-        <h2>Q1 to Q3</h2>
-            <h3>Q1 - Piecewise functions</h3>
-                <p>To get f(a), find which piece's range a falls into (watch &lt; vs &le;). Decreasing on an interval = derivative of that piece is negative there.</p>
-                <p><b>g(x) = f(&minus;x) + c</b>: reflect the graph in the <b>y-axis</b>, then shift it <b>up by c</b>.</p>
-                <p>E.G. (2024) f = x&sup2; for x &lt; &minus;1, 0 for &minus;1 &le; x &lt; 1, ln x for x &ge; 1. So f(&minus;1) = 0, f(1) = ln 1 = 0, and on (&minus;&infin;, &minus;1), f' = 2x &lt; 0, so it's decreasing.</p>
-            <h3>Q2 - Log equations</h3>
+        <h2>Continuity and Corners</h2>
+            <h3>Find k so that f is continuous</h3>
+                <p>The two pieces have to meet. Put the join's x value into <b>both</b> pieces and set them equal.</p>
+                <p>E.G. f = x&sup2; + k for x &lt; 2, 5x &minus; 3 for x &ge; 2. At x = 2: 4 + k = 7, so <b>k = 3</b></p>
+            <h3>Continuous but not differentiable</h3>
+                <p>That's a <b>corner</b>. |stuff| has no breaks if the stuff has none, but it has a corner where the stuff <b>crosses 0</b> and changes sign.</p>
+                <p>E.G. |x&sup2; &minus; 9|: x&sup2; &minus; 9 changes sign at <b>x = 3 and x = &minus;3</b>, so those are the corners. At x = 0 it's smooth.</p>
+
+    </section>
+
+    <section class="note-section" id="sec-graphs">
+
+        <h2>Graphs and Transformations</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Change</th><th>What it does to the graph</th></tr></thead>
+                    <tr><td>f(x) + c</td><td>Up by c</td></tr>
+                    <tr><td>f(x + c)</td><td><b>Left</b> by c (the opposite of what you'd expect)</td></tr>
+                    <tr><td>f(x &minus; c)</td><td>Right by c</td></tr>
+                    <tr><td>&minus;f(x)</td><td>Flip upside down (in the x-axis)</td></tr>
+                    <tr><td>f(&minus;x)</td><td>Flip left to right (in the y-axis)</td></tr>
+                </table>
+            </div>
+            <p>Find the <b>vertex</b> and which way it opens, then rule out the options that don't match.</p>
+            <p>E.G. y = |x + 2| &minus; 3 is a V with its vertex at <b>(&minus;2, &minus;3)</b></p>
+            <p>E.G. f = x&sup2;, g(x) = &minus;f(x &minus; 3) + 2 = &minus;(x &minus; 3)&sup2; + 2. Opens <b>downwards</b>, vertex <b>(3, 2)</b></p>
+
+    </section>
+
+    <section class="note-section" id="sec-logs">
+
+        <h2>Logs and Powers</h2>
+            <h3>Log equations</h3>
                 <p>Get all the logs on one side, combine with log a + log b = log(ab) or log a &minus; log b = log(a/b), then log<sub>2</sub>(stuff) = 3 means stuff = 2<sup>3</sup> = 8.</p>
-                <p><b>Always check the answers in the original equation</b> - you can't take the log of a negative number, so usually one answer gets thrown out.</p>
-                <p>E.G. (2024) log<sub>2</sub>(x+1) = 3 &minus; log<sub>2</sub>(x&minus;1) &rarr; (x+1)(x&minus;1) = 8 &rarr; x&sup2; = 9 &rarr; x = 3 (x = &minus;3 is out)</p>
-                <p>E.G. (2025) log<sub>2</sub>(x&sup2;&minus;6x) = 3 + log<sub>2</sub>(1&minus;x) &rarr; x&sup2;&minus;6x = 8(1&minus;x) &rarr; x&sup2;+2x&minus;8 = 0 &rarr; x = 2 or &minus;4. Need 1&minus;x &gt; 0, so <b>x = &minus;4</b></p>
-            <h3>Q3 - Tangent lines</h3>
-                <p>Point: y<sub>0</sub> = f(a). Slope: m = f'(a) (it's always a <b>chain rule</b> one). Line: y &minus; y<sub>0</sub> = m(x &minus; a).</p>
-                <p>E.G. (2024) y = e<sup>sin x</sup> at x = &pi;: y = e<sup>0</sup> = 1, y' = cos x &middot; e<sup>sin x</sup> = &minus;1, so <b>y = &minus;x + &pi; + 1</b></p>
+                <p><b>Always check the answer in the original equation</b>, because you can't take the log of 0 or a negative number. You can also just test each option.</p>
+                <p>E.G. log<sub>2</sub>(x+3) &minus; log<sub>2</sub>(x&minus;3) = 2 &rarr; (x+3)/(x&minus;3) = 2&sup2; = 4 &rarr; x + 3 = 4x &minus; 12 &rarr; <b>x = 5</b>. Check: log<sub>2</sub>8 &minus; log<sub>2</sub>2 = 3 &minus; 1 = 2</p>
+                <p>E.G. (2024) log<sub>2</sub>(x+1) = 3 &minus; log<sub>2</sub>(x&minus;1) &rarr; (x+1)(x&minus;1) = 8 &rarr; x&sup2; = 9 &rarr; <b>x = 3</b> (x = &minus;3 is out)</p>
+            <h3>Simplifying powers</h3>
+                <ul>
+                    <li>(a<sup>m</sup>)<sup>n</sup> = a<sup>mn</sup>, multiply the powers</li>
+                    <li>a<sup>m</sup> &middot; a<sup>n</sup> = a<sup>m+n</sup>, and a<sup>m</sup> / a<sup>n</sup> = a<sup>m&minus;n</sup></li>
+                    <li>Dividing by a negative power <b>adds</b>: b<sup>&minus;4</sup> / b<sup>&minus;1</sup> = b<sup>&minus;4+1</sup> = b<sup>&minus;3</sup></li>
+                </ul>
+                <p>E.G. (a<sup>1/3</sup>b&sup2;)<sup>6</sup> / (ab<sup>5</sup>) = a&sup2;b<sup>12</sup> / (ab<sup>5</sup>) = <b>ab<sup>7</sup></b></p>
 
     </section>
 
-    <section class="note-section" id="sec-q4-q6">
+    <section class="note-section" id="sec-diff">
 
-        <h2>Q4 to Q6</h2>
-            <h3>Q4 - Related rates</h3>
-                <ol>
-                    <li>Draw it and name the changing things (x, y, &theta;, shadow s...)</li>
-                    <li>Write an equation linking them (Pythagoras, similar triangles, tan &theta;)</li>
-                    <li>Differentiate both sides with respect to <b>t</b></li>
-                    <li>Only <b>then</b> plug in the numbers</li>
-                </ol>
-                <p>E.G. (2024) circle x&sup2; + y&sup2; = 100&sup2; &rarr; 2x x' + 2y y' = 0 &rarr; y' = &minus;(60)(10)/80 = <b>&minus;7.5 m/s</b></p>
-                <p>E.G. (2025) streetlight 4.5m, car 1.8m, shadow s, distance x. Similar triangles: 4.5/(x+s) = 1.8/s &rarr; s = 2x/3 &rarr; s' = (2/3)(&minus;9) = <b>&minus;6 m/s</b> (shrinking)</p>
-            <h3>Q5 - Critical points and sketching</h3>
-                <p>Set f'(x) = 0 (quotient rule for fractions), then check the sign of f' between the critical points: + = increasing, &minus; = decreasing. Also say what happens as x &rarr; &plusmn;&infin;.</p>
-                <p>E.G. (2024) f = x/(x&sup2;+1), f' = (1&minus;x&sup2;)/(x&sup2;+1)&sup2; = 0 at x = &plusmn;1. Decreasing, increasing, decreasing. Min (&minus;1, &minus;&frac12;), max (1, &frac12;), and f &rarr; 0 at both ends.</p>
-            <h3>Q6 - Checking a differential equation</h3>
-                <p>For each option, work out the <b>left side</b> (df/dx) and the <b>right side</b> separately, and see if they match. More than one can work!</p>
-                <p>E.G. (2025) df/dx = &minus;f + e<sup>&minus;x</sup>. For f = xe<sup>&minus;x</sup>: left = e<sup>&minus;x</sup> &minus; xe<sup>&minus;x</sup>, right = &minus;xe<sup>&minus;x</sup> + e<sup>&minus;x</sup>. Same, so <b>(c) works</b>. The others don't.</p>
-                <p>E.G. (2024) df/dx = &minus;f/x + 3x: both <b>x&sup2;</b> and <b>x&sup2; + 1/x</b> work.</p>
+        <h2>Differentiation</h2>
+            <p>The product, quotient and chain rules are in the tables. These are the ones to practise:</p>
+            <h3>Chain rule at a point</h3>
+                <p>Differentiate the outside, times the derivative of the inside. <b>Then</b> plug in x. Watch the sign, cos &pi; = &minus;1.</p>
+                <p>E.G. f = sin(3x&sup2;), f' = 6x cos(3x&sup2;). At x = &radic;&pi;: 6&radic;&pi; cos(3&pi;) = <b>&minus;6&radic;&pi;</b></p>
+            <h3>Implicit differentiation</h3>
+                <p>Differentiate both sides with respect to x. Every y term gets a <b>dy/dx</b> on the end. Solve for dy/dx, then plug in the point.</p>
+                <p>E.G. x&sup2; + 3y&sup2; = 12 at (3, 1): 2x + 6y dy/dx = 0 &rarr; dy/dx = &minus;x/(3y) = <b>&minus;1</b></p>
+            <h3>Derivative of an inverse</h3>
+                <p><b>If f(a) = b, then (f<sup>&minus;1</sup>)'(b) = 1 / f'(a)</b>. This isn't in the tables.</p>
+                <p>E.G. f(1) = 5 and f'(1) = 2, so (f<sup>&minus;1</sup>)'(5) = <b>1/2</b></p>
+            <h3>x in the base AND the power</h3>
+                <p>The power rule doesn't work here. Use <b>logs</b>: take ln of both sides, bring the power down, differentiate, then multiply by y.</p>
+                <p>E.G. y = x<sup>x</sup> &rarr; ln y = x ln x &rarr; y'/y = ln x + 1 &rarr; <b>y' = x<sup>x</sup>(ln x + 1)</b></p>
+
+    </section>
+
+    <section class="note-section" id="sec-tangents">
+
+        <h2>Tangent Lines</h2>
+            <ul>
+                <li><b>Slope of the tangent</b> at x = a is f'(a). Line: y &minus; f(a) = f'(a)(x &minus; a)</li>
+                <li><b>Parallel</b> = same slope</li>
+                <li><b>Perpendicular</b> = flip it and change the sign. Perpendicular to slope &minus;1/5 means slope 5</li>
+                <li><b>Horizontal tangent</b> = f'(x) = 0</li>
+            </ul>
+            <p>E.G. Where is the tangent to y = x&sup2; + 3x perpendicular to y = &minus;x/5 + 1? Need slope 5: 2x + 3 = 5 &rarr; x = 1, y = 4, so <b>(1, 4)</b></p>
+            <p>E.G. How many horizontal tangents does y = x&sup3; &minus; 12x have? 3x&sup2; &minus; 12 = 0 &rarr; x = &plusmn;2, so <b>2</b>. For a fraction, use the quotient rule and set the <b>top</b> to 0</p>
+            <p>E.G. (2024) y = e<sup>sin x</sup> at x = &pi;: y = e<sup>0</sup> = 1, y' = cos x &middot; e<sup>sin x</sup> = &minus;1, so <b>y = &minus;x + &pi; + 1</b></p>
+
+    </section>
+
+    <section class="note-section" id="sec-max">
+
+        <h2>Increasing, Decreasing and Max/Min</h2>
+            <p><b>f' &gt; 0 means increasing, f' &lt; 0 means decreasing.</b> Solve f' = 0, then check the sign of f' on each side.</p>
+            <p>E.G. f = x&sup3; &minus; 12x, f' = 3(x&sup2; &minus; 4), which is negative for <b>&minus;2 &lt; x &lt; 2</b>, so f is decreasing there</p>
+            <h3>Maximum on a closed interval</h3>
+                <p>Check the critical points inside <b>and both ends</b>. The biggest f value wins. The answer is the <b>f value</b>, not the x!</p>
+                <p>E.G. f = x(8 &minus; x) on [0, 5]: f' = 8 &minus; 2x = 0 at x = 4. f(0) = 0, f(4) = 16, f(5) = 15, so the max is <b>16</b></p>
+            <h3>You're only given f'</h3>
+                <p>A squared factor is never negative, so it can't change the sign. Look at the other factor.</p>
+                <p>E.G. f' = (x &minus; 2)&sup2;(x + 1). For x &gt; &minus;1 it's positive (or 0 at x = 2), so f is increasing and <b>f(1) &lt; f(4)</b>. x = 2 is <b>not</b> a max or min, as f' doesn't change sign there</p>
+
+    </section>
+
+    <section class="note-section" id="sec-rates">
+
+        <h2>Related Rates</h2>
+            <ol>
+                <li>Draw it and name the changing things (x, y, r...)</li>
+                <li>Write an equation linking them (Pythagoras, similar triangles, a volume from the tables)</li>
+                <li>Differentiate both sides with respect to <b>t</b></li>
+                <li>Only <b>then</b> plug in the numbers. Negative = going down or shrinking</li>
+            </ol>
+            <p>E.G. Ladder, 13 m long, foot 5 m from the wall and sliding out at 2 m/s. x&sup2; + y&sup2; = 169, so y = 12. Then xx' + yy' = 0 &rarr; y' = &minus;(5)(2)/12 = <b>&minus;5/6 m/s</b>, so 5/6 m/s downwards</p>
+            <p>E.G. Sphere, r growing at 1 cm/s, r = 2. V = (4/3)&pi;r&sup3; &rarr; V' = 4&pi;r&sup2;r' = 4&pi;(4)(1) = <b>16&pi; cm&sup3;/s</b></p>
+            <p>E.G. (2025) streetlight 4.5m, car 1.8m, shadow s, distance x. Similar triangles: 4.5/(x+s) = 1.8/s &rarr; s = 2x/3 &rarr; s' = (2/3)(&minus;9) = <b>&minus;6 m/s</b> (shrinking)</p>
+
+    </section>
+
+    <section class="note-section" id="sec-de">
+
+        <h2>Differential Equations</h2>
+            <p>Test the options. The right one has to pass <b>both</b> checks:</p>
+            <ol>
+                <li><b>The starting value</b>, e.g. y(0) = 2. It's quick, so do it first to knock options out</li>
+                <li><b>The equation</b>. Work out dy/dx and the right side separately, and see if they match</li>
+            </ol>
+            <p>E.G. dy/dx = 3y, y(0) = 2. y = 2e<sup>3x</sup>: y(0) = 2, and dy/dx = 6e<sup>3x</sup> = 3y, so <b>it works</b>. y = e<sup>3x</sup> solves the equation but y(0) = 1, so it's out</p>
+            <p>E.G. (2025) df/dx = &minus;f + e<sup>&minus;x</sup>. For f = xe<sup>&minus;x</sup>: left = e<sup>&minus;x</sup> &minus; xe<sup>&minus;x</sup>, right = &minus;xe<sup>&minus;x</sup> + e<sup>&minus;x</sup>. Same, so <b>it works</b></p>
+
+    </section>
+
+    <section class="note-section" id="sec-other">
+
+        <h2>Could Still Come Up</h2>
+            <p>These weren't in the practice final, but the exam covers everything in the module:</p>
+            <ul>
+                <li><b>Limits</b> (multiply by the conjugate, sin(3&theta;)/(2&theta;) &rarr; 3/2) and <b>asymptotes</b></li>
+                <li><b>Intermediate Value Theorem</b> - continuous and changes sign, so there's a solution in between</li>
+                <li><b>Domains</b> of logs and roots</li>
+                <li><b>Growth models</b> (Week 11) - e.g. N(t) = L/(1 + Ce<sup>&minus;kLt</sup>) solves dN/dt = kN(L &minus; N), with C = L/N(0) &minus; 1</li>
+            </ul>
+            <p>Questions on the first three are in <a href="../week_7/26_october_2026.html">Study Sesh 1</a>. Growth models are on <a href="https://ucc.instructure.com/courses/98848/modules/items/2975213">Canvas Week 11</a>.</p>
 
     </section>
 
