@@ -22,18 +22,30 @@
     <div class="notepad-body">
 
     <h1>CS1111 - Winter Exam Revision</h1>
-    <p class="note-meta">Revision &middot; CS1111 &middot; Exam 15 December 2026 (from 13:30?) &middot; Based on the exam briefing and the Winter 2023 and 2025 papers &middot; Practise with the <a href="sample_exam_paper.html">Sample Exam Paper</a></p>
+    <p class="note-meta">Revision &middot; CS1111 &middot; Exam 15 December 2026 (from 13:30?) &middot; Based on the exam briefing, the lectures and the 2019 to 2025 papers</p>
 
 
     <fieldset>
         <legend>Contents</legend>
         <ul class="list-arrow">
         <li><a href="#sec-format">Exam Format</a></li>
-        <li><a href="#sec-q1">Q1 - Short Questions (40 marks)</a></li>
-        <li><a href="#sec-cloud">Cloud and Virtualisation (Q1)</a></li>
-        <li><a href="#sec-os">Q2 (a) - Operating System (12 marks)</a></li>
-        <li><a href="#sec-vm">Q2 (b) - Virtual Memory (8 marks)</a></li>
-        <li><a href="#sec-samphire">Q2 (c) - Samphire (20 marks)</a></li>
+        <li><a href="#sec-papers">Practice Papers</a></li>
+        <li><a href="#sec-levels">1. Abstraction Levels and the CPU</a></li>
+        <li><a href="#sec-ideas">2. The 8 Great Ideas</a></li>
+        <li><a href="#sec-bases">3. Number Conversions</a></li>
+        <li><a href="#sec-negative">4. Negative Numbers, Overflow and ASCII</a></li>
+        <li><a href="#sec-ram">5. RAM, Cache and Locality</a></li>
+        <li><a href="#sec-parity">6. Parity</a></li>
+        <li><a href="#sec-endian">7. Endianness</a></li>
+        <li><a href="#sec-address">8. Address Bits and Alignment</a></li>
+        <li><a href="#sec-modes">9. Assembly and Addressing Modes</a></li>
+        <li><a href="#sec-cloud">10. Cloud and Virtualisation</a></li>
+        <li><a href="#sec-os">11. Operating System (Q2 a)</a></li>
+        <li><a href="#sec-vm">12. Virtual Memory (Q2 b)</a></li>
+        <li><a href="#sec-commands">13. Samphire Commands (Q2 c)</a></li>
+        <li><a href="#sec-programs">14. Samphire Programs (Q2 c)</a></li>
+        <li><a href="#sec-subs">15. Subroutines and Combining Them (Q2 c)</a></li>
+        <li><a href="#sec-other">Less Likely</a></li>
 
         <!--
         <li><a href="#sec-id">SECTION_NAME</a></li>
@@ -47,12 +59,12 @@
 
         <h2>Exam Format</h2>
             <ul>
-                <li><b>15 December 2026</b>, from 13:30 (to be confirmed)</li>
-                <li><b>90 minutes, 80 marks</b>, so about <b>1.125 minutes per mark</b></li>
+                <li><b>15 December 2026</b>, from 13:30 (check your timetable)</li>
+                <li><b>90 minutes, 80 marks</b>, so about <b>1.125 minutes per mark</b>. Answer everything</li>
                 <li><b>40% to pass</b>. 100% in CA plus half a question is a pass</li>
                 <li>Non-programmable calculators allowed</li>
                 <li><b>SHOW WORKINGS</b></li>
-                <li><b>NO CODE SHEETS</b>. Learn the Samphire commands before the exam (see <a href="#sec-commands">the command list</a>)</li>
+                <li><b>NO CODE SHEETS</b>. Learn the <a href="#sec-commands">Samphire commands</a></li>
             </ul>
             <div class="table-wrap">
                 <table>
@@ -66,140 +78,119 @@
 
             <aside class="callout">
                 <span class="callout-title">How to answer</span>
-                <p>Label every answer as <b>Q1 (A)</b>, <b>Q1 (B)</b> and so on. Match the length to the marks: a 1-mark part is one line, a 4-mark part is about 4 points or a worked example. A 2-mark part is worth about 2 minutes, a 4-mark part about 4&frac12;.</p>
+                <p>Label every answer <b>Q1 (A)</b>, <b>Q1 (B)</b> and so on. Match the length to the marks: 1 mark is one line, 2 marks is a definition plus a detail or example, 4 marks is about 4 points or a worked example.</p>
+            </aside>
+
+            <h3>Where each topic has come up</h3>
+            <p>"Sample" is the <a href="sample_exam_paper.html">Sample Exam Paper</a>. 2023 also means 2019, because they're the same paper.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Topic</th><th>Sample</th><th>Past papers</th></tr></thead>
+                    <tr><td><a href="#sec-levels">1. Abstraction levels, CPU</a></td><td>1(l)</td><td>2025 1(a). 2023 1(a)</td></tr>
+                    <tr><td><a href="#sec-ideas">2. The 8 great ideas</a></td><td>1(n)</td><td>2024 1(a). 2023 1(b)</td></tr>
+                    <tr><td><a href="#sec-bases">3. Conversions</a></td><td>1(f)</td><td>2024 2(a)</td></tr>
+                    <tr><td><a href="#sec-negative">4. Negative numbers, overflow</a></td><td>1(g)</td><td>2024 2(a)</td></tr>
+                    <tr><td><a href="#sec-ram">5. RAM, cache, locality</a></td><td>1(a), (b)</td><td>2025 1(b), (e). 2021 1(e), (g)</td></tr>
+                    <tr><td><a href="#sec-parity">6. Parity</a></td><td>1(c), (d)</td><td>2025 1(c). 2021 1(d)</td></tr>
+                    <tr><td><a href="#sec-endian">7. Endianness</a></td><td>1(e)</td><td>2025 1(d). 2024 1(d). 2023 1(d). 2021 1(f)</td></tr>
+                    <tr><td><a href="#sec-address">8. Address bits, alignment</a></td><td>1(h), (i)</td><td>2023 1(c). 2021 1(c)</td></tr>
+                    <tr><td><a href="#sec-modes">9. Assembly, addressing modes</a></td><td>1(j), (k), (m)</td><td>2025 1(f), (g), (h). 2023 2(b). 2022 2(b). 2021 2(a), (c), (d), (e)</td></tr>
+                    <tr><td><a href="#sec-cloud">10. Cloud, virtualisation</a></td><td>1(o), (p)</td><td>2025 2(b). 2024 1(e), (f). 2023 1(e), (f). 2022 1(d), (e), (f). 2021 1(h)</td></tr>
+                    <tr><td><a href="#sec-os">11. Operating system</a></td><td>2(a)</td><td>2024 1(b). 2022 1(a). 2021 1(a), (b)</td></tr>
+                    <tr><td><a href="#sec-vm">12. Virtual memory</a></td><td>2(b)</td><td>2025 2(a). 2024 1(c). 2023 2(a). 2022 2(c), (d)</td></tr>
+                    <tr><td><a href="#sec-programs">13-14. Samphire programs</a></td><td>2(c)</td><td>2025 2(c). 2024 2(a), (b). 2023 2(c), (d)</td></tr>
+                    <tr><td><a href="#sec-subs">15. Subroutines</a></td><td>2(c)</td><td>2025 2(d). 2024 2(c). 2022 2(a). 2021 2(b), (f)</td></tr>
+                </table>
+            </div>
+
+            <aside class="callout">
+                <span class="callout-title">Short on time?</span>
+                <p>Q2 (a) and (b) are 20 marks of learning off, so do <a href="#sec-os">OS</a> and <a href="#sec-vm">Virtual Memory</a> first. Then the quick Q1 methods (<a href="#sec-bases">conversions</a>, <a href="#sec-parity">parity</a>, <a href="#sec-endian">endianness</a>), then the <a href="#sec-commands">Samphire commands</a>.</p>
             </aside>
 
     </section>
 
-    <section class="note-section" id="sec-q1">
+    <section class="note-section" id="sec-papers">
 
-        <h2>Q1 - Short Questions (40 marks)</h2>
-            <p>16 parts covering the whole course, mostly "What do we mean by ___" or a quick worked example.</p>
+        <h2>Practice Papers</h2>
+            <h3>Same format as the exam (do this first)</h3>
+            <ul>
+                <li><a href="sample_exam_paper.html">Sample Exam Paper</a>, with answers. It's <b>made up</b> to match this year's layout, not an official paper. Do it timed</li>
+            </ul>
 
-            <h3>Terms and definitions</h3>
+            <h3>Past papers (same length and marks, different parts)</h3>
+            <p>Every past paper is also <b>90 minutes, 80 marks, 2 questions of 40, answer all</b>. But Q1 had 6 to 8 bigger parts (up to 12 marks) instead of 16 short ones, and Q2 wasn't split into OS, virtual memory and Samphire. The questions are still good practice. Just give <b>shorter answers</b> this year.</p>
+            <ul>
+                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/ComputerScience/CS1111Winter2025_26.pdf">Winter 2025</a> - <b>the closest</b>. 8 parts in Q1, all on this page</li>
+                <li><a href="https://ucc.instructure.com/courses/95051/files/10545212?wrap=1">Winter 2024</a> - 10 fill-in-the-blanks worth 1 mark each, the OS and virtual memory definitions, traffic lights</li>
+                <li><a href="https://ucc.instructure.com/courses/95051/files/10545001?wrap=1">Winter 2021</a> - 8 parts in Q1. Good for RAM, parity and subroutines</li>
+                <li><a href="https://ucc.instructure.com/courses/95051/files/10545210?wrap=1">Winter 2023</a> - same questions as <a href="https://ucc.instructure.com/courses/95051/files/10545007?wrap=1">2019</a>, so only do one of them</li>
+                <li><a href="https://ucc.instructure.com/courses/95051/files/10544298?wrap=1">Winter 2022</a> - <b>the least useful</b>. Skip the hard disk questions, 1(b) and (c)</li>
+            </ul>
+            <p>The 2025 paper needs your UCC login, the rest need Canvas.</p>
+
+            <h3>Labs and assignment (for Samphire and conversions)</h3>
+            <ul>
+                <li><a href="https://ucc.instructure.com/courses/95051/assignments/298537">Number bases assignment</a></li>
+                <li><a href="https://ucc.instructure.com/courses/95051/assignments/284054">Lab 2</a> (VDU), <a href="https://ucc.instructure.com/courses/95051/assignments/284055">Lab 3</a> (add two numbers) and <a href="https://ucc.instructure.com/courses/95051/assignments/284064">Lab 4</a> (calculator with subroutines). Lab 4 is the most like Q2 (c)</li>
+                <li><a href="https://exuanbo.xyz/assembler-simulator/">Online Samphire simulator</a></li>
+            </ul>
+
+    </section>
+
+    <section class="note-section" id="sec-levels">
+
+        <h2>1. Abstraction Levels and the CPU</h2>
+            <p>See Lectures <a href="../week_1/16_september_2026.pdf">2</a> and <a href="../week_2/21_september_2026.pdf">3</a>. <b>Read the question for the order.</b> 2023 wanted "increasing abstraction", which is 0 up to 5.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Level</th><th>Name</th><th>What it is</th></tr></thead>
+                    <tr><td>5</td><td><b>Problem-oriented language</b></td><td>High-level languages (C, Java, Python). Translated by a <b>compiler</b></td></tr>
+                    <tr><td>4</td><td><b>Assembly language</b></td><td>Symbolic names for the levels below. Translated by an <b>assembler</b></td></tr>
+                    <tr><td>3</td><td><b>Operating system machine</b></td><td>ISA instructions plus <b>system calls</b>. Runs several programs at once</td></tr>
+                    <tr><td>2</td><td><b>ISA</b></td><td>The machine code instructions, from the manufacturer's manual</td></tr>
+                    <tr><td>1</td><td><b>Microarchitecture</b></td><td>Registers, ALU, control unit and the data path</td></tr>
+                    <tr><td>0</td><td><b>Digital logic</b></td><td>Gates (AND, OR, NOT...) working on 1s and 0s</td></tr>
+                </table>
+            </div>
+            <p><b>System software</b> translates high-level operations into simple instructions: the OS, compilers, assemblers and loaders.</p>
+
+            <h3>Inside the CPU</h3>
                 <ul>
-                    <li><b>Bit / Nibble / Byte / Word</b> - 1 binary digit / 4 bits / 8 bits / the group of bytes the CPU handles in one go (e.g. 4 or 8 bytes). The number of bits in a word is the <b>word length</b></li>
-                    <li><b>ASCII</b> - a table matching each number 0-127 (7 bits) to a character. '5' is 35 hex, not 5. Subtract 30 hex to turn a digit character into its number</li>
-                    <li><b>Two's complement</b> - the way negative numbers are stored. MSB 1 = negative. 8 bits gives -128 to +127</li>
-                    <li><b>Overflow</b> - the result is too big for the bits available (FF + 1 = 00 in 8 bits)</li>
-                    <li><b>Locality of reference</b> - <b>temporal</b> (the same data is used again soon) and <b>spatial</b> (nearby addresses are used soon). It's why caches work</li>
-                    <li><b>Memory hierarchy</b> - registers &rarr; L1 &rarr; L2 &rarr; L3 cache &rarr; main memory (DRAM) &rarr; disk. Faster and smaller at the top, slower, cheaper and bigger at the bottom</li>
-                    <li><b>Word alignment</b> - words sit at addresses that are multiples of the word size (4-byte words at 0, 4, 8, 12...). Faster to fetch but wastes space as padding, so it's a <b>speed vs storage</b> trade-off</li>
-                    <li><b>Assembly language</b> - symbolic names (ADD, MOV) for machine instructions, <b>one-to-one</b> with machine code. Used for speed, size and full hardware access, but only runs on one family of machines</li>
-                    <li><b>Assembler directive</b> - information for the assembler that isn't turned into an instruction, e.g. labels, <code>org</code>, <code>db</code>, <code>end</code></li>
-                    <li><b>Op-code</b> - the part of an instruction saying which operation to do. More op-code bits = more instructions, more address bits = more memory reachable, but a longer instruction</li>
-                    <li><b>Same mnemonic, different op-codes</b> - <code>mov al,15</code> (D0), <code>mov al,[15]</code> (D1) and <code>mov [15],al</code> (D2) are all MOV but different machine instructions, because the operand types differ</li>
-                    <li><b>Stack</b> - last in, first out (LIFO). SP points to the next free spot. Samphire's stack starts at BF and grows down</li>
-                    <li><b>Bits need context</b> - the same bits can be a number, a character, an instruction or a colour. It depends how they're interpreted</li>
-                    <li><b>Why a 4-byte text file takes 4KB on disk</b> - disk space is handed out in blocks</li>
-                </ul>
-
-            <h3>Levels of abstraction (see Lectures 2 and 3)</h3>
-                <ul>
-                    <li><b>Level 5 - Problem-oriented language:</b> high-level languages for application programmers (C, Java, Python). Translated by a <b>compiler</b></li>
-                    <li><b>Level 4 - Assembly language:</b> a symbolic form of the levels below, for system programmers. Translated by an <b>assembler</b>. From here up, languages use words and abbreviations</li>
-                    <li><b>Level 3 - Operating system machine:</b> a hybrid of ISA instructions plus system calls. Adds memory organisation and running 2 or more programs at once</li>
-                    <li><b>Level 2 - ISA:</b> the machine code instructions, defined in the manufacturer's manual. Either run directly by the hardware or interpreted by level 1</li>
-                    <li><b>Level 1 - Microarchitecture:</b> registers, ALU, control unit and the data path, built from level 0</li>
-                    <li><b>Level 0 - Digital logic:</b> gates (AND, OR, NAND, NOR, XOR, NOT) working on 1s and 0s (5V and 0V)</li>
-                </ul>
-                <p><b>System software</b> is the layers that translate high-level operations into simple instructions: the <b>OS</b>, <b>compilers</b>, <b>assemblers</b> and <b>loaders</b> (which put code into memory).</p>
-
-            <h3>Inside the CPU (Lecture 3)</h3>
-                <ul>
-                    <li><b>Control unit (CU)</b> - fetches an instruction, inspects it, sets up the data path and starts the data flowing</li>
-                    <li><b>ALU</b> - arithmetic (+ - &times; &divide;) and logic (AND, OR, NOT, shift, rotate)</li>
-                    <li><b>Registers</b> - hold a small amount of data inside the CPU. Data registers hold operands and results, control registers hold control info</li>
-                    <li><b>Data path</b> - picks 1 or 2 registers, sends them through the ALU and stores the result in a register</li>
-                    <li><b>Buses</b> - the data bus carries data, the instruction bus carries instructions, the control bus carries control signals</li>
+                    <li><b>Control unit</b> - fetches an instruction, inspects it and sets up the data path</li>
+                    <li><b>ALU</b> - arithmetic and logic (AND, OR, NOT, shift, rotate)</li>
+                    <li><b>Registers</b> - hold a small amount of data inside the CPU</li>
+                    <li><b>Data path</b> - sends 1 or 2 registers through the ALU and stores the result in a register</li>
+                    <li><b>Buses</b> - carry data, instructions and control signals</li>
                     <li>The CPU runs the <b>fetch, decode, execute</b> cycle</li>
                 </ul>
-                <p><b>Samphire's registers:</b> AL, BL, CL and DL are general purpose (8 bits, 0-255 or -128 to 127). <b>IP</b> holds the address of the current instruction. <b>SR</b> holds the flags (<b>Z</b>ero, <b>S</b>ign, <b>O</b>verflow, <b>I</b>nterrupt). <b>SP</b> points to the next free stack location.</p>
+                <p><b>Samphire's registers:</b> AL, BL, CL, DL (general purpose, 8 bits), <b>IP</b> (address of the current instruction), <b>SR</b> (the flags), <b>SP</b> (next free stack location).</p>
 
-            <h3>The 8 great ideas in computer architecture (Lecture 4)</h3>
-                <ol>
-                    <li><b>Moore's law</b> - integrated circuit resources double every 18-24 months</li>
-                    <li><b>Abstraction</b> to simplify design - gives modularity, portability, scalability and standardisation</li>
-                    <li><b>Make the common case fast</b> (Amdahl's law), e.g. <code>inc</code> instead of <code>add al, 01</code></li>
-                    <li><b>Performance via parallelism</b> - run tasks at the same time</li>
-                    <li><b>Performance via pipelining</b> - like an assembly line or a bucket brigade. Only as fast as the slowest stage</li>
-                    <li><b>Performance via prediction</b> - guess and start working early, if a wrong guess is cheap to fix</li>
-                    <li><b>Dependability via redundancy</b> - spare components take over or detect failures</li>
-                    <li><b>Hierarchy of memories</b> - capacity, speed, cost: pick 2</li>
-                </ol>
+    </section>
 
-            <h3>Memory extras (Lecture 8)</h3>
-                <ul>
-                    <li>We want memory to be <b>fast, reliable, durable and inexpensive</b></li>
-                    <li>The ideal memory has zero access time, infinite capacity, zero cost and infinite bandwidth. But <b>bigger means slower</b> and <b>more bandwidth means more cost</b></li>
-                    <li>Memory becomes a bottleneck if data can't arrive as fast as the CPU processes it</li>
-                </ul>
+    <section class="note-section" id="sec-ideas">
 
-            <h3>Why program in assembly? (Lecture 10)</h3>
-                <ul>
-                    <li><b>Performance</b> - smaller and faster code, for embedded and real-time systems like flight control</li>
-                    <li><b>Access to the machine</b> - things like interrupt handlers and device controllers need full hardware access</li>
-                    <li>The downside: it only runs on one family of machines</li>
-                </ul>
+        <h2>2. The 8 Great Ideas</h2>
+            <p>See <a href="../week_2/23_september_2026.pdf">Lecture 4</a>. Past papers asked for <b>any 4</b> with a short description. Learn 4 well and the other names.</p>
+            <ol>
+                <li><b>Moore's law</b> - integrated circuit resources double every 18-24 months</li>
+                <li><b>Abstraction</b> to simplify design - hide the lower-level details. Gives modularity, portability and standardisation</li>
+                <li><b>Make the common case fast</b> (Amdahl's law) - e.g. <code>inc al</code> instead of <code>add al, 01</code></li>
+                <li><b>Parallelism</b> - run tasks at the same time</li>
+                <li><b>Pipelining</b> - like an assembly line. Only as fast as the slowest stage</li>
+                <li><b>Prediction</b> - guess and start early, if a wrong guess is cheap to fix</li>
+                <li><b>Redundancy</b> for dependability - spare parts take over or detect failures</li>
+                <li><b>Hierarchy of memories</b> - capacity, speed, cost: pick 2</li>
+            </ol>
 
-            <h3>Different RAM (see <a href="../week_4/7_october_2026.html">Lecture 8</a>)</h3>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th></th><th>DRAM</th><th>SRAM</th></tr></thead>
-                        <tr><td>Stores a bit with</td><td>1 capacitor + 1 transistor</td><td>2 cross-coupled inverters (6 transistors: 4 storage, 2 access)</td></tr>
-                        <tr><td>Refresh?</td><td>Yes, the charge leaks</td><td>No, a feedback path holds the bit</td></tr>
-                        <tr><td>Speed / cost</td><td>Slower, cheap, dense</td><td>Faster, expensive</td></tr>
-                        <tr><td>Used for</td><td>Main memory</td><td>Cache</td></tr>
-                    </table>
-                </div>
+    </section>
 
-            <h3>Different parity (see <a href="../week_5/12_october_2026.html">Lecture 9</a>)</h3>
-                <ul>
-                    <li><b>Even parity:</b> the parity bit makes the total number of 1s even</li>
-                    <li><b>Odd parity:</b> the parity bit makes the total number of 1s odd</li>
-                </ul>
-                <p>Count the 1s, then pick the bit:</p>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th>Byte</th><th>Number of 1s</th><th>Even parity bit</th><th>Odd parity bit</th></tr></thead>
-                        <tr><td>11011011</td><td>6</td><td>0</td><td>1</td></tr>
-                        <tr><td>11010011</td><td>5</td><td>1</td><td>0</td></tr>
-                    </table>
-                </div>
-                <p>Parity <b>detects</b> a 1-bit error but can't say which bit, so it can't fix it. If 2 bits flip, the error goes unnoticed. <b>ECC</b> uses several extra bits to detect multi-bit errors and <b>correct</b> single-bit ones.</p>
+    <section class="note-section" id="sec-bases">
 
-            <h3>Addressing methods (see <a href="../week_6/21_october_2026.html">Lecture 11</a>)</h3>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th>Mode</th><th>Example</th><th>Where the operand is</th></tr></thead>
-                        <tr><td>Immediate</td><td><code>mov al, 15</code></td><td>In the instruction itself</td></tr>
-                        <tr><td>Register</td><td><code>add al, bl</code></td><td>In a register</td></tr>
-                        <tr><td>Direct</td><td><code>mov al, [15]</code></td><td>In memory, at the address given in the instruction</td></tr>
-                        <tr><td>Register indirect</td><td><code>mov al, [bl]</code></td><td>In memory, at the address held in a register</td></tr>
-                    </table>
-                </div>
-
-            <h3>Calculating addresses using bits</h3>
-                <ul>
-                    <li><b>n address bits = 2<sup>n</sup> addresses</b>. Samphire's 8 bits = 2<sup>8</sup> = 256 bytes (00 to FF)</li>
-                    <li>To go the other way, find the power of 2: 1MB = 2<sup>20</sup>, so <b>20 bits</b>. 4GB = 2<sup>32</sup>, so <b>32 bits</b></li>
-                    <li>Useful powers: 2<sup>10</sup> = 1K, 2<sup>20</sup> = 1M, 2<sup>30</sup> = 1G, 2<sup>12</sup> = 4K, 2<sup>15</sup> = 32K, 2<sup>16</sup> = 64K</li>
-                    <li><b>Alignment check:</b> a 4-byte word is aligned if the address is divisible by 4, i.e. its last 2 bits are 00. For 8-byte words, the last 3 bits are 000</li>
-                    <li><b>Word address:</b> a word's address is the address of its first byte. A 4-byte word at 4 uses 4, 5, 6 and 7</li>
-                </ul>
-
-            <h3>Endianness</h3>
-                <p>Same example both past years, <b>7FAC13B4</b> = bytes <code>7F AC 13 B4</code>, stored at addresses n to n+3:</p>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th></th><th>n</th><th>n+1</th><th>n+2</th><th>n+3</th></tr></thead>
-                        <tr><td><b>Big Endian</b> (most significant byte first)</td><td>7F</td><td>AC</td><td>13</td><td>B4</td></tr>
-                        <tr><td><b>Little Endian</b> (least significant byte first)</td><td>B4</td><td>13</td><td>AC</td><td>7F</td></tr>
-                    </table>
-                </div>
-
-            <h3>Conversions (SHOW THE STEPS)</h3>
-                <p><b>Decimal &rarr; binary</b>, keep dividing by 2 and read the remainders bottom to top. E.G. 156:</p>
+        <h2>3. Number Conversions</h2>
+            <p>See <a href="../week_3/28_september_2026.pdf">Lecture 5</a>. <b>SHOW THE STEPS</b>, and do a quick check at the end.</p>
+            <h3>Decimal to binary (or any base)</h3>
+                <p>Keep dividing by the base. Read the remainders <b>bottom to top</b>. E.G. 156:</p>
                 <div class="code-block">
                     <div class="code-title">156_to_binary.txt</div>
                     <pre><code>156 / 2 = 78  r 0
@@ -213,65 +204,233 @@
 read upwards: 1001 1100
 check: 128 + 16 + 8 + 4 = 156</code></pre>
                 </div>
-                <ul>
-                    <li><b>Binary &rarr; hex:</b> split into groups of 4 from the right. 1001 1100 = <b>9C</b></li>
-                    <li><b>Hex &rarr; decimal:</b> multiply each digit by its power of 16. 9C = 9&times;16 + 12 = <b>156</b></li>
-                    <li><b>Hex &rarr; binary:</b> each hex digit becomes 4 bits. 7F = 0111 1111</li>
-                </ul>
-                <p><b>Negative number in two's complement</b> (8 bits), e.g. -45:</p>
+                <p><b>Base 3</b> works the same way, divide by 3. 156: 52 r 0, 17 r 1, 5 r 2, 1 r 2, 0 r 1, so <b>12210</b></p>
+            <h3>The quick ones</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>From &rarr; to</th><th>Method</th><th>E.G.</th></tr></thead>
+                        <tr><td>Binary &rarr; hex</td><td>Groups of <b>4</b> from the right</td><td>1001 1100 = <b>9C</b></td></tr>
+                        <tr><td>Binary &rarr; octal</td><td>Groups of <b>3</b> from the right</td><td>10 011 100 = <b>234</b></td></tr>
+                        <tr><td>Hex &rarr; binary</td><td>Each digit becomes 4 bits</td><td>7F = 0111 1111</td></tr>
+                        <tr><td>Hex &rarr; decimal</td><td>Digits &times; powers of 16</td><td>2AF = 2&times;256 + 10&times;16 + 15 = <b>687</b></td></tr>
+                        <tr><td>Octal &rarr; decimal</td><td>Digits &times; powers of 8</td><td>234 = 2&times;64 + 3&times;8 + 4 = <b>156</b></td></tr>
+                    </table>
+                </div>
+                <p>A=10, B=11, C=12, D=13, E=14, F=15. One hex digit is 4 bits, so <b>8 bits = 2 hex digits</b>.</p>
+                <p><b>Why bases that are powers of 2?</b> Each digit is a whole number of bits, so you can convert by grouping. Base 3 has no such shortcut.</p>
+
+    </section>
+
+    <section class="note-section" id="sec-negative">
+
+        <h2>4. Negative Numbers, Overflow and ASCII</h2>
+            <p>See <a href="../week_4/5_october_2026.html">Lectures 6 and 7</a>. Negative numbers are stored in <b>two's complement</b>.</p>
+            <h3>Decimal to two's complement</h3>
+                <p>Write the positive number, flip every bit, add 1. E.G. &minus;45 in 8 bits:</p>
                 <div class="code-block">
                     <div class="code-title">minus_45.txt</div>
                     <pre><code>45 in binary    0010 1101
 flip every bit  1101 0010
 add 1           1101 0011  = D3
-check: MSB is 1 so it's negative,
--128 + 64 + 16 + 2 + 1 = -45</code></pre>
+check: -128 + 64 + 16 + 2 + 1 = -45</code></pre>
                 </div>
+            <h3>Two's complement to decimal</h3>
+                <p>The first bit (<b>MSB</b>) is worth <b>&minus;128</b>, the rest are normal. Or if the MSB is 1, just take 256 away.</p>
+                <p>E.G. 9C = 1001 1100. Unsigned it's 156. Signed it's 156 &minus; 256 = <b>&minus;100</b></p>
+            <h3>Facts they like to ask (2024)</h3>
+                <ul>
+                    <li>MSB 1 = <b>negative</b>, MSB 0 = zero or positive. In hex, 80 to FF are negative</li>
+                    <li>8 bits signed goes from <b>&minus;128 (80)</b> to <b>+127 (7F)</b>. Unsigned it's 0 to 255</li>
+                    <li>11111111 = FF = <b>&minus;1</b> signed, 255 unsigned</li>
+                    <li><b>Overflow</b> - the result doesn't fit. The O flag is set when the true signed answer is above 127 or below &minus;128</li>
+                    <li>A register that's at FF goes back to 00 when you add 1. That's how the delay loops work</li>
+                </ul>
+            <h3>ASCII and context</h3>
+                <ul>
+                    <li><b>ASCII</b> - a table matching the numbers 0-127 (7 bits) to characters. 'A' = 41 hex, '0' = 30 hex</li>
+                    <li>The character '5' is <b>35 hex</b>, not 5. Subtract 30 to get the number</li>
+                    <li><b>Bits need context</b> - the same bits can be a number, a character, an instruction or a colour</li>
+                    <li><b>Bit / nibble / byte / word</b> - 1 bit / 4 bits / 8 bits / the group of bytes the CPU handles in one go</li>
+                </ul>
+
+    </section>
+
+    <section class="note-section" id="sec-ram">
+
+        <h2>5. RAM, Cache and Locality</h2>
+            <p>See Lectures <a href="../week_4/7_october_2026.html">8</a> and <a href="../week_5/12_october_2026.html">9</a>.</p>
+            <h3>DRAM vs SRAM</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th></th><th>DRAM (Dynamic)</th><th>SRAM (Static)</th></tr></thead>
+                        <tr><td>Stores a bit with</td><td>1 capacitor + 1 transistor</td><td>2 cross-coupled inverters (6 transistors)</td></tr>
+                        <tr><td>Refresh?</td><td><b>Yes</b>, the charge leaks</td><td><b>No</b>, a feedback path holds the bit</td></tr>
+                        <tr><td>Speed / cost</td><td>Slower, cheap</td><td>Faster, expensive</td></tr>
+                        <tr><td>Used for</td><td><b>Main memory</b></td><td><b>Cache</b></td></tr>
+                    </table>
+                </div>
+            <h3>Memory hierarchy</h3>
+                <p>Registers &rarr; L1 &rarr; L2 &rarr; L3 cache &rarr; main memory (DRAM) &rarr; disk. <b>Faster, smaller and dearer at the top.</b> Slower, bigger and cheaper at the bottom.</p>
+                <p>We want memory to be fast, reliable, durable and inexpensive. But <b>bigger means slower</b>, and more bandwidth costs more.</p>
+            <h3>Locality of reference</h3>
+                <ul>
+                    <li><b>Temporal</b> (time) - the same data is used again soon. E.G. a loop counter</li>
+                    <li><b>Spatial</b> (space) - nearby addresses are used soon. E.G. the next item in an array</li>
+                    <li><b>How cache uses it:</b> it keeps recently used data close by (temporal) and brings in the nearby addresses too (spatial). So most accesses find their data in the fast cache</li>
+                </ul>
+
+    </section>
+
+    <section class="note-section" id="sec-parity">
+
+        <h2>6. Parity</h2>
+            <p>See <a href="../week_5/12_october_2026.html">Lecture 9</a>. One extra bit for every 8 bits of data, used to <b>detect</b> errors in memory and communications.</p>
+            <ul>
+                <li><b>Even parity:</b> the total number of 1s, <b>including the parity bit</b>, is even</li>
+                <li><b>Odd parity:</b> the total is odd</li>
+            </ul>
+            <p>Method: <b>count the 1s, then pick the bit.</b></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Byte</th><th>Number of 1s</th><th>Even parity bit</th><th>Odd parity bit</th></tr></thead>
+                    <tr><td>11011011</td><td>6</td><td>0</td><td>1</td></tr>
+                    <tr><td>11010011</td><td>5</td><td>1</td><td>0</td></tr>
+                    <tr><td>00000000</td><td>0</td><td>0</td><td>1</td></tr>
+                </table>
+            </div>
+            <p>When the byte is read back, count again. If it breaks the rule, there's an error.</p>
+            <h3>Limits, and how ECC is different</h3>
+                <ul>
+                    <li>Parity can't say <b>which</b> bit is wrong, so it can't fix it</li>
+                    <li>If <b>2 bits</b> flip, it goes unnoticed</li>
+                    <li><b>ECC</b> (Error Correcting Code) uses several extra bits. It <b>corrects</b> 1-bit errors and detects multi-bit ones. Used in mission-critical systems</li>
+                </ul>
+
+    </section>
+
+    <section class="note-section" id="sec-endian">
+
+        <h2>7. Endianness</h2>
+            <p>The order the <b>bytes</b> of a word are stored in. It was in every paper except 2022. See <a href="../week_5/12_october_2026.html">Lecture 9</a>.</p>
+            <p>Method: <b>split the number into pairs of hex digits</b>. Big endian writes them in order. Little endian writes the pairs backwards. <b>Don't flip the digits inside a pair.</b></p>
+            <p>E.G. 7FAC13B4 = <code>7F AC 13 B4</code>, stored from address 100:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th></th><th>100</th><th>101</th><th>102</th><th>103</th></tr></thead>
+                    <tr><td><b>Big Endian</b> (most significant byte first)</td><td>7F</td><td>AC</td><td>13</td><td>B4</td></tr>
+                    <tr><td><b>Little Endian</b> (least significant byte first)</td><td>B4</td><td>13</td><td>AC</td><td>7F</td></tr>
+                </table>
+            </div>
+            <p>Remember: <b>little</b> endian puts the <b>little</b> end (least significant byte) at the lowest address.</p>
+            <p>Try: B74FCDA9 from address 100 (2024). Big: B7 4F CD A9. Little: A9 CD 4F B7</p>
+
+    </section>
+
+    <section class="note-section" id="sec-address">
+
+        <h2>8. Address Bits and Alignment</h2>
+            <p>See Lectures <a href="../week_4/7_october_2026.html">8</a> and <a href="../week_5/12_october_2026.html">9</a>.</p>
+            <h3>Calculating addresses using bits</h3>
+                <p><b>n address bits = 2<sup>n</sup> addresses</b>, one byte each.</p>
+                <ul>
+                    <li>2<sup>10</sup> = 1K, 2<sup>20</sup> = 1M, 2<sup>30</sup> = 1G</li>
+                    <li>For anything else, <b>add the powers</b>. 64KB = 2<sup>6</sup> &times; 2<sup>10</sup> = 2<sup>16</sup></li>
+                </ul>
+                <p>E.G. How many bits for 512MB? 2<sup>9</sup> &times; 2<sup>20</sup> = 2<sup>29</sup>, so <b>29 bits</b></p>
+                <p>E.G. How much can 12 bits address? 2<sup>12</sup> = <b>4096 bytes (4KB)</b></p>
+                <p>E.G. Samphire has 8-bit addresses, so 2<sup>8</sup> = <b>256 bytes</b> (00 to FF)</p>
+            <h3>Word alignment</h3>
+                <ul>
+                    <li>A word sits at an address that's a <b>multiple of its size</b>. 4-byte words go at 0, 4, 8, 12...</li>
+                    <li>A word's address is the address of its <b>first byte</b>. A 4-byte word at 4 uses 4, 5, 6 and 7</li>
+                    <li><b>Check:</b> divisible by 4 means the last 2 bits are 00. Divisible by 8 means the last 3 bits are 000</li>
+                </ul>
+                <p>E.G. Is 36 (hex) aligned for a 4-byte word? 0011 01<b>10</b>, so <b>no</b>. 38 = 0011 10<b>00</b>, so <b>yes</b></p>
+                <p><b>The trade-off is speed vs space.</b> Aligned words are fetched in one go, but gaps get wasted as padding. Packing everything in saves space, but a word may then need 2 fetches.</p>
+                <p>E.G. a 1-byte character then a 4-byte integer. <b>Aligned:</b> character at 0, 1-3 wasted, integer at 4-7 (1 fetch). <b>Packed:</b> character at 0, integer at 1-4 (nothing wasted, but 2 fetches). Draw this if they ask for a diagram.</p>
+
+    </section>
+
+    <section class="note-section" id="sec-modes">
+
+        <h2>9. Assembly and Addressing Modes</h2>
+            <p>See Lectures <a href="../week_6/19_october_2026.html">10</a>, <a href="../week_6/21_october_2026.html">11</a> and <a href="../week_7/28_october_2026.html">12</a>.</p>
+            <h3>Addressing modes</h3>
+                <p>How an instruction says <b>where its operand is</b>.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Mode</th><th>Example</th><th>Where the operand is</th></tr></thead>
+                        <tr><td><b>Immediate</b></td><td><code>mov al, 15</code></td><td>In the instruction itself</td></tr>
+                        <tr><td><b>Register</b></td><td><code>add al, bl</code></td><td>In a register</td></tr>
+                        <tr><td><b>Direct</b></td><td><code>mov al, [15]</code></td><td>In memory, at the address in the instruction</td></tr>
+                        <tr><td><b>Register indirect</b></td><td><code>mov al, [bl]</code></td><td>In memory, at the address held in a register</td></tr>
+                    </table>
+                </div>
+                <p>Square brackets mean "the memory at this address". Don't use <code>mov al, bl</code> as your register example, Samphire doesn't allow it.</p>
+            <h3>Definitions</h3>
+                <ul>
+                    <li><b>Assembly language</b> - symbolic names (ADD, MOV) for machine instructions, <b>one-to-one</b> with machine code</li>
+                    <li><b>Why use it?</b> Smaller and faster code (embedded and real-time systems) and full access to the hardware. But it only runs on one family of machines</li>
+                    <li><b>Op-code</b> - the part of an instruction that says which operation to do</li>
+                    <li><b>Assembler directive</b> - information for the assembler that isn't turned into a machine instruction: labels, <code>org</code>, <code>db</code>, <code>end</code></li>
+                </ul>
+            <h3>Same mnemonic, different op-codes. Why? (2021, 2025)</h3>
+                <p>Because the <b>operands are different types</b>, so the CPU has to do something different. <code>mov al, 15</code> is D0, <code>mov al, [15]</code> is D1 and <code>mov [15], al</code> is D2.</p>
+            <h3>The fields of an instruction (2022, 2025)</h3>
+                <p>An instruction has an <b>op-code</b> and <b>operands</b> (registers, addresses or values). They share a fixed number of bits, so:</p>
+                <ul>
+                    <li><b>More op-code bits</b> = more instructions, but less room for operands</li>
+                    <li><b>More address bits</b> = more memory reachable</li>
+                    <li><b>More register bits</b> = more registers to pick from</li>
+                    <li><b>Longer instructions</b> = room for everything, but more memory used and slower to fetch</li>
+                </ul>
+                <p>E.G. 4 op-code bits = 2<sup>4</sup> = 16 instructions. 2 register bits = 4 registers</p>
+            <h3>Jump numbers (2021)</h3>
+                <p><code>jmp label</code> becomes <code>C0 number</code>. The number is <b>label's address &minus; jump's address</b>, in two's complement. Negative means the label is <b>before</b> the jump.</p>
+                <p>E.G. C0 FD: FD = &minus;3, so the label is <b>before</b> the jump, 3 bytes back</p>
+                <p>E.G. a jump at 10 to a label at 1A: 1A &minus; 10 = 0A, so <b>C0 0A</b> (+10 in decimal)</p>
 
     </section>
 
     <section class="note-section" id="sec-cloud">
 
-        <h2>Cloud and Virtualisation</h2>
-            <p>This was taught in <a href="../week_11/23_november_2026_cloud.html">Lecture 20</a>, and the 2022/23 paper asked for the NIST definition. It isn't listed in the Q2 breakdown, so expect it in Q1.</p>
+        <h2>10. Cloud and Virtualisation</h2>
+            <p>In <b>every</b> past paper, but not listed in this year's Q2, so expect it in Q1. See <a href="../week_11/23_november_2026_cloud.html">Lecture 20</a>.</p>
 
             <aside class="callout definition">
                 <span class="callout-title">NIST definition of cloud computing</span>
                 <p>"A model for enabling ubiquitous, convenient, on-demand network access to a shared pool of configurable computing resources (e.g. networks, servers, storage, applications and services) that can be rapidly provisioned and released with minimal management effort or service provider interaction."</p>
-                <p>Short version: on-demand network access to a shared pool of resources that can be handed out and released quickly, with very little management.</p>
+                <p><b>Short version:</b> on-demand network access to a shared pool of resources that can be handed out and released quickly, with very little management.</p>
             </aside>
 
             <h3>5 essential characteristics</h3>
                 <ol>
                     <li><b>On-demand self-service</b> - get resources yourself, without asking a person</li>
                     <li><b>Broad network access</b> - use it over the network from any device</li>
-                    <li><b>Resource pooling</b> - the provider's resources are shared between many customers</li>
+                    <li><b>Resource pooling</b> - resources are shared between many customers</li>
                     <li><b>Rapid elasticity</b> - scale up and down quickly</li>
                     <li><b>Measured service</b> - usage is metered, so you pay for what you use</li>
                 </ol>
 
             <h3>3 service models</h3>
-                <p>Stack: 1 Applications, 2 Data, 3 Runtime, 4 Middleware, 5 O/S, 6 Virtualization, 7 Servers, 8 Storage, 9 Networking</p>
-                <ul>
-                    <li><b>IaaS:</b> you manage 1-5. Raw VMs, storage and networks, e.g. run your own OS</li>
-                    <li><b>PaaS:</b> you manage 1-2. Deploy your own app on their platform</li>
-                    <li><b>SaaS:</b> you manage nothing. Just use the app, e.g. Gmail</li>
-                </ul>
+                <p>The stack: 1 Applications, 2 Data, 3 Runtime, 4 Middleware, 5 O/S, 6 Virtualization, 7 Servers, 8 Storage, 9 Networking</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Model</th><th>You manage</th><th>What you get</th></tr></thead>
+                        <tr><td><b>IaaS</b> (Infrastructure as a Service)</td><td><b>1-5</b></td><td>Raw VMs, storage and networks. You bring the OS</td></tr>
+                        <tr><td><b>PaaS</b> (Platform as a Service)</td><td><b>1-2</b></td><td>A platform to deploy your own app on</td></tr>
+                        <tr><td><b>SaaS</b> (Software as a Service)</td><td><b>Nothing</b></td><td>The finished app, e.g. Gmail</td></tr>
+                    </table>
+                </div>
 
             <h3>4 deployment models</h3>
-                <ul>
-                    <li><b>Private</b> - one organisation only</li>
-                    <li><b>Community</b> - shared by organisations with the same concerns</li>
-                    <li><b>Public</b> - open to anyone</li>
-                    <li><b>Hybrid</b> - 2 or more joined together, e.g. bursting from private to public when busy</li>
-                </ul>
+                <p><b>Private</b> (one organisation), <b>community</b> (organisations with the same concerns), <b>public</b> (anyone), <b>hybrid</b> (2 or more joined together).</p>
 
             <h3>Hardware virtualisation</h3>
                 <ul>
-                    <li><b>Host</b> - the physical server</li>
+                    <li><b>Host</b> - the physical server. <b>Guest (VM)</b> - a software copy of a whole computer, with its own OS</li>
                     <li><b>Hypervisor</b> - software that creates and runs the VMs and keeps them isolated</li>
-                    <li><b>Virtual machine (guest)</b> - a software copy of a whole computer, with its own OS</li>
-                    <li><b>Pros:</b> cheaper (less space and power), easier backup and management, VMs can be moved between servers to spread the load</li>
+                    <li><b>Pros:</b> cheaper (less space and power), easier backup and management, VMs can move between servers</li>
                     <li><b>Cons:</b> needs decent hardware, security (the provider controls your data), availability (the provider can go down)</li>
                 </ul>
 
@@ -279,145 +438,293 @@ check: MSB is 1 so it's negative,
 
     <section class="note-section" id="sec-os">
 
-        <h2>Q2 (a) - Operating System (12 marks)</h2>
-            <p>See <a href="../week_10/16_november_2026.html">Lecture 18</a>. With 12 marks, give about 6 good points, each with a sentence of explanation.</p>
-
-            <h3>The OSM level</h3>
-                <ul>
-                    <li>The <b>Operating System Machine</b> level sits on top of the ISA. It has nearly all the ISA instructions plus <b>system calls</b> (e.g. read from a file)</li>
-                    <li>System calls are <b>interpreted</b>, so the OS carries them out step by step. Normal ISA instructions run straight on the hardware</li>
-                    <li>Not every computer has an OS. A microwave runs one simple, unchanging program</li>
-                    <li>An OS does 2 things: it <b>manages the hardware and software resources</b> (CPU, memory, disk) and gives apps a <b>consistent way to use the hardware</b> (an API)</li>
-                </ul>
+        <h2>11. Operating System (Q2 a, 12 marks)</h2>
+            <p>See <a href="../week_10/16_november_2026.html">Lecture 18</a>. In 2024, 12 marks went on <b>naming and describing the 6 jobs</b>. Know these first.</p>
 
             <h3>The 6 jobs of an OS</h3>
                 <ol>
                     <li><b>Processor management</b> - give every process enough CPU time, while wasting as few cycles as possible</li>
-                    <li><b>Memory management</b> - each process gets enough memory, processes can't touch each other's memory (<b>memory boundaries</b>), and each type of memory is used properly</li>
+                    <li><b>Memory management</b> - each process gets enough memory and can't touch another's (<b>memory boundaries</b>)</li>
                     <li><b>Device management</b> - talks to hardware through <b>drivers</b></li>
                     <li><b>Storage management</b> - moves data between RAM and disk in blocks called <b>pages</b> (virtual memory)</li>
-                    <li><b>Application interface</b> - <b>APIs</b> let programmers use the OS and hardware functions</li>
-                    <li><b>User interface</b> - a consistent "look and feel", e.g. a GUI or a text shell. It's a layer above the OS</li>
+                    <li><b>Application interface</b> - <b>APIs</b> let programmers use the OS and hardware</li>
+                    <li><b>User interface</b> - a consistent "look and feel", a GUI or a text shell</li>
                 </ol>
+                <p>Remember: 4 things to manage (<b>processor, memory, devices, storage</b>) and 2 interfaces (<b>application, user</b>).</p>
 
-            <h3>Processor management terms</h3>
+            <h3>The OSM level</h3>
                 <ul>
-                    <li><b>Process</b> - the basic unit of work. An app can be many processes</li>
-                    <li><b>Interrupt</b> - a signal from hardware or software asking for the CPU's attention. The OS can <b>mask</b> (ignore) some so a job can finish. <b>Non-maskable interrupts (NMIs)</b>, like memory errors, must be dealt with straight away</li>
-                    <li><b>Multi-tasking</b> - the OS switches between processes thousands of times a second, so each user seems to have the whole machine</li>
-                    <li><b>Context switch</b> - when a process's time runs out, the OS saves its registers, stacks and queues to memory, then loads the next process</li>
-                    <li><b>Process Control Block (PCB)</b> - everything needed to switch a process: ID, pointers to the program and data, register contents, flags, memory bounds, open files, priority, I/O device status</li>
-                    <li><b>Thrashing</b> - too many processes, so the CPU spends most cycles switching instead of working</li>
-                    <li><b>Thread</b> - does the CPU work of a process without a full PCB, which reduces thrashing. A process can start threads, but a thread can't start a process</li>
+                    <li>Sits on top of the ISA. Has nearly all the ISA instructions plus <b>system calls</b> (e.g. read from a file)</li>
+                    <li>System calls are <b>interpreted</b> by the OS, step by step. Normal ISA instructions run straight on the hardware</li>
+                    <li>An OS does 2 things: <b>manages the resources</b> and gives apps a <b>consistent way to use the hardware</b></li>
+                    <li><b>Kernel</b> - the core of the OS, where the management functions live</li>
                 </ul>
 
-            <h3>Devices and the kernel</h3>
+            <h3>Processes and switching</h3>
                 <ul>
-                    <li><b>Driver</b> - translates between the hardware's electrical signals and the OS's instructions. Drivers are separate from the OS, so hardware can change without changing the OS. They often get high priority because some devices can't wait</li>
-                    <li><b>Queues and buffers</b> - hold bits from a device until the CPU takes them in bulk, and the other way round</li>
-                    <li><b>Kernel</b> - the core of the OS, where the management functions live</li>
+                    <li><b>Process</b> - the basic unit of work. An app can be many processes</li>
+                    <li><b>Multi-tasking</b> - switching between processes thousands of times a second, so they all seem to run at once</li>
+                    <li><b>Context switch</b> - the OS saves a process's registers, stacks and queues to memory, then loads the next process's</li>
+                    <li><b>Process Control Block (PCB)</b> - what's needed to switch: ID, pointers to the program and data, register contents, flags, memory bounds, open files, priority, I/O device status</li>
+                    <li><b>Thrashing</b> - too many processes, so the CPU spends most of its cycles switching</li>
+                    <li><b>Thread</b> - does the CPU work of a process without a full PCB. <b>This makes switching cheaper</b> (asked in 2021)</li>
+                </ul>
+
+            <h3>Interrupts and devices</h3>
+                <ul>
+                    <li><b>Interrupt</b> - a signal asking for the CPU's attention. Some can be <b>masked</b> (ignored for now). <b>Non-maskable</b> ones, like memory errors, can't</li>
+                    <li><b>Driver</b> - translates between the hardware's signals and the OS. Separate from the OS, so hardware can change without changing the OS</li>
+                    <li><b>Queues and buffers</b> - hold bits from a device until the CPU is ready for them</li>
                 </ul>
 
     </section>
 
     <section class="note-section" id="sec-vm">
 
-        <h2>Q2 (b) - Virtual Memory (8 marks)</h2>
-            <p>See <a href="../week_11/23_november_2026.html">Lecture 19</a>. 4 parts of 2 marks, so give a definition plus one detail or example for each.</p>
-            <ul>
-                <li><b>Virtual memory</b> - uses disk space to extend RAM, giving the programmer the illusion of one large, continuous memory. It's <b>transparent</b>: you program without thinking about it</li>
-                <li><b>Virtual vs physical address space</b> - the addresses the program uses vs the real locations in RAM</li>
-                <li><b>Page / page frame</b> - the virtual address space is split into pages, and physical memory into frames of the same size (a power of 2, usually 512B to 64KB)</li>
-                <li><b>Page table</b> (memory map) - one entry per virtual page, giving the frame it's in, plus a <b>present bit</b></li>
-                <li><b>MMU</b> - the hardware that translates virtual addresses into physical ones using the page table</li>
-                <li><b>Page fault</b> - the page isn't in RAM. The OS reads it in from disk, updates the page table and <b>reruns the instruction</b></li>
-                <li><b>Demand paging</b> - pages are only loaded when they're asked for, not in advance</li>
-                <li><b>Working set</b> - the pages used by the most recent memory references. It changes slowly, so it can be preloaded</li>
-                <li><b>LRU</b> - evict the page used least recently. <b>FIFO</b> - evict the oldest page, however recently it was used</li>
-                <li><b>Thrashing</b> - the working set doesn't fit in the frames, so page faults happen constantly</li>
-            </ul>
-
+        <h2>12. Virtual Memory (Q2 b, 8 marks)</h2>
+            <p>See <a href="../week_11/23_november_2026.html">Lecture 19</a>. 4 parts of 2 marks, so give a definition plus one detail for each.</p>
+            <h3>Definitions</h3>
+                <ul>
+                    <li><b>Virtual memory</b> - uses disk to extend RAM, giving the illusion of one large, continuous memory. It's <b>transparent</b>: the programmer doesn't have to think about it</li>
+                    <li><b>Virtual / physical address space</b> - the addresses the program uses / the real locations in RAM</li>
+                    <li><b>Page / page frame</b> - a block of virtual memory / a block of RAM of the same size (a power of 2)</li>
+                    <li><b>Page table</b> - one entry per virtual page, saying which frame it's in, plus a <b>present bit</b></li>
+                    <li><b>MMU</b> - the hardware that translates virtual addresses to physical ones</li>
+                    <li><b>Page fault</b> - the page isn't in RAM. The OS <b>reads it from disk, updates the page table and reruns the instruction</b></li>
+                    <li><b>Demand paging</b> - a page is only loaded when it's asked for, not in advance</li>
+                    <li><b>Working set</b> - the pages used by the most recent memory references. It changes slowly, so it can be loaded in advance when a program restarts</li>
+                    <li><b>Thrashing</b> - page faults happen constantly, because the working set doesn't fit in the frames</li>
+                </ul>
+            <h3>Page replacement (2022, 2025)</h3>
+                <ul>
+                    <li><b>LRU</b> (Least Recently Used) - evict the page that hasn't been used for longest. It's probably not in the working set</li>
+                    <li><b>FIFO</b> (First In First Out) - evict the oldest page, even if it was just used</li>
+                    <li>If the evicted page was <b>changed</b>, it has to be written back to disk first. If not, it can just be overwritten</li>
+                </ul>
             <h3>Splitting an address</h3>
-                <p>32-bit virtual address, <b>4KB pages</b>, <b>32KB of RAM</b>:</p>
+                <p><b>Offset bits come from the page size. The rest is the page number.</b></p>
+                <p>E.G. 32-bit virtual address, 4KB pages, 32KB of RAM:</p>
                 <ul>
                     <li>4KB = 2<sup>12</sup>, so the <b>offset is 12 bits</b></li>
-                    <li>Page number = 32 - 12 = <b>20 bits</b>, so 2<sup>20</sup> (about a million) pages</li>
+                    <li>Page number = 32 &minus; 12 = <b>20 bits</b>, so 2<sup>20</sup> (about a million) pages</li>
                     <li>32KB = 2<sup>15</sup>, so the <b>physical address is 15 bits</b></li>
-                    <li>Frame number = 15 - 12 = <b>3 bits</b>, so 8 frames</li>
-                    <li>Physical address = 3-bit frame + the same 12-bit offset</li>
+                    <li>Frame number = 15 &minus; 12 = <b>3 bits</b>, so 8 frames</li>
+                </ul>
+            <h3>How the MMU translates it (2023)</h3>
+                <ol>
+                    <li>Split the virtual address into page number (20 bits) and offset (12 bits)</li>
+                    <li>Use the page number to look up the page table</li>
+                    <li>Present bit 0? <b>Page fault</b>. Present bit 1? Take the 3-bit frame number</li>
+                    <li>Put the frame number in front of the <b>same offset</b>. That's the 15-bit physical address</li>
+                </ol>
+                <p>E.G. virtual address 00003ABC, and page 3 is in frame 2:</p>
+                <div class="code-block">
+                    <div class="code-title">mmu_example.txt</div>
+                    <pre><code>virtual     00003 | ABC     page 3, offset ABC
+page table  page 3 -&gt; present = 1, frame 2 (010)
+physical    010 | 1010 1011 1100  = 2ABC</code></pre>
+                </div>
+                <p>With 4KB pages the offset is always the <b>last 3 hex digits</b>.</p>
+
+    </section>
+
+    <section class="note-section" id="sec-commands">
+
+        <h2>13. Samphire Commands (Q2 c, 20 marks)</h2>
+            <p>There's <b>no code sheet</b>, so learn these off. Cover the right side and test yourself.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+                    <tr><td><code>mov al, 15</code></td><td>Put the number 15 in AL</td></tr>
+                    <tr><td><code>mov al, [15]</code> / <code>mov [15], al</code></td><td>Read from / write to address 15</td></tr>
+                    <tr><td><code>mov al, [bl]</code> / <code>mov [bl], al</code></td><td>Read from / write to the address held in BL</td></tr>
+                    <tr><td><code>add sub mul div mod</code></td><td>Arithmetic: <code>add al, bl</code> or <code>add al, 05</code>. The answer goes in the first register</td></tr>
+                    <tr><td><code>and or xor not</code></td><td>Bitwise logic</td></tr>
+                    <tr><td><code>inc al</code> / <code>dec al</code></td><td>Add / take 1</td></tr>
+                    <tr><td><code>cmp al, bl</code></td><td>Compare: set the flags as if you did AL &minus; BL</td></tr>
+                    <tr><td><code>jmp label</code></td><td>Always jump</td></tr>
+                    <tr><td><code>jz</code> / <code>jnz</code></td><td>Jump if zero / not zero</td></tr>
+                    <tr><td><code>js</code> / <code>jns</code></td><td>Jump if negative / not negative</td></tr>
+                    <tr><td><code>jo</code> / <code>jno</code></td><td>Jump if overflow / no overflow</td></tr>
+                    <tr><td><code>in 00</code></td><td>Read a key from the keyboard into AL (as ASCII)</td></tr>
+                    <tr><td><code>out 01</code></td><td>Send AL to the traffic lights</td></tr>
+                    <tr><td><code>push al</code> / <code>pop al</code></td><td>Put on / take off the stack</td></tr>
+                    <tr><td><code>call 70</code> / <code>ret</code></td><td>Go to the subroutine at 70 / come back</td></tr>
+                    <tr><td><code>halt</code></td><td>Stop the program here</td></tr>
+                    <tr><td><code>org 70</code></td><td>Directive: put the following code at address 70</td></tr>
+                    <tr><td><code>db 05</code> / <code>db "Hello"</code></td><td>Directive: put this data in memory here</td></tr>
+                    <tr><td><code>end</code></td><td>The last line. <b>Anything after it is ignored</b></td></tr>
+                </table>
+            </div>
+            <ul>
+                <li>All numbers are <b>hex</b>: 10 is sixteen, 0A is ten</li>
+                <li>The destination comes first: <code>mov destination, source</code></li>
+                <li><b>Not allowed:</b> <code>mov al, bl</code>. Use <code>push bl</code> then <code>pop al</code></li>
+                <li><b>Not allowed:</b> <code>mov [c0], 41</code>. Put 41 in a register first</li>
+                <li>The VDU is <b>C0 to FF</b>. The stack starts at BF and grows down</li>
+            </ul>
+            <h3>The flags after cmp</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>After <code>cmp al, bl</code></th><th>Flag</th><th>Jump</th></tr></thead>
+                        <tr><td>AL = BL</td><td><b>Z</b> set</td><td><code>jz</code></td></tr>
+                        <tr><td>AL &lt; BL</td><td><b>S</b> set</td><td><code>js</code></td></tr>
+                        <tr><td>AL &gt; BL</td><td><b>None</b> set</td><td>Neither <code>jz</code> nor <code>js</code> jumps</td></tr>
+                        <tr><td>AL &ge; BL</td><td>S not set</td><td><code>jns</code></td></tr>
+                    </table>
+                </div>
+            <h3>Traffic lights (Port 01)</h3>
+                <p>Each bit turns on one light. Left: red 80, amber 40, green 20. Right: red 10, amber 08, green 04. <b>Add the two you want.</b></p>
+                <ul>
+                    <li>Red-green = 80 + 04 = <b>84</b></li>
+                    <li>Amber-amber = 40 + 08 = <b>48</b></li>
+                    <li>Green-red = 20 + 10 = <b>30</b></li>
+                    <li>Red-red = 80 + 10 = <b>90</b> (4 marks in 2024!)</li>
                 </ul>
 
     </section>
 
-    <section class="note-section" id="sec-samphire">
+    <section class="note-section" id="sec-programs">
 
-        <h2>Q2 (c) - Samphire (20 marks)</h2>
-            <p>Lots of text, laid out like the labs. <b>Practice the labs</b>, that's the best revision for this.</p>
+        <h2>14. Samphire Programs (Q2 c)</h2>
+            <p>Nearly every question is made of these pieces. <b>Write them out on paper until you don't need to look.</b> Comment your code, 2022 gave 4 marks for it.</p>
             <ul>
-                <li><b>First part:</b> write separate pieces of code, mostly subroutines. Each piece is marked on its own (e.g. 2 marks for one subroutine, 4 for another)</li>
-                <li><b>Second part:</b> combine the pieces into one program. About 8 parts worth 1, 2 or 4 marks (mostly 2)</li>
+                <li><b>Character to number:</b> <code>sub al, 30</code>. Back again: <code>add al, 30</code></li>
+                <li><b>Read 2 digits:</b> tens &times; 0A, plus the units</li>
+                <li><b>Write 2 digits:</b> <code>div</code> by 0A for the tens, <code>mod</code> 0A for the units</li>
+                <li><b>Loop n times:</b> <code>mov cl, n</code> ... <code>dec cl</code>, <code>jnz loop</code></li>
+                <li><b>Walk through memory:</b> keep the address in a register and <code>inc</code> it</li>
+            </ul>
+
+            <h3>Loop through memory: Hello (2024)</h3>
+            <div class="code-block">
+                <div class="code-title">hello_from_memory.asm</div>
+                <pre><code>  mov bl, 80     ; address of the first letter
+  mov cl, c0     ; start of the VDU
+  mov dl, 05     ; 5 letters
+loop:
+  mov al, [bl]   ; read a letter
+  mov [cl], al   ; write it to the VDU
+  inc bl
+  inc cl
+  dec dl
+  jnz loop
+  halt
+
+org 80
+db "Hello"
+end</code></pre>
+            </div>
+
+            <h3>Add 10 numbers from memory (2023)</h3>
+            <div class="code-block">
+                <div class="code-title">sum_ten_numbers.asm</div>
+                <pre><code>  mov bl, 80     ; address of the first number
+  mov al, 00     ; running total
+  mov cl, 0a     ; 10 numbers
+loop:
+  mov dl, [bl]   ; copy it to a register first
+  add al, dl
+  inc bl
+  dec cl
+  jnz loop
+
+  push al        ; copy the total to bl
+  pop bl
+  div al, 0a     ; tens
+  add al, 30
+  mov [c0], al
+  mod bl, 0a     ; units
+  add bl, 30
+  mov [c1], bl
+  halt
+
+org 80           ; data goes BEFORE end
+db 01
+db 02
+db 03
+db 04
+db 05
+db 06
+db 07
+db 08
+db 09
+db 0a
+end</code></pre>
+            </div>
+            <p>Shows <b>55</b>.</p>
+
+            <h3>Reverse 10 characters with the stack (2023)</h3>
+            <div class="code-block">
+                <div class="code-title">reverse_with_stack.asm</div>
+                <pre><code>  mov cl, 0a     ; 10 characters
+read:
+  in 00
+  push al        ; stack is last in, first out...
+  dec cl
+  jnz read
+  mov bl, c0     ; start of the VDU
+  mov cl, 0a
+write:
+  pop al         ; ...so they come back out reversed
+  mov [bl], al
+  inc bl
+  dec cl
+  jnz write
+  halt
+end</code></pre>
+            </div>
+
+            <h3>If / else (2025)</h3>
+            <p>If A &ge; B print A &minus; B, else print B &minus; A (single digits). <code>cmp</code>, jump to the else part, and <b>don't forget the jmp</b> that skips over it.</p>
+            <div class="code-block">
+                <div class="code-title">if_else.asm</div>
+                <pre><code>  in 00
+  sub al, 30
+  push al
+  pop bl         ; bl = A
+  in 00
+  sub al, 30     ; al = B
+  cmp bl, al
+  js else        ; S is set if A &lt; B
+  sub bl, al     ; A - B
+  add bl, 30
+  mov [c0], bl
+  jmp done       ; skip the else part
+else:
+  sub al, bl     ; B - A
+  add al, 30
+  mov [c0], al
+done:
+  halt
+end</code></pre>
+            </div>
+
+    </section>
+
+    <section class="note-section" id="sec-subs">
+
+        <h2>15. Subroutines and Combining Them (Q2 c)</h2>
+            <p>This is what Q2 (c) is built on. See <a href="../week_9/11_november_2026.html">Lecture 17</a> and <a href="assembly/lab4.ASM">my Lab 4</a>.</p>
+            <ul>
+                <li><b>First part:</b> write separate pieces, mostly subroutines. Each is marked on its own</li>
+                <li><b>Second part:</b> combine them into one program. About 8 parts of 1, 2 or 4 marks</li>
             </ul>
 
             <aside class="callout">
                 <span class="callout-title">Partial marks</span>
-                <p>You can answer any part on its own, but the second part uses the first part's subroutines. If you're stuck on a subroutine, write <code>call 70 ; does X</code> and keep going.</p>
+                <p>Stuck on a subroutine? Write <code>call 70 ; does X</code> and keep going. You can still get the marks for the second part.</p>
             </aside>
 
-            <h3 id="sec-commands">The commands (no code sheet, learn these)</h3>
-                <div class="table-wrap">
-                    <table>
-                        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
-                        <tr><td><code>mov al, 15</code></td><td>Put the number 15 in AL</td></tr>
-                        <tr><td><code>mov al, [15]</code> / <code>mov [15], al</code></td><td>Read from / write to address 15</td></tr>
-                        <tr><td><code>mov al, [bl]</code> / <code>mov [bl], al</code></td><td>Read from / write to the address held in BL</td></tr>
-                        <tr><td><code>add sub mul div mod</code></td><td>Arithmetic: <code>add al, bl</code> or <code>add al, 05</code>. The answer goes in the first register</td></tr>
-                        <tr><td><code>and or xor not</code></td><td>Bitwise logic</td></tr>
-                        <tr><td><code>inc al</code> / <code>dec al</code></td><td>Add / take 1</td></tr>
-                        <tr><td><code>cmp al, bl</code></td><td>Subtract without saving the result, just set the flags. Equal: Z set. BL bigger: S set</td></tr>
-                        <tr><td><code>jmp label</code></td><td>Always jump</td></tr>
-                        <tr><td><code>jz jnz</code></td><td>Jump if zero / not zero (equal / not equal after cmp)</td></tr>
-                        <tr><td><code>js jns</code></td><td>Jump if negative / not negative (less than / not less than after cmp)</td></tr>
-                        <tr><td><code>jo jno</code></td><td>Jump if overflow / no overflow</td></tr>
-                        <tr><td><code>in 00</code></td><td>Read a key from the keyboard into AL (as ASCII)</td></tr>
-                        <tr><td><code>out 01</code></td><td>Send AL to the traffic lights (84 red-green, 48 amber-amber, 30 green-red)</td></tr>
-                        <tr><td><code>push al</code> / <code>pop al</code></td><td>Put on / take off the stack</td></tr>
-                        <tr><td><code>call 70</code> / <code>ret</code></td><td>Push the return address and jump to 70 / pop it back into IP</td></tr>
-                        <tr><td><code>org 70</code></td><td>Directive: put the following code at address 70</td></tr>
-                        <tr><td><code>db 05</code></td><td>Directive: put the byte 05 in memory here</td></tr>
-                        <tr><td><code>end</code></td><td>End of the program</td></tr>
-                    </table>
-                </div>
-                <ul>
-                    <li>All numbers are <b>hex</b>: 10 is sixteen, 0A is ten</li>
-                    <li>The destination always comes first: <code>mov destination, source</code></li>
-                    <li><b>Not allowed:</b> <code>mov al, bl</code> (use <code>push bl</code> then <code>pop al</code>), or a number straight into memory (<code>mov [c0], 41</code>). Put it in a register first</li>
-                    <li>The VDU is <b>C0 to FF</b>. ASCII digit = number + 30</li>
-                </ul>
+            <h3>How call and ret work (2021, 2022)</h3>
+                <ol>
+                    <li><code>call 70</code> pushes the <b>return address</b> (the next instruction) onto the stack. SP moves down</li>
+                    <li><b>IP</b> is set to 70, so the subroutine runs</li>
+                    <li><code>ret</code> pops the return address back into <b>IP</b>. SP moves back up</li>
+                    <li>The main program carries on after the call</li>
+                </ol>
 
-            <h3>Building blocks to know off by heart</h3>
-                <ul>
-                    <li><b>Read a digit:</b> <code>in 00</code>, <code>sub al, 30</code></li>
-                    <li><b>Read a 2-digit number:</b> tens digit &times; 0A, plus the units digit</li>
-                    <li><b>Write a 2-digit number:</b> <code>div</code> a copy by 0A for the tens, <code>mod</code> 0A for the units, add 30 to each, then write them to C0 and C1</li>
-                    <li><b>Loop n times:</b> <code>mov cl, n</code> ... <code>dec cl</code>, <code>jnz loop</code></li>
-                    <li><b>Delay:</b> count a register down to 0 (or up until it overflows to 0)</li>
-                    <li><b>If/else:</b> <code>cmp</code>, a conditional jump to the else part, and a <code>jmp</code> at the end of the if part to skip over the else</li>
-                </ul>
-
-            <h3>Combining subroutines (the second part)</h3>
-                <ul>
-                    <li>The main program goes at the top. Each subroutine goes at its own <code>org</code> (e.g. 50, 70, 90), far enough apart that they don't overlap</li>
-                    <li>Pass values in and out with registers, and say which ones in a comment</li>
-                    <li>If a subroutine uses a register the main program needs, <code>push</code> it at the start and <code>pop</code> it before <code>ret</code></li>
-                    <li><b>Every push needs a pop before ret</b>, otherwise ret pops the wrong value and jumps somewhere random</li>
-                    <li>Don't let the code or stack run into the VDU (C0 to FF)</li>
-                </ul>
-
-            <h3>Past questions</h3>
-            <ul>
-                <li><b>2025:</b> a delay subroutine using AL, called with a 2-digit number from the keyboard (20 marks), and "compile" an if/else into Samphire (10 marks)</li>
-                <li><b>2023:</b> add 10 numbers stored from address 80 using ORG and DB, and show the result on the VDU (16 marks). Read 10 characters and write them to the VDU in reverse using the stack (10 marks)</li>
-            </ul>
+            <h3>Delay subroutine (2021, 2025)</h3>
             <div class="code-block">
                 <div class="code-title">delay_subroutine.asm</div>
                 <pre><code>start:
@@ -437,54 +744,100 @@ delay:
   dec al
   jnz delay      ; keep counting down until al = 0
   ret
-
 end</code></pre>
             </div>
+
+            <h3>Traffic lights with a delay (2024)</h3>
             <div class="code-block">
-                <div class="code-title">reverse_with_stack.asm</div>
-                <pre><code>  mov cl, 0a     ; 10 characters
-read:
+                <div class="code-title">traffic_lights.asm</div>
+                <pre><code>start:
+  mov al, 84     ; red-green
+  out 01
+  mov bl, 80     ; long delay
+  call 70
+  mov al, 48     ; amber-amber
+  out 01
+  mov bl, f0     ; short delay (closer to overflowing)
+  call 70
+  mov al, 30     ; green-red
+  out 01
+  mov bl, 80
+  call 70
+  mov al, 48     ; amber-amber
+  out 01
+  mov bl, f0
+  call 70
+  jmp start
+
+org 70           ; delay: count bl up until it overflows to 0
+delay:
+  inc bl
+  jnz delay
+  ret
+end</code></pre>
+            </div>
+
+            <h3>Combining: add two 2-digit numbers</h3>
+            <p>The same job as Lab 3, but built from a read subroutine and a write subroutine, like Lab 4.</p>
+            <div class="code-block">
+                <div class="code-title">add_with_subroutines.asm</div>
+                <pre><code>start:
+  call 30        ; first number into al
+  push al
+  pop cl         ; keep it in cl (READ doesn't use cl)
+  call 30        ; second number into al
+  add al, cl
+  call 50        ; show al on the VDU
+  jmp start
+
+org 30           ; READ: returns a 2-digit number in al
+  push bl        ; save bl
   in 00
-  push al        ; stack is last in, first out...
-  dec cl
-  jnz read
-  mov bl, c0     ; start of the VDU
-  mov cl, 0a
-write:
-  pop al         ; ...so they come back out reversed
-  mov [bl], al
-  inc bl
-  dec cl
-  jnz write
+  sub al, 30
+  mul al, 0a
+  push al
+  pop bl         ; bl = tens * 10
+  in 00
+  sub al, 30
+  add al, bl
+  pop bl         ; restore bl
+  ret
+
+org 50           ; WRITE: shows al at c0 and c1
+  push bl        ; save bl
+  push al
+  pop bl         ; copy the number
+  div al, 0a     ; tens
+  add al, 30
+  mov [c0], al
+  mod bl, 0a     ; units
+  add bl, 30
+  mov [c1], bl
+  pop bl         ; restore bl
+  ret
 end</code></pre>
             </div>
-            <div class="code-block">
-                <div class="code-title">sum_ten_numbers.asm</div>
-                <pre><code>  mov bl, 80     ; address of the first number
-  mov al, 0      ; running total
-  mov cl, 0a     ; 10 numbers
-loop:
-  mov dl, [bl]   ; arithmetic can't read memory directly, so copy it first
-  add al, dl
-  inc bl
-  dec cl
-  jnz loop
-  ; then split al into tens and units with DIV/MOD 0a,
-  ; add 30 to each and MOV them to [c0] and [c1] (like lab 3)
-  end
 
-org 80
-db 1
-db 2
-db 3
-db 4
-db 5
-db 6
-db 7
-db 8
-db 9
-db 0a</code></pre>
-            </div>
+            <h3>Rules for combining</h3>
+                <ul>
+                    <li>Main program at the top. Each subroutine gets its own <code>org</code>, far enough apart not to overlap</li>
+                    <li>Pass values in registers, and <b>say which ones in a comment</b></li>
+                    <li>If a subroutine uses a register the main program needs, <code>push</code> it at the start and <code>pop</code> it before <code>ret</code></li>
+                    <li><b>Every push needs a pop before ret</b>, otherwise ret pops the wrong value and jumps somewhere random</li>
+                    <li>Pop in the <b>opposite order</b> to the pushes</li>
+                </ul>
+            <p>Now try Q2 (c) on the <a href="sample_exam_paper.html">Sample Exam Paper</a>.</p>
+
+    </section>
+
+    <section class="note-section" id="sec-other">
+
+        <h2>Less Likely</h2>
+            <ul>
+                <li><b>Hard disk cylinders and transfer times</b> (2022) - not in my lecture notes this year</li>
+                <li><b>Seven segment display on Port 02</b> (2022) - only mentioned as a peripheral this year. The paper gave you the codes</li>
+                <li><b>Why a 4-byte text file takes 4KB on disk</b> - disk space is handed out in blocks</li>
+            </ul>
 
     </section>
 
