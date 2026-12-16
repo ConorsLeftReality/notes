@@ -22,7 +22,7 @@
     <div class="notepad-body">
 
     <h1>CS1115 - Winter Exam Revision</h1>
-    <p class="note-meta">Revision &middot; CS1115 &middot; Based on the Winter 2022 paper (the only one in the library)</p>
+    <p class="note-meta">Revision &middot; CS1115 &middot; Based on the Canvas sample paper, the Winter 2022 paper and Lectures 5-12</p>
 
     <aside class="callout warning">
         <span class="callout-title">Bring your exam timetable!</span>
@@ -34,9 +34,13 @@
         <legend>Contents</legend>
         <ul class="list-arrow">
         <li><a href="#sec-format">Exam Format</a></li>
-        <li><a href="#sec-html">Q1 and Q2 - HTML</a></li>
-        <li><a href="#sec-urls">Q3 - URLs and Web Servers</a></li>
-        <li><a href="#sec-css">Q4 and Q5 - Selectors and the Cascade</a></li>
+        <li><a href="#sec-papers">Practice Papers</a></li>
+        <li><a href="#sec-q1">Q1 - Pick the HTML Tag (15 marks)</a></li>
+        <li><a href="#sec-q2">Q2 - HTML Structure and Syntax (15 marks)</a></li>
+        <li><a href="#sec-q3">Q3 - URLs and Web Servers (15 marks)</a></li>
+        <li><a href="#sec-q4">Q4 - CSS Selectors (15 marks)</a></li>
+        <li><a href="#sec-q5">Q5 - The Cascade (15 marks)</a></li>
+        <li><a href="#sec-other">Less Likely / Could Still Come Up</a></li>
 
         <!--
         <li><a href="#sec-id">SECTION_NAME</a></li>
@@ -49,79 +53,398 @@
     <section class="note-section" id="sec-format">
 
         <h2>Exam Format</h2>
-            <p><b>90 minutes, 5 questions, 15 marks each, answer ALL</b> (about 18 minutes per question). Non-programmable calculators allowed.</p>
             <ul>
-                <li><b>Q1</b> - pick the right HTML tag and <b>justify</b> it</li>
-                <li><b>Q2</b> - spot the HTML error, external stylesheets, draw the DOM tree</li>
-                <li><b>Q3</b> - web server file system: absolute/relative URLs and which file gets served</li>
-                <li><b>Q4</b> - CSS selectors: what does it select and why</li>
-                <li><b>Q5</b> - the cascade: explain <b>why</b> a rule wins</li>
+                <li><b>Date:</b> not on Canvas. <b>Check your exam timetable</b> <!-- TODO: add the exam date and time --></li>
+                <li><b>90 minutes, 75 marks</b>, written, in person. The other 25 marks were the lab project (already in)</li>
+                <li><b>5 questions of 15 marks, answer ALL</b>. That's <b>18 minutes per question</b>, about 1.2 minutes per mark</li>
+                <li>Silent non-programmable calculators allowed (you won't need one). No reference sheet</li>
+                <li>Bring pens and your exam timetable</li>
             </ul>
-            
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Question</th><th>Topic</th><th>Parts</th><th>Time</th></tr></thead>
+                    <tr><td><a href="#sec-q1">Q1</a></td><td>Pick the semantic HTML tag</td><td>5 &times; 3 marks</td><td>18 min</td></tr>
+                    <tr><td><a href="#sec-q2">Q2</a></td><td>HTML structure and syntax</td><td>4-5 parts, 2-7 marks</td><td>18 min</td></tr>
+                    <tr><td><a href="#sec-q3">Q3</a></td><td>URLs and web servers</td><td>1 + 4 + 4 + 6 marks</td><td>18 min</td></tr>
+                    <tr><td><a href="#sec-q4">Q4</a></td><td>CSS selectors</td><td>5 &times; 3 marks</td><td>18 min</td></tr>
+                    <tr><td><a href="#sec-q5">Q5</a></td><td>The cascade</td><td>5 &times; 3 marks</td><td>18 min</td></tr>
+                </table>
+            </div>
+            <p>The sample paper and the 2022 paper are laid out <b>exactly the same way</b>. Same topic in each question, same kind of parts, nearly the same marks.</p>
+
             <aside class="callout">
-                <span class="callout-title">Note</span>
-                <p>The library only has the 2022 paper for this module, so the later stuff could easily come up too. Don't skip it: <a href="../week_7/29_october_2026.html">box model (13-14)</a>, <a href="../week_8/5_november_2026.html">page layout, flexbox and grid (15-16)</a>, <a href="../week_9/12_november_2026.html">responsive design (17)</a>, <a href="../week_10/17_november_2026.html">text and fonts (18)</a>, <a href="../week_10/19_november_2026.html">custom properties (19)</a>, <a href="../week_11/24_november_2026.html">floating and positioning (20)</a> and <a href="../week_11/26_november_2026.html">transitions and animations (21)</a>.</p>
+                <span class="callout-title">ALWAYS EXPLAIN WHY</span>
+                <p>Derek doesn't just want the answer or the definition. He wants the <b>answer plus the reason</b>. Often more than one answer can be right, and the <b>explanation</b> is what gets the marks. Q1 even says "to obtain credit, you <b>must</b> briefly justify each answer", and Q5 says "explain why <b>in detail</b>".</p>
+                <p>For a 3-mark part, write the answer, then 1-2 sentences of <b>because...</b> that point at the actual HTML or rule in the question.</p>
+            </aside>
+
+            <h3>Where each topic came up</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Topic</th><th>Lectures</th><th>Sample</th><th>2022</th></tr></thead>
+                    <tr><td><a href="#sec-q1">Semantic tags (article, h1, em, strong, b, i...)</a></td><td>9</td><td>Q1 i-v (a CV)</td><td>Q1 i-v (a review)</td></tr>
+                    <tr><td><a href="#sec-q2-errors">Spot the HTML error</a></td><td>8</td><td>Q2 i (nested list)</td><td>Q2 i (<code>&lt;link&gt;</code> with content)</td></tr>
+                    <tr><td><a href="#sec-q2-fragments">Links to an id (fragments)</a></td><td>7</td><td>Q2 ii</td><td>-</td></tr>
+                    <tr><td><a href="#sec-q2-head">Write the &lt;head&gt;</a></td><td>8, 10</td><td>Q2 iii</td><td>-</td></tr>
+                    <tr><td><a href="#sec-q2-external">External stylesheets</a></td><td>10</td><td>Q2 iv</td><td>Q2 ii</td></tr>
+                    <tr><td><a href="#sec-q2-tree">Draw the tree (DOM)</a></td><td>8</td><td>-</td><td>Q2 iii (7 marks)</td></tr>
+                    <tr><td><a href="#sec-q2-table">Write a table (rowspan, colspan)</a></td><td>-</td><td>Q2 v (6 marks)</td><td>Q2 iv (4 marks)</td></tr>
+                    <tr><td><a href="#sec-q3">Hosted files, absolute and relative URLs, which file is served</a></td><td>5, 6, 7</td><td>Q3 i-iv</td><td>Q3 i-iv</td></tr>
+                    <tr><td><a href="#sec-q4">Combinators: why is it (not) selected?</a></td><td>11</td><td>Q4 i-v</td><td>Q4 i-iv</td></tr>
+                    <tr><td><a href="#sec-q4-shortest">Shortest equivalent selector</a></td><td>11</td><td>-</td><td>Q4 v</td></tr>
+                    <tr><td><a href="#sec-q5">Inheritance, specificity, order</a></td><td>10, 12</td><td>Q5 i-v</td><td>Q5 i-v</td></tr>
+                </table>
+            </div>
+
+            <aside class="callout">
+                <span class="callout-title">Short on time?</span>
+                <p>Q3, Q4 and Q5 are 45 marks of <b>pure method</b>, and the method never changes. Learn the <a href="#sec-q5">cascade steps</a>, the <a href="#sec-q4">4 combinators</a> and the <a href="#sec-q3">DocumentRoot rule</a> first. Then the <a href="#sec-q1">tag table</a> for Q1.</p>
             </aside>
 
     </section>
 
-    <section class="note-section" id="sec-html">
+    <section class="note-section" id="sec-papers">
 
-        <h2>Q1 and Q2 - HTML</h2>
-            <p>Tags to choose from were: <code>article, b, div, em, h1, i, p, section, strong, span</code>. See <a href="../week_5/13_october_2026.html">Lecture 9</a></p>
-            <ul>
-                <li><b>article</b> - self-contained, makes sense on its own (a review, a blog post)</li>
-                <li><b>section</b> - a themed chunk of a page, usually with a heading</li>
-                <li><b>strong</b> = importance, <b>em</b> = stress emphasis (changes the meaning when read aloud)</li>
-                <li><b>b</b> = draw attention with no extra importance (product names), <b>i</b> = different voice (a technical term, a phrase from another language)</li>
-                <li><b>div / span</b> - no meaning at all, only use when nothing else fits (block / inline)</li>
-            </ul>
-            <p><code>&lt;link rel="stylesheet" href="styles.css"&gt;Stylesheet&lt;/link&gt;</code> is wrong because <b>link is a void element</b>: no content and no closing tag.</p>
-            <p>Advantage of an <b>external</b> stylesheet: one file styles every page on the site, so a change only has to be made once (and the browser can cache it).</p>
-            <p>DOM tree: html at the top, head and body under it, and every nested tag is a child of the tag it's inside. Text and <code>img</code> are leaves.</p>
+        <h2>Practice Papers</h2>
+            <p>There are only two, and both are in this year's format.</p>
+            <ol>
+                <li><a href="https://ucc.instructure.com/courses/95066/files/11108252?wrap=1">Sample paper</a> (Canvas, Sample Exam module) - <b>do this one timed</b>, 90 minutes. Derek wrote it for this year. The examples on this page are different, so they won't spoil it</li>
+                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/ComputerScience/CS1115Winter2022_23.pdf">Winter 2022</a> (needs your UCC login) - same layout. Its answers are worked through on this page, tagged (2022)</li>
+            </ol>
+            <h3>Labs</h3>
+            <p>For writing real HTML and CSS: <a href="https://ucc.instructure.com/courses/95066/assignments/284469">Lab 01</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284470">02</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284471">03</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284472">04</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284473">05</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284474">06</a> and <a href="https://ucc.instructure.com/courses/95066/assignments/284475">07-09</a>. The <a href="http://www.cs.ucc.ie/~dgb/courses/wd1.html">lecture slides</a> also have exercises, Lecture 12's especially.</p>
 
     </section>
 
-    <section class="note-section" id="sec-urls">
+    <section class="note-section" id="sec-q1">
 
-        <h2>Q3 - URLs and Web Servers</h2>
-            <p>See <a href="../week_3/12am_tuesday_and_3pm_thursday.html">Lectures 5 and 6</a> and <a href="../week_4/6_october_2026.html">Lecture 7</a></p>
-            <p>The 2022 server had <code>DocumentRoot "/www"</code>, <code>ErrorDocument 404 /error.html</code> and <code>DirectoryIndex index.html</code>. Files: /www/index.html, /www/error.html, /www/dairy/{index, milk, curd}.html, /www/images/cow.jpg and /meat/beef.html.</p>
+        <h2>Q1 - Pick the HTML Tag (15 marks)</h2>
+            <p>From <a href="../week_5/13_october_2026.html">Lecture 9</a>. Came up in the sample and 2022. You get a chunk of a page with <code>TAG_A</code> to <code>TAG_E</code> and pick from: <b>article, b, div, em, h1, i, p, section, strong, span</b>.</p>
+            <p><b>Method: say what the content IS (its meaning), not how it looks. Then name the tag and give the reason.</b></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Tag</th><th>Means</th><th>Use it for</th></tr></thead>
+                    <tr><td><code>article</code></td><td>Self-contained thematic grouping</td><td>Could be copied onto another site and still make sense: a review, blog post, news story, advert</td></tr>
+                    <tr><td><code>section</code></td><td>Thematic grouping, part of a bigger whole</td><td>One part of a page, e.g. one part of a CV. Usually has a heading</td></tr>
+                    <tr><td><code>h1</code></td><td>Heading</td><td>The title of the article or section it's in</td></tr>
+                    <tr><td><code>p</code></td><td>Paragraph</td><td>A block of text</td></tr>
+                    <tr><td><code>strong</code></td><td>Strong importance</td><td>Important, serious or urgent. A warning</td></tr>
+                    <tr><td><code>em</code></td><td>Emphasis</td><td>Stress, often for contrast. Changes how you'd say it out loud</td></tr>
+                    <tr><td><code>i</code></td><td>Interesting text, set apart</td><td>Titles, names, technical terms, phrases in another language</td></tr>
+                    <tr><td><code>b</code></td><td>Bring to attention</td><td>Keywords or key phrases, with no extra importance. E.g. product names</td></tr>
+                    <tr><td><code>div</code> / <code>span</code></td><td>Nothing at all</td><td><b>Last resort</b>, when nothing else fits (block / phrase)</td></tr>
+                </table>
+            </div>
+            <p><b>Traps:</b> <code>b</code> doesn't mean bold and <code>i</code> doesn't mean italic. The browser's default stylesheet just happens to show them that way. So never justify with "because it should be bold".</p>
+
+            <h3>E.G. A cafe's blog post</h3>
+            <div class="code-block">
+                <div class="code-title">cafe_post.html</div>
+                <pre><code>&lt;TAG_A&gt;
+  &lt;TAG_B&gt;Our new menu&lt;/TAG_B&gt;
+  &lt;p&gt;
+    Try the &lt;TAG_C&gt;croque monsieur&lt;/TAG_C&gt;. It's &lt;TAG_D&gt;not&lt;/TAG_D&gt;
+    just a toasted sandwich. &lt;TAG_E&gt;Contains nuts.&lt;/TAG_E&gt;
+  &lt;/p&gt;
+&lt;/TAG_A&gt;</code></pre>
+            </div>
             <ul>
-                <li><b>Files hosted:</b> only things inside the DocumentRoot, so <b>6</b> (beef.html is outside /www)</li>
-                <li><b>Absolute URLs</b> from /www/dairy/index.html: <code>/images/cow.jpg</code>, <code>/dairy/curd.html</code></li>
-                <li><b>Relative URLs</b> from the same page: <code>../images/cow.jpg</code>, <code>curd.html</code></li>
-                <li><code>http://www.exam.org/</code> &rarr; /www/index.html (DirectoryIndex)</li>
-                <li><code>http://www.exam.org/dairy/</code> &rarr; /www/dairy/index.html</li>
-                <li><code>http://www.exam.org/meat/beef.html</code> &rarr; /www/meat/beef.html doesn't exist, so a 404 and <b>/www/error.html</b> is served</li>
+                <li><b>A = article</b>, because the post is self-contained. It would still make sense copied onto another site</li>
+                <li><b>B = h1</b>, because it's the heading of the article</li>
+                <li><b>C = i</b>, because it's a phrase from another language (French), set apart from the English around it</li>
+                <li><b>D = em</b>, because "not" is stressed for contrast. Saying it out loud, you'd lean on it</li>
+                <li><b>E = strong</b>, because it's a serious warning (an allergy), not just stress</li>
             </ul>
+            <p><b>Check:</b> each reason talks about the <b>meaning</b> of the words, never the look. If you can argue for two tags, pick one and justify it. The justification is what earns the marks.</p>
+            <p><b>Practice:</b> 2022 Q1 (a product review) and the sample's Q1 (a CV). Think about whether the whole thing is self-contained (article) or one part of something bigger (section).</p>
 
     </section>
 
-    <section class="note-section" id="sec-css">
+    <section class="note-section" id="sec-q2">
 
-        <h2>Q4 and Q5 - Selectors and the Cascade</h2>
-            <p>See <a href="../week_6/22_october_2026.html">Lecture 11 - Selectors</a> and <a href="../week_7/27_october_2026.html">Lecture 12 - Conflicts</a></p>
+        <h2>Q2 - HTML Structure and Syntax (15 marks)</h2>
+            <p>From Lectures <a href="../week_4/6_october_2026.html">7</a>, <a href="../week_4/8_october_2026.html">8</a> and <a href="../week_5/15_october_2026.html">10</a>. A mix of small parts. Both papers had "what's wrong", "advantage of external stylesheets" and "write a table".</p>
+
+            <h3 id="sec-q2-errors">What's wrong with this HTML?</h3>
+                <p><b>Method: name the rule it breaks, then say how to fix it.</b></p>
+                <ul>
+                    <li><b>Void elements</b> (<code>&lt;link&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;img&gt;</code>) have <b>no content and no end tag</b>. So <code>&lt;link rel="stylesheet" href="styles.css"&gt;Stylesheet&lt;/link&gt;</code> is wrong (2022)</li>
+                    <li><b><code>ul</code> and <code>ol</code> can only contain <code>li</code></b>. A nested list has to go <b>inside an <code>li</code></b>, not straight inside the outer list</li>
+                    <li><code>p</code> can't contain <code>p</code>, <code>ul</code> or <code>ol</code></li>
+                    <li>Nesting must close in the right order: <code>&lt;p&gt;&lt;em&gt;...&lt;/em&gt;&lt;/p&gt;</code>, not <code>&lt;p&gt;&lt;em&gt;...&lt;/p&gt;&lt;/em&gt;</code></li>
+                    <li>An <code>id</code> must be <b>unique</b> on the page</li>
+                </ul>
+                <p>E.G. <code>&lt;p&gt;Shopping: &lt;ul&gt;&lt;li&gt;eggs&lt;/li&gt;&lt;/ul&gt;&lt;/p&gt;</code> is wrong <b>because</b> a <code>p</code> can't contain a list. Fix: close the <code>p</code> before the <code>ul</code>.</p>
+
+            <h3 id="sec-q2-fragments">Linking to part of a page (fragments)</h3>
+                <p><b>Rule: to jump to an element with <code>id="x"</code>, the link is <code>href="#x"</code>.</b> The <code>#</code> marks a fragment.</p>
+                <p>E.G. <code>&lt;a href="/menu"&gt;</code> doesn't jump to <code>&lt;h2 id="menu"&gt;</code>. <b>Why:</b> without the <code>#</code>, <code>/menu</code> is an <b>absolute pathname</b>, so the browser asks the server for a file or folder called menu at the top of the site. It needs <code>href="#menu"</code>.</p>
+
+            <h3 id="sec-q2-head">Write the &lt;head&gt;</h3>
+                <p><b>Method: charset, title, stylesheet link. Work out the relative URL from the page's folder.</b></p>
+                <p>E.G. A page at <code>http://www.shop.ie/about.html</code> with a stylesheet at <code>http://www.shop.ie/css/main.css</code>:</p>
+                <div class="code-block">
+                    <div class="code-title">head_example.html</div>
+                    <pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8" /&gt;
+  &lt;title&gt;About us&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/main.css" /&gt;
+&lt;/head&gt;</code></pre>
+                </div>
+                <p><b>Check:</b> about.html is in the top folder, so going into <code>css/</code> from there gives <code>css/main.css</code>. No leading <code>/</code>, because that would make it absolute. <code>meta</code> and <code>link</code> are void, so they get no end tag.</p>
+
+            <h3 id="sec-q2-external">Why external stylesheets? (2022, Sample)</h3>
+                <p><b>One file styles every page</b>, so a change is made once and the whole site stays consistent. An embedded <code>&lt;style&gt;</code> only styles its own page, so you'd have to copy it into every page and keep the copies the same. (The browser can also cache the one file.)</p>
+                <p>It also keeps HTML (structure) separate from CSS (looks). As Derek says, you build the house, then you paint it.</p>
+
+            <h3 id="sec-q2-tree">Draw the tree (2022, 7 marks)</h3>
+                <p><b>Method: each element is a node. Whatever is directly inside it is its child, in order. Text and <code>img</code> are leaves.</b></p>
+                <p>2022's page drawn out:</p>
+                <div class="code-block">
+                    <div class="code-title">milk_tree.txt</div>
+                    <pre><code>html
+├── head
+│   └── title
+│       └── "Milk!"
+└── body
+    └── ul
+        ├── li ── "I like milk."
+        ├── li ── "You like milk."
+        └── li
+            ├── "We"
+            ├── em ── "all"
+            ├── " like milk!"
+            └── img</code></pre>
+                </div>
+                <p><b>Check:</b> every start tag in the HTML is exactly one box in the tree, and the third <code>li</code> keeps its children in the same order as the text.</p>
+
+            <h3 id="sec-q2-table">Write a table (2022, Sample)</h3>
+                <p><b>Method: one <code>tr</code> per row. A cell spanning 2 rows gets <code>rowspan="2"</code>. A cell spanning 2 columns gets <code>colspan="2"</code>. Skip any cell that's already covered from above.</b></p>
+                <p>E.G. "Fruit" covers 2 rows on the left. "Price" covers 2 columns, with Small and Large under it:</p>
+                <div class="code-block">
+                    <div class="code-title">fruit_table.html</div>
+                    <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th rowspan="2"&gt;Fruit&lt;/th&gt;
+    &lt;th colspan="2"&gt;Price&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Small&lt;/th&gt;
+    &lt;th&gt;Large&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Apple&lt;/td&gt;
+    &lt;td&gt;1&lt;/td&gt;
+    &lt;td&gt;2&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                </div>
+                <p><b>Check:</b> count the columns in each row, counting a <code>colspan</code> as 2 and a cell spanning down from above as 1. Every row should come to 3. Row 2 only has 2 cells because Fruit covers its first column.</p>
+                <p>2022 was the same shape: <code>&lt;td rowspan="2"&gt;Milk&lt;/td&gt;&lt;td colspan="2"&gt;Milk&lt;/td&gt;</code> in row 1, then 2 plain cells in row 2. Use <code>th</code> for heading cells and <code>td</code> for data. An empty cell is just <code>&lt;td&gt;&lt;/td&gt;</code>.</p>
+
+    </section>
+
+    <section class="note-section" id="sec-q3">
+
+        <h2>Q3 - URLs and Web Servers (15 marks)</h2>
+            <p>From Lectures <a href="../week_3/12am_tuesday_and_3pm_thursday.html">5 and 6</a> and <a href="../week_4/6_october_2026.html">7</a>. Came up in the sample and 2022, <b>with exactly the same 4 parts</b>. You get a file tree and an <code>httpd.conf</code>.</p>
+            <p><b>Method: the server only sees what's inside the DocumentRoot. To serve a URL, it sticks the URL's pathname onto the end of the DocumentRoot.</b></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Directive</th><th>What it does</th></tr></thead>
+                    <tr><td><code>DocumentRoot "/srv/site"</code></td><td>The folder the website lives in. A URL's <code>/</code> means this folder</td></tr>
+                    <tr><td><code>DirectoryIndex index.html</code></td><td>If the URL names a folder, serve that folder's index.html</td></tr>
+                    <tr><td><code>ErrorDocument 404 /oops.html</code></td><td>If the file doesn't exist, serve /oops.html (inside the DocumentRoot)</td></tr>
+                </table>
+            </div>
+
+            <h3>E.G. A made-up server</h3>
+            <div class="code-block">
+                <div class="code-title">server.txt</div>
+                <pre><code>ServerName www.shop.ie
+DocumentRoot "/srv/site"
+ErrorDocument 404 /oops.html
+DirectoryIndex index.html
+
+/srv
+├── site
+│   ├── index.html
+│   ├── oops.html
+│   ├── img
+│   │   └── logo.png
+│   ├── blog
+│   │   └── post.html
+│   └── shop
+│       ├── index.html
+│       ├── hats.html
+│       └── socks.html
+└── private
+    └── notes.html</code></pre>
+            </div>
+
+            <h3>i) How many files are hosted? (1 mark)</h3>
+                <p>Count the <b>files</b> (not folders) inside the DocumentRoot only: index, oops, logo, post, and the 3 in shop = <b>7</b>. <b>Why:</b> notes.html is outside <code>/srv/site</code>, so no URL can reach it.</p>
+
+            <h3>ii) Absolute URLs, from /srv/site/shop/index.html (4 marks)</h3>
+                <p><b>Start with <code>/</code>, which means the DocumentRoot. Then write the path down from there.</b></p>
+                <ul>
+                    <li>logo.png &rarr; <code>/img/logo.png</code></li>
+                    <li>hats.html &rarr; <code>/shop/hats.html</code></li>
+                </ul>
+                <p><b>Trap:</b> not <code>/srv/site/img/logo.png</code>. An absolute URL starts at the DocumentRoot, not the root of the file system.</p>
+
+            <h3>iii) Relative URLs, from the same page (4 marks)</h3>
+                <p><b>Start from the folder the page is in. <code>../</code> goes up one folder. No leading <code>/</code>.</b></p>
+                <ul>
+                    <li>logo.png &rarr; <code>../img/logo.png</code> (up from shop to site, then into img)</li>
+                    <li>hats.html &rarr; <code>hats.html</code> (same folder, so just the name)</li>
+                </ul>
+
+            <h3>iv) Which file is served? (6 marks)</h3>
+                <p><b>DocumentRoot + the URL's pathname. If it's a folder, add the DirectoryIndex. If that doesn't exist, it's the 404 page.</b></p>
+                <ul>
+                    <li><code>http://www.shop.ie/</code> &rarr; the folder /srv/site/, so <b>/srv/site/index.html</b> (DirectoryIndex)</li>
+                    <li><code>http://www.shop.ie/shop/</code> &rarr; <b>/srv/site/shop/index.html</b> (DirectoryIndex)</li>
+                    <li><code>http://www.shop.ie/blog/</code> &rarr; blog has no index.html, so 404 and <b>/srv/site/oops.html</b></li>
+                    <li><code>http://www.shop.ie/private/notes.html</code> &rarr; looks for /srv/site/private/notes.html, which doesn't exist, so 404 and <b>/srv/site/oops.html</b></li>
+                </ul>
+                <p><b>Check:</b> every answer starts with the DocumentRoot. For the 404 page, the ErrorDocument path is also inside the DocumentRoot.</p>
+
+            <h3>2022 answers</h3>
+                <p>DocumentRoot "/www", ErrorDocument 404 /error.html, DirectoryIndex index.html. Files: /www/index.html, /www/error.html, /www/dairy/{index, milk, curd}.html, /www/images/cow.jpg and /meat/beef.html.</p>
+                <ul>
+                    <li>i) <b>6</b>, because beef.html is outside /www</li>
+                    <li>ii) From /www/dairy/index.html: <code>/images/cow.jpg</code>, <code>/dairy/curd.html</code></li>
+                    <li>iii) <code>../images/cow.jpg</code>, <code>curd.html</code></li>
+                    <li>iv) <code>/</code> &rarr; /www/index.html. <code>/dairy/</code> &rarr; /www/dairy/index.html. <code>/meat/beef.html</code> &rarr; /www/meat/beef.html doesn't exist, so /www/error.html</li>
+                </ul>
+
+    </section>
+
+    <section class="note-section" id="sec-q4">
+
+        <h2>Q4 - CSS Selectors (15 marks)</h2>
+            <p>From <a href="../week_6/22_october_2026.html">Lecture 11</a>. Came up in the sample and 2022. Derek said in the lecture that <b>find selectors will be in the exam, filter selectors won't</b>.</p>
+            <p><b>Method: read the selector right to left. The last part says what's selected, and the parts before it say what has to be around it.</b></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Selector</th><th>Selects</th></tr></thead>
+                    <tr><td><code>*</code></td><td>Every element</td></tr>
+                    <tr><td><code>E</code> / <code>#I</code> / <code>.C</code></td><td>Tag name E / the id I / class C</td></tr>
+                    <tr><td><code>E F</code></td><td>F <b>anywhere inside</b> E (descendant, any depth)</td></tr>
+                    <tr><td><code>E &gt; F</code></td><td>F <b>directly inside</b> E (child, one level only)</td></tr>
+                    <tr><td><code>E + F</code></td><td>F <b>straight after</b> an E, same parent (next sibling)</td></tr>
+                    <tr><td><code>E ~ F</code></td><td>F <b>anywhere after</b> an E, same parent (later sibling)</td></tr>
+                </table>
+            </div>
+            <p><b>Traps:</b> siblings need the <b>same parent</b>. Text isn't an element, so it never counts as a sibling or a child. <code>+</code> and <code>~</code> only look <b>backwards</b>, so the first child is never selected by them.</p>
+
+            <h3>E.G. (always answer "because...")</h3>
+            <div class="code-block">
+                <div class="code-title">menu.html</div>
+                <pre><code>&lt;div id="A"&gt;
+  &lt;h2 id="B"&gt;Menu&lt;/h2&gt;
+  &lt;ul id="C"&gt;
+    &lt;li id="D" class="hot"&gt;Soup &lt;i id="E"&gt;du jour&lt;/i&gt;&lt;/li&gt;
+    &lt;li id="F"&gt;Bread&lt;/li&gt;
+    &lt;li id="G" class="hot"&gt;Stew&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p id="H"&gt;Prices include &lt;i id="I"&gt;VAT&lt;/i&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+            </div>
             <ul>
-                <li><code>A B</code> - B anywhere inside A (descendant)</li>
-                <li><code>A &gt; B</code> - B directly inside A (child)</li>
-                <li><code>A + B</code> - B straight after A, same parent (adjacent sibling)</li>
-                <li><code>A ~ B</code> - any B after A, same parent (general sibling)</li>
+                <li><code>div &gt; i</code> selects <b>nothing</b>, because both <code>i</code>s have a parent of <code>li</code> or <code>p</code>, not <code>div</code>. They're descendants of the div, not children</li>
+                <li><code>div i</code> selects <b>E and I</b>, because a space means descendant at any depth</li>
+                <li><code>li + li</code> selects <b>F and G</b>, because each comes straight after another <code>li</code> with the same parent. D isn't selected, because it's the first child, so nothing comes before it</li>
+                <li><code>h2 + p</code> selects <b>nothing</b>, because the <code>ul</code> sits between the h2 and the p. But <code>h2 ~ p</code> selects <b>H</b>, because <code>~</code> allows a gap</li>
+                <li><code>* + *</code> selects <b>4</b>: C, F, G and H, because each is an element with another element straight before it, same parent. E and I are the first elements in their parents (the text before E doesn't count)</li>
             </ul>
-            <p>2022 examples (milk pudding list): <code>h1 li</code> selects nothing because no li is inside the h1. <code>li &gt; .solid</code> misses cardamom because its parent is a ul, not an li. <code>#B &gt; #H &gt; * &gt; li ~ li</code> picks the 2nd-4th method steps, and the shortest selector for the same thing was <code>.cool</code>.</p>
-            <h3>Who wins a conflict?</h3>
+
+            <h3 id="sec-q4-shortest">Shortest equivalent selector (2022)</h3>
+                <p><b>Work out exactly what the long selector picks. Then find a short selector that picks the same elements and nothing else.</b></p>
+                <p>E.G. <code>#A &gt; #C &gt; li ~ li</code> picks F and G. <code>li + li</code> picks the same two, and there are no other <code>li</code>s on the page, so it's a valid shorter answer. <code>.hot</code> is wrong because it picks D and G.</p>
+
+            <h3>2022 answers</h3>
+                <ul>
+                    <li><code>h1 li</code>: cardamom isn't selected, because the h1 only contains text, so no <code>li</code> is inside it</li>
+                    <li><code>li .solid</code>: cardamom is selected, because it has class solid and it's inside <code>li#C</code> (a descendant, 2 levels down)</li>
+                    <li><code>li &gt; .solid</code>: cardamom isn't selected, because its parent is <code>ul#D</code>, not an <code>li</code></li>
+                    <li><code>* + *</code>: <b>7</b> (B, F, G, H, K, L, M), because those are the elements with another element straight before them, same parent</li>
+                    <li><code>#B &gt; #H &gt; * &gt; li ~ li</code> picks K, L, M, and <b><code>.cool</code></b> picks exactly the same 3</li>
+                </ul>
+
+    </section>
+
+    <section class="note-section" id="sec-q5">
+
+        <h2>Q5 - The Cascade (15 marks)</h2>
+            <p>From Lectures <a href="../week_5/15_october_2026.html">10</a> (inheritance) and <a href="../week_7/27_october_2026.html">12</a> (conflicts). Came up in the sample and 2022. The answer (the colour) is given, so <b>all the marks are for explaining why, in detail</b>.</p>
+            <p><b>Method: (1) Does any rule select the element directly? If yes, it wins over anything inherited. If no, it inherits from its parent. (2) If several direct rules clash: specificity, then the later rule wins.</b></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Step</th><th>Who wins</th></tr></thead>
+                    <tr><td>Direct vs inherited</td><td>A rule that selects the element <b>directly always wins</b>, even against an id on its parent</td></tr>
+                    <tr><td>Origin</td><td>Your (author) stylesheet beats the browser's default one</td></tr>
+                    <tr><td>Specificity <b>(ids, classes, elements)</b></td><td>Compare left to right. <code>#E</code> (1,0,0) beats <code>div ul li i</code> (0,0,4)</td></tr>
+                    <tr><td>Order</td><td>Same specificity: the <b>later</b> rule wins</td></tr>
+                </table>
+            </div>
+            <p><code>*</code> and the combinators (space, <code>&gt;</code>, <code>+</code>, <code>~</code>) add nothing to specificity. Only colour, fonts and text properties are inherited. Borders aren't.</p>
+
+            <aside class="callout">
+                <span class="callout-title">How to write it</span>
+                <p>For each rule: <b>does it select the element directly or only an ancestor?</b> Give its specificity as (a,b,c). Then say which step decides it. Three short sentences gets the 3 marks.</p>
+            </aside>
+
+            <h3>E.G. Why is "du jour" (E) blue? Same HTML as Q4</h3>
+            <div class="code-block">
+                <div class="code-title">cascade_examples.css</div>
+                <pre><code>/* i)   */ div { color: green; }       li { color: blue; }
+/* ii)  */ #E { color: blue; }         div &gt; ul &gt; li &gt; i { color: green; }
+/* iii) */ #A { color: green; }        ul i { color: blue; }
+/* iv)  */ ul li { color: green; }     div li { color: blue; }
+/* v)   */ #C i { color: green; }      #A i { color: blue; }</code></pre>
+            </div>
+            <ol>
+                <li><b>Inherited from the nearest ancestor.</b> Neither rule selects the <code>i</code>, so E inherits its colour from its parent, li#D. The <code>li</code> rule selects D directly, which beats D inheriting green from the div. So D is blue, and E inherits blue</li>
+                <li><b>Specificity.</b> Both rules select E directly. <code>#E</code> is (1,0,0) and <code>div &gt; ul &gt; li &gt; i</code> is (0,0,4). One id beats any number of element names, so blue, even though the green rule is later and longer</li>
+                <li><b>Direct beats inherited.</b> <code>ul i</code> selects E directly (0,0,2). <code>#A</code> only selects the div, so E could only inherit green from it. A direct rule always beats an inherited value, even one from an id, so blue</li>
+                <li><b>Order.</b> Neither rule selects the <code>i</code>, so E inherits from li#D. Both rules select D, and both are (0,0,2). Same specificity, so the later rule wins: D is blue, and E inherits blue</li>
+                <li><b>Order.</b> Both rules select E directly, and both are (1,0,1). Same specificity, so the later rule, <code>#A i</code>, wins: blue</li>
+            </ol>
+            <p><b>Check:</b> each answer names the rule that wins, says whether it's direct or inherited, and gives the step that decided it.</p>
+
+            <h3>2022 answers ("Chill the pudding" = <code>li#K.cool</code>, inside <code>ul#I</code> inside <code>li#H</code>)</h3>
                 <ol>
-                    <li>A rule that targets the element <b>directly</b> always beats a value it <b>inherits</b> from a parent (even if the parent's rule uses an id)</li>
-                    <li>Then <b>specificity</b>: ids (1,0,0) &gt; classes (0,1,0) &gt; element names (0,0,1). <code>#K</code> beats <code>ul &gt; li &gt; ul &gt; li</code></li>
-                    <li>Same specificity: the rule that comes <b>last</b> wins</li>
+                    <li><code>ul</code> green, <code>.cool</code> blue: <code>.cool</code> selects K directly, but <code>ul</code> only reaches K by inheritance. Direct beats inherited</li>
+                    <li><code>li</code> green, <code>.cool</code> blue: both select K directly. <code>.cool</code> (0,1,0) beats <code>li</code> (0,0,1)</li>
+                    <li><code>ul &gt; li &gt; ul &gt; li</code> green, <code>#K</code> blue: both direct. <code>#K</code> (1,0,0) beats (0,0,4)</li>
+                    <li><code>#K</code> blue, <code>#H</code> green: <code>#H</code> is K's ancestor, so it can only be inherited. <code>#K</code> is direct, so it wins, even though <code>#H</code> is also an id and comes later</li>
+                    <li><code>li ~ li</code> green, <code>li + li</code> blue: both select K (J is straight before it) and both are (0,0,2). Same specificity, so the later rule wins</li>
                 </ol>
-            
-            <aside class="callout">
-                <span class="callout-title">Exam tip</span>
-                <p>Q5 says "explain why <b>in detail</b>". Say which rules match the element, whether each one is direct or inherited, and the specificity of each.</p>
-            </aside>
 
     </section>
+
+    <section class="note-section" id="sec-other">
+
+        <h2>Less Likely / Could Still Come Up</h2>
+            <p>Neither paper asked about Lectures 13-21. A one-line explanation of each, just in case:</p>
+            <ul>
+                <li><b>Box model</b> (<a href="../week_7/29_october_2026.html">13</a>, <a href="../week_8/3_november_2026.html">14</a>) - every element is a box: content, then padding, border and margin. See <a href="the_box_model.png">the diagram</a></li>
+                <li><b>Page layout</b> (<a href="../week_8/5_november_2026.html">15</a>, <a href="../week_9/10_november_2026.html">16</a>) - CSS grid and multi-column layouts</li>
+                <li><b>Responsive design</b> (<a href="../week_9/12_november_2026.html">17</a>) - one page that adapts to the screen size, using media queries</li>
+                <li><b>Text and fonts</b> (<a href="../week_10/17_november_2026.html">18</a>) - these are the inherited properties</li>
+                <li><b>Custom properties</b> (<a href="../week_10/19_november_2026.html">19</a>) - CSS variables, e.g. <code>--main: red;</code> then <code>var(--main)</code></li>
+                <li><b>Floating and positioning</b> (<a href="../week_11/24_november_2026.html">20</a>) - taking elements out of the normal flow</li>
+                <li><b>Dynamic effects</b> (<a href="../week_11/26_november_2026.html">21</a>) - transitions and transforms</li>
+                <li><b>URL parts</b> (<a href="../week_3/12am_tuesday_and_3pm_thursday.html">5</a>) - <code>scheme://host:port/pathname?query#fragment</code>. Port 80 by default (443 for HTTPS)</li>
+                <li><b>Status codes</b> - 2xx success, 3xx redirect, 4xx client error (404), 5xx server error</li>
+                <li><b>Character sets</b> (<a href="../week_4/8_october_2026.html">8</a>) - Unicode, UTF-8, and <code>&amp;lt;</code> <code>&amp;gt;</code> <code>&amp;amp;</code> for reserved characters</li>
+            </ul>
+
+    </section>
+
 
     <!-- SECTION TEMPLATE -->
     <!--
