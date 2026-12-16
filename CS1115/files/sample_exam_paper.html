@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CS1115 - Sample Exam Paper Answers</title>
+
+    <link rel="stylesheet" href="../../win95.css">
+    <link rel="stylesheet" href="../../notes.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#c0c0c0">
+</head>
+
+<body class="win95-desktop">
+
+<div class="window notepad">
+
+    <div class="title-bar">
+    <div class="title-bar-text">CS1115 - Sample Exam Paper Answers - Notepad</div>
+    </div>
+
+    <div class="notepad-body">
+
+    <h1>CS1115 - Sample Exam Paper Answers</h1>
+    <p class="note-meta">Practice &middot; CS1115 &middot; Answers to Derek's official sample paper (Canvas) &middot; See the <a href="winter_exam_revision.html">Winter Exam Revision</a></p>
+
+
+    <fieldset>
+        <legend>Contents</legend>
+        <ul class="list-arrow">
+        <li><a href="#sec-rules">How to use this</a></li>
+        <li><a href="#sec-q1">Question 1 - Pick the HTML tag (15 marks)</a></li>
+        <li><a href="#sec-q2">Question 2 - HTML structure and syntax (15 marks)</a></li>
+        <li><a href="#sec-q3">Question 3 - URLs and web servers (15 marks)</a></li>
+        <li><a href="#sec-q4">Question 4 - CSS selectors (15 marks)</a></li>
+        <li><a href="#sec-q5">Question 5 - The cascade (15 marks)</a></li>
+
+        <!--
+        <li><a href="#sec-id">SECTION_NAME</a></li>
+        -->
+
+        </ul>
+    </fieldset>
+
+
+    <section class="note-section" id="sec-rules">
+
+        <h2>How to use this</h2>
+            <ul>
+                <li><b>Open the paper:</b> <a href="https://ucc.instructure.com/courses/95066/files/11108252?wrap=1">CS1115_Sample.pdf</a> (Canvas, Sample Exam module)</li>
+                <li><b>90 minutes, 75 marks, answer ALL 5 questions.</b> 18 minutes per question</li>
+                <li>Write your answers on paper first, then click <b>Answer</b> under each part to mark yourself</li>
+            </ul>
+
+            <aside class="callout">
+                <span class="callout-title">The answer isn't enough</span>
+                <p>Derek wants the answer <b>and why</b>. Some parts (especially Q1) have more than one right answer, and the <b>explanation</b> is what gets the marks. Mark yourself down if you wrote an answer with no "because...".</p>
+            </aside>
+
+    </section>
+
+    <section class="note-section" id="sec-q1">
+
+        <h2>Question 1 - Pick the HTML tag (15 marks)</h2>
+            <p>The CV extract: "Criminal convictions", "high integrity", "stealing a pig" and "very small". 3 marks each, and you <b>must justify</b> every answer.</p>
+
+            <p><b>i)</b> TAG_A <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>section</b>, because it's one themed part (criminal convictions) of a bigger whole, the CV. It isn't self-contained: copied onto another site on its own, it wouldn't make sense as a standalone thing, so it's not an article. It has its own heading, which sections usually do.</p>
+            </details>
+
+            <p><b>ii)</b> TAG_B <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>h1</b>, because "Criminal convictions" is the heading (title) of the section that TAG_A wraps.</p>
+            </details>
+
+            <p><b>iii)</b> TAG_C <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>em</b>, because the writer is stressing "high integrity", which sets up the contrast with the confession that follows. Read aloud, you'd lean on it.</p>
+                <p><b>strong</b> is also defensible if you argue it's the important claim of the sentence. Either way, the justification is what gets the marks.</p>
+            </details>
+
+            <p><b>iv)</b> TAG_D <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>strong</b>, because it's the serious, important information: a criminal conviction, which an employer really needs to notice.</p>
+                <p><b>b</b> also works if you argue it's the key phrase being brought to the reader's attention, with no extra importance.</p>
+            </details>
+
+            <p><b>v)</b> TAG_E <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>em</b>, because "very small" is stressed for contrast: it plays down the crime. It changes how you'd say the sentence out loud, which is exactly what em is for.</p>
+            </details>
+
+            <p><b>Never</b> justify with "because it should be bold/italic". b and i aren't about the look, and neither is anything else here. div and span are wrong too: they have no meaning, so they're a last resort when nothing else fits.</p>
+
+    </section>
+
+    <section class="note-section" id="sec-q2">
+
+        <h2>Question 2 - HTML structure and syntax (15 marks)</h2>
+
+            <p><b>i)</b> What's wrong with the badgers / wombats / squirrels list? <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>The inner <code>&lt;ul&gt;</code> sits directly inside the outer <code>&lt;ul&gt;</code>, between two <code>li</code>s. That breaks the rule that a <code>ul</code> can <b>only contain <code>li</code> elements</b>. The nested list belongs to wombats, so it has to go <b>inside the wombats <code>li</code></b>:</p>
+                <div class="code-block">
+                    <div class="code-title">fixed_list.html</div>
+                    <pre><code>&lt;ul&gt;
+  &lt;li&gt;badgers&lt;/li&gt;
+  &lt;li&gt;wombats
+    &lt;ul&gt;
+      &lt;li&gt;common wombat&lt;/li&gt;
+      &lt;li&gt;hairy-nosed wombat&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;squirrels&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </div>
+            </details>
+
+            <p><b>ii)</b> Why doesn't <code>&lt;a href="/top"&gt;</code> jump to <code>&lt;h1 id="top"&gt;</code>? <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Without a <code>#</code>, <code>/top</code> is an <b>absolute pathname</b>, not a fragment. The browser asks the server for a resource called <code>top</code> in the DocumentRoot, which isn't the h1 on this page. To jump to the element with id top, it must be <code>href="#top"</code>, because the <code>#</code> marks a fragment.</p>
+            </details>
+
+            <p><b>iii)</b> Give the <code>&lt;head&gt;</code> for http://www.webdev.com/index.html with charset, title and a relative link to /styles/styles.css. <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <div class="code-block">
+                    <div class="code-title">head.html</div>
+                    <pre><code>&lt;head&gt;
+  &lt;meta charset="utf-8" /&gt;
+  &lt;title&gt;Web Development&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles/styles.css" /&gt;
+&lt;/head&gt;</code></pre>
+                </div>
+                <p><b>Why <code>styles/styles.css</code>:</b> index.html is in the top folder of the site, so from there you go into the <code>styles</code> folder. There's no leading <code>/</code>, because that would make it absolute, and the question asks for relative. <code>meta</code> and <code>link</code> are void elements, so they get no end tag.</p>
+            </details>
+
+            <p><b>iv)</b> One advantage of external over embedded stylesheets. <b>(2 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>One file can style every page of the site.</b> So a change is made in one place and every page stays consistent. An embedded stylesheet only styles its own page, so you'd have to copy it into every page and keep all the copies the same. (Also: the browser can cache the one file.)</p>
+            </details>
+
+            <p><b>v)</b> Write the "Hours of sleep" table. <b>(6 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Ann's <b>10</b> covers both Sat and Sun, so it gets <code>rowspan="2"</code>. That means the Sun row only has 2 cells of its own.</p>
+                <div class="code-block">
+                    <div class="code-title">sleep_table.html</div>
+                    <pre><code>&lt;table&gt;
+  &lt;caption&gt;Hours of sleep&lt;/caption&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Day&lt;/th&gt;
+    &lt;th&gt;Ann&lt;/th&gt;
+    &lt;th&gt;Ben&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Fri&lt;/th&gt;
+    &lt;td&gt;6&lt;/td&gt;
+    &lt;td&gt;2&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Sat&lt;/th&gt;
+    &lt;td rowspan="2"&gt;10&lt;/td&gt;
+    &lt;td&gt;3&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Sun&lt;/th&gt;
+    &lt;td&gt;18&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                </div>
+                <p><b>Check:</b> every row comes to 3 columns. The Sun row is Sun + (Ann's 10 from above) + 18. "Hours of sleep" is the <code>caption</code>, because it's the table's title. The day names and people's names are <code>th</code> because they're headings. The numbers are <code>td</code>. No borders, as the question says.</p>
+            </details>
+
+    </section>
+
+    <section class="note-section" id="sec-q3">
+
+        <h2>Question 3 - URLs and web servers (15 marks)</h2>
+            <p>DocumentRoot is <code>/var/www/html</code>, ErrorDocument 404 is <code>/errors/bad_urls.html</code>, DirectoryIndex is index.html. The <b>dogs</b> folder is in <code>/var/www</code>, <b>outside</b> the DocumentRoot.</p>
+
+            <p><b>i)</b> How many files does the server host? <b>(1 mark)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>8</b>: index.html, errors/bad_urls.html, fish/guppies.html, fish/catfish.html, and the 4 in cats (index, persian, siamese, tonkinese). <b>Why not 9:</b> rottweiler.html is in /var/www/dogs, outside the DocumentRoot, so no URL can reach it.</p>
+            </details>
+
+            <p><b>ii)</b> Absolute URLs, from /var/www/html/cats/index.html, for (a) guppies.html and (b) cats/index.html. <b>(4 marks)</b></p>
+            <details><summary>Answer</summary>
+                <ul>
+                    <li>(a) <code>/fish/guppies.html</code></li>
+                    <li>(b) <code>/cats/index.html</code> (or <code>/cats/</code>, because DirectoryIndex serves index.html for the folder)</li>
+                </ul>
+                <p><b>Why:</b> an absolute URL starts with <code>/</code>, which means the <b>DocumentRoot</b>, not the file system root. So it's not <code>/var/www/html/fish/guppies.html</code>.</p>
+            </details>
+
+            <p><b>iii)</b> Relative URLs, from the same page, for (a) guppies.html and (b) persian.html. <b>(4 marks)</b></p>
+            <details><summary>Answer</summary>
+                <ul>
+                    <li>(a) <code>../fish/guppies.html</code>, because <code>../</code> goes up from cats to html, then into fish</li>
+                    <li>(b) <code>persian.html</code>, because it's in the same folder (cats) as the page, so just the name</li>
+                </ul>
+            </details>
+
+            <p><b>iv)</b> Which files are served for these URLs? <b>(6 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Rule: <b>DocumentRoot + the URL's pathname</b>. If that's a folder, add the DirectoryIndex. If the file doesn't exist, serve the ErrorDocument.</p>
+                <ul>
+                    <li>(a) <code>http://www.exam.org/</code> &rarr; <b>/var/www/html/index.html</b>. <code>/</code> is the DocumentRoot folder, so DirectoryIndex adds index.html</li>
+                    <li>(b) <code>http://www.exam.org/cats/</code> &rarr; <b>/var/www/html/cats/index.html</b>. A folder again, so DirectoryIndex</li>
+                    <li>(c) <code>http://www.exam.org/dogs/rottweiler.html</code> &rarr; the server looks for /var/www/html/dogs/rottweiler.html, which <b>doesn't exist</b>, because dogs is outside the DocumentRoot. So it's a 404 and it serves <b>/var/www/html/errors/bad_urls.html</b></li>
+                </ul>
+            </details>
+
+    </section>
+
+    <section class="note-section" id="sec-q4">
+
+        <h2>Question 4 - CSS selectors (15 marks)</h2>
+            <p>The mojito HTML: <code>section#A</code> contains <code>h1#B</code> then <code>ol#C</code>. The ol has 7 <code>li</code>s (D, F, H, J, L, N, P), and each li contains one <code>b</code> (E, G, I, K, M, O, Q). "crush" is <code>b#E</code> inside <code>li#D</code>.</p>
+
+            <p><b>i)</b> <code>section &gt; b</code>: why is "crush" not selected? <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><code>&gt;</code> only selects <b>children</b> (one level down). The parent of b#E is <b>li#D</b>, not the section. E is a descendant of the section (section &rarr; ol &rarr; li &rarr; b), but not its child. In fact, no b is a child of the section, so nothing is selected.</p>
+            </details>
+
+            <p><b>ii)</b> <code>section b</code>: why is "crush" selected this time? <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>A space means <b>descendant at any depth</b>. b#E is inside li#D, which is inside ol#C, which is inside the section. So E is a descendant of the section and is selected (and so are all the other b's).</p>
+            </details>
+
+            <p><b>iii)</b> <code>li + li</code>: why F, H, J, L, N, P but not D? <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><code>li + li</code> selects an li whose <b>immediately preceding sibling</b> is an li. F, H, J, L, N and P each have another li straight before them, with the same parent (ol#C). D is the <b>first child</b> of the ol, so nothing comes before it and it's not selected.</p>
+            </details>
+
+            <p><b>iv)</b> <code>b + b</code>: why is nothing selected? <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>For <code>b + b</code>, two b's would need the <b>same parent</b>, one straight after the other. But every b is the only element in its own li. The b's are in different li's, so they're cousins, not siblings. (The text in the li isn't an element, so it doesn't count either.)</p>
+            </details>
+
+            <p><b>v)</b> <code>h1 li</code>: are all the li's selected? <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p><b>No, none are.</b> <code>h1 li</code> means li elements inside an h1. h1#B only contains the text "Instructions". The li's are inside ol#C, which is the h1's <b>sibling</b>, not its descendant.</p>
+            </details>
+
+    </section>
+
+    <section class="note-section" id="sec-q5">
+
+        <h2>Question 5 - The cascade (15 marks)</h2>
+            <p>Same HTML. "crush" (b#E) is blue every time, so <b>all the marks are for explaining why in detail</b>. For each rule, say whether it selects E <b>directly</b> or only an ancestor, give the specificity as (ids, classes, elements), and say which step decides it.</p>
+
+            <p><b>i)</b> <code>section { color: green; }  li { color: blue; }</code> <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Neither rule selects b#E, so E <b>inherits</b> its colour from its parent, li#D. The <code>li</code> rule selects D directly. That beats D inheriting green from the section, because a value set directly always wins over an inherited one. So D is blue, and E inherits blue from D, its nearest ancestor.</p>
+            </details>
+
+            <p><b>ii)</b> <code>#E { color: blue; }  section &gt; ol &gt; li &gt; b { color: green; }</code> <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Both rules select E directly, so it's a conflict. <b>Specificity:</b> <code>#E</code> is (1,0,0) and <code>section &gt; ol &gt; li &gt; b</code> is (0,0,4). One id beats any number of element names, so <code>#E</code> wins and E is blue, even though the green rule is longer and comes later. (Order only matters when the specificity is equal.)</p>
+            </details>
+
+            <p><b>iii)</b> <code>#A { color: green; }  section &gt; ol &gt; li &gt; b { color: blue; }</code> <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>This is <b>not</b> a specificity question. <code>#A</code> only selects the section, so E could only get green by inheriting it. <code>section &gt; ol &gt; li &gt; b</code> selects E <b>directly</b>. A value set directly always beats an inherited one, even when the inherited one comes from an id rule. So E is blue.</p>
+            </details>
+
+            <p><b>iv)</b> <code>ol li { color: green; }  section li { color: blue; }</code> <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Neither rule selects the b, so E <b>inherits</b> from li#D. Both rules select D, which is a conflict. Both are (0,0,2), so specificity ties and <b>order</b> decides: the later rule, <code>section li</code>, wins. So D is blue, and E inherits blue.</p>
+            </details>
+
+            <p><b>v)</b> <code>#D b { color: green; }  #C b { color: blue; }</code> <b>(3 marks)</b></p>
+            <details><summary>Answer</summary>
+                <p>Both rules select E directly: E is a b inside li#D, and also inside ol#C. That's a conflict. Both are (1,0,1), so specificity ties. It doesn't matter that D is "closer" to E. <b>Order</b> decides: the later rule, <code>#C b</code>, wins, so E is blue.</p>
+            </details>
+
+    </section>
+
+
+    <!-- SECTION TEMPLATE -->
+    <!--
+
+    <section class="note-section" id="sec-id">
+
+        <h2>INTRODUCTION_SECTION</h2>
+            <p>ENTER_TEXT_HERE</p>
+
+    </section>
+
+    -->
+
+    <!-- INFO BUBBLE TEMPLATE -->
+    <!--
+
+    <aside class="callout">
+        <span class="callout-title">BUBBLE_TITLE</span>
+        <p></p>
+    </aside>
+
+    -->
+
+    <!-- CODE BLOCK TEMPLATE -->
+    <!--
+
+    <div class="code-block">
+        <div class="code-title">example_arithmetic_operation.sql</div>
+        <pre><code> WRITE_CODE_HERE
+
+        </code></pre>
+    </div>
+
+    -->
+
+    <!-- IMAGE BLOCK TEMPLATE -->
+    <!--
+
+    <figure class="note-image">
+        <img alt="ALTERNATIVE_TEXT_HERE" width="320"
+            src="FILEPATH_HERE">
+        <figcaption>CAPTION_HERE</figcaption>
+    </figure>
+
+    -->
+    
+    </div>
+
+    <div class="status-bar">
+    <p class="status-bar-field">CS1115 - Sample Exam Paper Answers</p>
+    <p class="status-bar-field">Winter Exams 2026</p>
+    </div>
+</div>
+
+<!-- Taskbar -->
+<div class="taskbar">
+    <a class="start-button" href="../../index.html">Start</a>
+    <div class="taskbar-divider"></div>
+
+    <ul class="taskbar-nav">
+    <li><a class="taskbar-item" href="../cs1115_index.html">Back to CS1115 Home</a></li>
+    </ul>
+</div>
+
+</body>
+</html>
