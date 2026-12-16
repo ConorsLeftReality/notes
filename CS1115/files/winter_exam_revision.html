@@ -55,7 +55,7 @@
         <h2>Exam Format</h2>
             <ul>
                 <li><b>Date:</b> not on Canvas. <b>Check your exam timetable</b> <!-- TODO: add the exam date and time --></li>
-                <li><b>90 minutes, 75 marks</b>, written, in person. The other 25 marks were the lab project (already in)</li>
+                <li><b>90 minutes, 75 marks</b>, written, in person. The other 25 marks are the lab project (due 2pm, 16 December)</li>
                 <li><b>5 questions of 15 marks, answer ALL</b>. That's <b>18 minutes per question</b>, about 1.2 minutes per mark</li>
                 <li>Silent non-programmable calculators allowed (you won't need one). No reference sheet</li>
                 <li>Bring pens and your exam timetable</li>
@@ -370,7 +370,7 @@ DirectoryIndex index.html
                     <li><code>h1 li</code>: cardamom isn't selected, because the h1 only contains text, so no <code>li</code> is inside it</li>
                     <li><code>li .solid</code>: cardamom is selected, because it has class solid and it's inside <code>li#C</code> (a descendant, 2 levels down)</li>
                     <li><code>li &gt; .solid</code>: cardamom isn't selected, because its parent is <code>ul#D</code>, not an <code>li</code></li>
-                    <li><code>* + *</code>: <b>7</b> (B, F, G, H, K, L, M), because those are the elements with another element straight before them, same parent</li>
+                    <li><code>* + *</code>: <b>7</b> (B, F, G, H, K, L, M), because those are the elements with another element straight before them, same parent. Worth adding: in a full page, <code>body</code> would match too, because it comes straight after <code>head</code></li>
                     <li><code>#B &gt; #H &gt; * &gt; li ~ li</code> picks K, L, M, and <b><code>.cool</code></b> picks exactly the same 3</li>
                 </ul>
 
@@ -390,7 +390,7 @@ DirectoryIndex index.html
                     <tr><td>Order</td><td>Same specificity: the <b>later</b> rule wins</td></tr>
                 </table>
             </div>
-            <p><code>*</code> and the combinators (space, <code>&gt;</code>, <code>+</code>, <code>~</code>) add nothing to specificity. Only colour, fonts and text properties are inherited. Borders aren't.</p>
+            <p>For order, inline styles count as later than embedded, and embedded as later than external (<a href="../week_7/27_october_2026.html">Lecture 12</a>). <code>*</code> and the combinators (space, <code>&gt;</code>, <code>+</code>, <code>~</code>) add nothing to specificity. Only colour, fonts and text properties are inherited. Borders aren't.</p>
 
             <aside class="callout">
                 <span class="callout-title">How to write it</span>
