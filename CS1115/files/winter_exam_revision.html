@@ -88,7 +88,7 @@
                     <tr><td><a href="#sec-q2-head">Write the &lt;head&gt;</a></td><td>8, 10</td><td>Q2 iii</td><td>-</td></tr>
                     <tr><td><a href="#sec-q2-external">External stylesheets</a></td><td>10</td><td>Q2 iv</td><td>Q2 ii</td></tr>
                     <tr><td><a href="#sec-q2-tree">Draw the tree (DOM)</a></td><td>8</td><td>-</td><td>Q2 iii (7 marks)</td></tr>
-                    <tr><td><a href="#sec-q2-table">Write a table (rowspan, colspan)</a></td><td>-</td><td>Q2 v (6 marks)</td><td>Q2 iv (4 marks)</td></tr>
+                    <tr><td><a href="#sec-q2-table">Write a table (rowspan, colspan)</a></td><td>3, 4 (slides)</td><td>Q2 v (6 marks)</td><td>Q2 iv (4 marks)</td></tr>
                     <tr><td><a href="#sec-q3">Hosted files, absolute and relative URLs, which file is served</a></td><td>5, 6, 7</td><td>Q3 i-iv</td><td>Q3 i-iv</td></tr>
                     <tr><td><a href="#sec-q4">Combinators: why is it (not) selected?</a></td><td>11</td><td>Q4 i-v</td><td>Q4 i-iv</td></tr>
                     <tr><td><a href="#sec-q4-shortest">Shortest equivalent selector</a></td><td>11</td><td>-</td><td>Q4 v</td></tr>
@@ -109,7 +109,7 @@
             <p>There are only two, and both are in this year's format.</p>
             <ol>
                 <li><a href="https://ucc.instructure.com/courses/95066/files/11108252?wrap=1">Sample paper</a> (Canvas, Sample Exam module) - <b>do this one timed</b>, 90 minutes. Derek wrote it for this year. The examples on this page are different, so they won't spoil it. Then mark it with the <a href="sample_exam_paper.html">worked answers</a></li>
-                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/ComputerScience/CS1115Winter2022_23.pdf">Winter 2022</a> (needs your UCC login) - same layout. Its answers are worked through on this page, tagged (2022)</li>
+                <li><a href="https://uccireland.sharepoint.com/sites/PastExamPapers/Shared%20Documents/ComputerScience/CS1115Winter2022_23.pdf">Winter 2022</a> (needs your UCC login) - same layout. It's a <b>scanned</b> PDF, so you can't search or copy from it. Its answers are worked through on this page, tagged (2022)</li>
             </ol>
             <h3>Labs</h3>
             <p>For writing real HTML and CSS: <a href="https://ucc.instructure.com/courses/95066/assignments/284469">Lab 01</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284470">02</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284471">03</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284472">04</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284473">05</a>, <a href="https://ucc.instructure.com/courses/95066/assignments/284474">06</a> and <a href="https://ucc.instructure.com/courses/95066/assignments/284475">07-09</a>. The <a href="http://www.cs.ucc.ie/~dgb/courses/wd1.html">lecture slides</a> also have exercises, Lecture 12's especially.</p>
@@ -119,7 +119,7 @@
     <section class="note-section" id="sec-q1">
 
         <h2>Q1 - Pick the HTML Tag (15 marks)</h2>
-            <p>From <a href="../week_5/13_october_2026.html">Lecture 9</a>. Came up in the sample and 2022. You get a chunk of a page with <code>TAG_A</code> to <code>TAG_E</code> and pick from: <b>article, b, div, em, h1, i, p, section, strong, span</b>.</p>
+            <p>From <a href="../week_5/13_october_2026.html">Lecture 9</a>. Came up in the sample and 2022. You get a chunk of a page with <code>TAG_A</code> to <code>TAG_E</code> and pick from a list the paper gives you. <b>The list changes:</b> 2022 allowed article, b, div, em, h1, i, p, section, strong, span. The Sample had the same but <b>no p</b>. So read the list before answering.</p>
             <p><b>Method: say what the content IS (its meaning), not how it looks. Then name the tag and give the reason.</b></p>
 
             <div class="table-wrap">
@@ -158,6 +158,41 @@
             </ul>
             <p><b>Check:</b> each reason talks about the <b>meaning</b> of the words, never the look. If you can argue for two tags, pick one and justify it. The justification is what earns the marks.</p>
             <p><b>Practice:</b> 2022 Q1 (a product review) and the sample's Q1 (a CV). Think about whether the whole thing is self-contained (article) or one part of something bigger (section).</p>
+
+            <h3 id="sec-q1-asked">Asked so far</h3>
+                <p><b>(2022)</b> A grocery store's customer review: "This is awesome". "I bought a gallon of Avonmore Full-Fat Milk. It's easily twice as good as Avonmore Half-Fat Milk. It's perfect for pouring on cereal, making a mug of cocoa and restoring tarnished silverware. Unfortunately, there is a limited range of available colours: I could only find white." Tags allowed: article, b, div, em, h1, i, p, section, strong, span.</p>
+                <ul>
+                    <li><b>TAG_A (whole review) = article</b>, because a customer review is self-contained. It would still make sense copied onto another site, like a blog post or news story</li>
+                    <li><b>TAG_B ("This is awesome") = h1</b>, because it's the heading of the review</li>
+                    <li><b>TAG_C (the two milk names) = b</b>, because they're product names: keywords brought to the reader's attention, with no extra importance. (<b>i</b> is arguable too, since Lecture 9 lists names under i. Justify whichever you pick)</li>
+                    <li><b>TAG_D ("easily") = em</b>, because it's stressed. Read aloud, you'd lean on "easily"</li>
+                    <li><b>TAG_E (the three uses) = b</b>, because they're key phrases picked out for the reader, not important or urgent (so not strong), and not stressed (so not em). The silverware one is the joke, but that's not a reason for a tag</li>
+                </ul>
+                <details><summary>Sample paper answers - do the paper timed first</summary>
+                    <p><b>(Sample)</b> A CV extract, "Criminal convictions". Tags allowed: article, b, div, em, h1, i, section, strong, span (<b>no p</b>).</p>
+                    <ul>
+                        <li><b>TAG_A = section</b>, because it's one themed part of a bigger whole (the CV). It isn't self-contained, so it's not an article</li>
+                        <li><b>TAG_B = h1</b>, because "Criminal convictions" is the heading of that section</li>
+                        <li><b>TAG_C ("high integrity") = em</b>, because it's stressed to set up the contrast with the confession. (strong is defensible if you argue it's the important claim)</li>
+                        <li><b>TAG_D ("stealing a pig") = strong</b>, because it's serious, important information an employer must notice. (b also works: a key phrase brought to attention)</li>
+                        <li><b>TAG_E ("very small") = em</b>, because it's stressed to play down the crime. It changes how you'd say it out loud</li>
+                    </ul>
+                </details>
+
+            <h3 id="sec-q1-could">Could also be asked</h3>
+                <p>Same setup, other answers. Each one with the reason you'd write.</p>
+                <ul>
+                    <li><b>div:</b> a block wrapper with no meaning, only there so CSS can style it. Because nothing else fits, and div is the last resort (Lecture 9)</li>
+                    <li><b>span:</b> a word or phrase with no meaning, only there so CSS or JavaScript can target it, e.g. a price to colour. It's the phrase-level last resort</li>
+                    <li><b>p:</b> a block of running text. Only if p is in the list</li>
+                    <li><b>article vs section:</b> a news story, press release, blog post, comment, advert or review is an <b>article</b> (it could be reused elsewhere). A chapter, one part of a CV, or the "Ingredients" part of a recipe is a <b>section</b> (part of something bigger)</li>
+                    <li><b>b vs strong:</b> a keyword or product name is <b>b</b>. A warning like "Do not touch the wires" is <b>strong</b> (important, serious or urgent)</li>
+                    <li><b>i vs em:</b> a foreign phrase (<i>du jour</i>), a book or film title, a technical term or a ship's name is <b>i</b>. A word stressed for contrast ("I said <em>Tuesday</em>") is <b>em</b></li>
+                    <li><b>Heading or not:</b> only the title of the article or section is a heading. Headings go by importance (h1 for the title, h2 for its sections), and you never skip a level just for the look (Lecture 3 slides)</li>
+                    <li><b>Why mark it up at all?</b> It gives CSS and JavaScript something to target, and tells screen readers and search engine crawlers what the content means (Lecture 9)</li>
+                    <li><b>If the list ever has the HTML5 structure tags</b> (Lecture 9): <b>header</b> = introductory content, <b>nav</b> = a menu of navigation links, <b>main</b> = the main content (one per page), <b>aside</b> = loosely related, e.g. an advert sidebar, <b>footer</b> = author, copyright and so on</li>
+                    <li><b>Trap:</b> HTML5 renamed b and i (bold &rarr; bring to attention, italic &rarr; interesting text, Lecture 10). Never justify with "because it's bold"</li>
+                </ul>
 
     </section>
 
@@ -243,6 +278,95 @@
                 <p><b>Check:</b> count the columns in each row, counting a <code>colspan</code> as 2 and a cell spanning down from above as 1. Every row should come to 3. Row 2 only has 2 cells because Fruit covers its first column.</p>
                 <p>2022 was the same shape: <code>&lt;td rowspan="2"&gt;Milk&lt;/td&gt;&lt;td colspan="2"&gt;Milk&lt;/td&gt;</code> in row 1, then 2 plain cells in row 2. Use <code>th</code> for heading cells and <code>td</code> for data. An empty cell is just <code>&lt;td&gt;&lt;/td&gt;</code>.</p>
 
+            <h3 id="sec-q2-asked">Asked so far</h3>
+                <ul>
+                    <li><b>(2022) i)</b> What's wrong with <code>&lt;link rel="stylesheet" href="styles.css"&gt;Stylesheet&lt;/link&gt;</code>? (2) <b>link is a void element</b>, so it has no content and no end tag. It should be <code>&lt;link rel="stylesheet" href="styles.css" /&gt;</code></li>
+                    <li><b>(2022) ii)</b> One advantage of external over embedded stylesheets (2). See <a href="#sec-q2-external">above</a>: one file styles every page, so a change is made once and the site stays consistent</li>
+                    <li><b>(2022) iii)</b> Draw the tree for the "Milk!" page (7). Worked in full <a href="#sec-q2-tree">above</a></li>
+                    <li><b>(2022) iv)</b> Write the table: Milk spanning 2 rows | Milk spanning 2 columns, then Milk | Milk under the second one (4):
+                        <div class="code-block">
+                            <div class="code-title">milk_table.html</div>
+                            <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td rowspan="2"&gt;Milk&lt;/td&gt;
+    &lt;td colspan="2"&gt;Milk&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Milk&lt;/td&gt;
+    &lt;td&gt;Milk&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                        </div>
+                        Row 2 only has 2 cells, because the first Milk already covers its first column</li>
+                </ul>
+                <details><summary>Sample paper answers - do the paper timed first</summary>
+                    <ul>
+                        <li><b>i)</b> A <code>ul</code> nested straight inside a <code>ul</code>, between two <code>li</code>s (2). A ul can <b>only contain li</b>, so the nested list must go <b>inside the li it belongs to</b> (wombats), before that li's end tag</li>
+                        <li><b>ii)</b> Why <code>&lt;a href="/top"&gt;</code> doesn't jump to <code>&lt;h1 id="top"&gt;</code> (2). Without <code>#</code>, <code>/top</code> is an <b>absolute pathname</b>, so the browser asks the server for a resource called top. It must be <code>href="#top"</code>, because <code>#</code> marks a fragment</li>
+                        <li><b>iii)</b> The <code>&lt;head&gt;</code> for http://www.webdev.com/index.html (3): <code>&lt;meta charset="utf-8" /&gt;</code>, a <code>&lt;title&gt;</code>, and <code>&lt;link rel="stylesheet" href="styles/styles.css" /&gt;</code>. Relative, because index.html is in the top folder, so you go into styles/ from there with no leading <code>/</code></li>
+                        <li><b>iv)</b> One advantage of external over embedded (2). Same as 2022: one file styles every page</li>
+                        <li><b>v)</b> "Hours of sleep" (6). Ann's 10 covers Sat and Sun, so it gets <code>rowspan="2"</code>, and the Sun row has only 2 cells of its own:
+                            <div class="code-block">
+                                <div class="code-title">sleep_table.html</div>
+                                <pre><code>&lt;table&gt;
+  &lt;caption&gt;Hours of sleep&lt;/caption&gt;
+  &lt;tr&gt;&lt;th&gt;Day&lt;/th&gt;&lt;th&gt;Ann&lt;/th&gt;&lt;th&gt;Ben&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th&gt;Fri&lt;/th&gt;&lt;td&gt;6&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th&gt;Sat&lt;/th&gt;&lt;td rowspan="2"&gt;10&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th&gt;Sun&lt;/th&gt;&lt;td&gt;18&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                            </div>
+                        </li>
+                    </ul>
+                    <p>All of these are worked in more detail on the <a href="sample_exam_paper.html">sample answers page</a>.</p>
+                </details>
+
+            <h3 id="sec-q2-could">Could also be asked</h3>
+                <p><b>What's wrong with this HTML?</b> (Lectures 3, 7, 8). Name the rule, then the fix.</p>
+                <ul>
+                    <li><code>&lt;img src="cow.jpg"&gt;Cow&lt;/img&gt;</code>: img is <b>void</b>, so no content and no end tag. Same for meta and link</li>
+                    <li><code>&lt;ul&gt;&lt;p&gt;Milk&lt;/p&gt;&lt;/ul&gt;</code>: a ul or ol can only contain li</li>
+                    <li><code>&lt;p&gt;Shopping: &lt;ul&gt;...&lt;/ul&gt;&lt;/p&gt;</code>: a p can't contain ul, ol or another p</li>
+                    <li><code>&lt;p&gt;&lt;em&gt;Hi&lt;/p&gt;&lt;/em&gt;</code>: bad nesting. Close the inner element first</li>
+                    <li>Two elements with <code>id="top"</code>: an id must be unique, or a link to #top and the selector #top are ambiguous (Lecture 7)</li>
+                    <li><code>&lt;img src="chart.png" /&gt;</code> with no alt: a screen reader can't describe it, and you should never put information only in an image (Lecture 2). Use alt="" only if it's purely decorative (Lecture 4 slides)</li>
+                    <li>No <code>&lt;!DOCTYPE html&gt;</code>: the browser falls back to an old HTML version (Lecture 3)</li>
+                    <li><code>&lt;P CLASS=intro&gt;</code> or a missing end tag: fine in loose HTML syntax, but it breaks the strict XML-style rules (lowercase tags, quoted values, every end tag). Say which syntax you're judging by (Lecture 8)</li>
+                    <li>How would you check? Browsers don't show errors, so use the validator at validator.w3.org (Lecture 8)</li>
+                </ul>
+                <p><b>Links and the head</b></p>
+                <ul>
+                    <li>Fragment on the same page: <code>href="#starters"</code>. On another page: <code>href="menu.html#starters"</code> or <code>/food/menu.html#starters</code>. (Follows from the URL layout <code>pathname#fragment</code>, Lecture 5)</li>
+                    <li>A <code>&lt;head&gt;</code> for a page in a subfolder, e.g. /blog/post.html linking /css/main.css: <code>href="../css/main.css"</code>, because ../ goes up out of blog first. (Or the absolute <code>/css/main.css</code>)</li>
+                    <li>A favicon: <code>&lt;link rel="icon" href="favicon.ico" /&gt;</code> in the head (Lecture 4 slides)</li>
+                    <li>The <code>lang</code> attribute: <code>&lt;html lang="en"&gt;</code>, or on one paragraph in another language. It helps browsers, screen readers and crawlers (Lecture 4)</li>
+                </ul>
+                <p><b>CSS basics</b> (Lecture 10)</p>
+                <ul>
+                    <li><b>Inline</b> (style attribute): hard to maintain, bloats the page, easy to miss one. <b>Embedded</b> (<code>&lt;style&gt;</code>): only styles its own page, so pages end up inconsistent. <b>External</b> (<code>&lt;link&gt;</code>): change every page in one place</li>
+                    <li>Why keep HTML and CSS separate? Derek: you build the house, then you paint it. Different jobs, often different people</li>
+                    <li>Label the parts of <code>p { color: red; }</code>: the whole thing is a <b>rule</b>. <code>p</code> is the <b>selector</b>, <code>{ ... }</code> is the declaration block, <code>color: red;</code> is a <b>declaration</b>, <code>color</code> is the <b>property</b>, <code>red</code> is the <b>value</b></li>
+                </ul>
+                <p><b>Trees</b> (Lecture 8)</p>
+                <ul>
+                    <li>Every element is one node, its children are what's directly inside it, in order, and text and img are leaves. An em inside a p is a child of the p</li>
+                    <li>Use the words: <b>parent, child, ancestor, descendant, sibling</b>. In the Milk tree, body is an ancestor of em, and the three li are siblings</li>
+                </ul>
+                <p><b>Tables</b> (Derek's slides, Lectures 3-4)</p>
+                <ul>
+                    <li><b>th</b> for heading cells, <b>td</b> for data</li>
+                    <li><b>caption</b> for the table's title, first thing inside the table</li>
+                    <li><code>scope="col"</code> or <code>scope="row"</code> on a th, so screen readers know what it heads</li>
+                    <li>rowspan and colspan in the same table. Check by counting every row to the same number of columns</li>
+                </ul>
+                <p><b>Characters</b> (Lecture 8)</p>
+                <ul>
+                    <li><code>&amp;lt; &amp;gt; &amp;amp; &amp;quot;</code> show &lt; &gt; &amp; ", because those characters mean something in HTML. Any character by name or number: <code>&amp;aacute;</code> = <code>&amp;#225;</code> = &aacute;</li>
+                    <li><code>&lt;meta charset="utf-8" /&gt;</code>. ASCII has 128 characters in 7 bits. Unicode gives every character a number. UTF-8 is the encoding: 1 byte for ASCII characters, 2-4 for the rest</li>
+                    <li>If the page says one encoding but was saved in another, some characters show wrong or as &#xFFFD;. The server's Content-Type header wins over the meta tag</li>
+                </ul>
+                <p><b>Images</b> (Lecture 4): <code>&lt;img src="..." alt="..." /&gt;</code>. Put it in a <code>figure</code> to get it on its own line, with a <code>figcaption</code> for the caption.</p>
+
     </section>
 
     <section class="note-section" id="sec-q3">
@@ -311,13 +435,41 @@ DirectoryIndex index.html
                 </ul>
                 <p><b>Check:</b> every answer starts with the DocumentRoot. For the 404 page, the ErrorDocument path is also inside the DocumentRoot.</p>
 
-            <h3>2022 answers</h3>
-                <p>DocumentRoot "/www", ErrorDocument 404 /error.html, DirectoryIndex index.html. Files: /www/index.html, /www/error.html, /www/dairy/{index, milk, curd}.html, /www/images/cow.jpg and /meat/beef.html.</p>
+            <h3 id="sec-q3-asked">Asked so far</h3>
+                <p><b>(2022)</b> DocumentRoot "/www", ErrorDocument 404 /error.html, DirectoryIndex index.html. Files: /www/index.html, /www/error.html, /www/dairy/{index, milk, curd}.html, /www/images/cow.jpg and /meat/beef.html.</p>
                 <ul>
-                    <li>i) <b>6</b>, because beef.html is outside /www</li>
-                    <li>ii) From /www/dairy/index.html: <code>/images/cow.jpg</code>, <code>/dairy/curd.html</code></li>
-                    <li>iii) <code>../images/cow.jpg</code>, <code>curd.html</code></li>
-                    <li>iv) <code>/</code> &rarr; /www/index.html. <code>/dairy/</code> &rarr; /www/dairy/index.html. <code>/meat/beef.html</code> &rarr; /www/meat/beef.html doesn't exist, so /www/error.html</li>
+                    <li>i) How many files hosted? <b>6</b>, because beef.html is outside /www</li>
+                    <li>ii) Absolute URLs from /www/dairy/index.html: <code>/images/cow.jpg</code>, <code>/dairy/curd.html</code></li>
+                    <li>iii) Relative URLs: <code>../images/cow.jpg</code>, <code>curd.html</code></li>
+                    <li>iv) Files served: <code>/</code> &rarr; /www/index.html. <code>/dairy/</code> &rarr; /www/dairy/index.html. <code>/meat/beef.html</code> &rarr; /www/meat/beef.html doesn't exist, so /www/error.html</li>
+                </ul>
+                <details><summary>Sample paper answers - do the paper timed first</summary>
+                    <p><b>(Sample)</b> DocumentRoot "/var/www/html", ErrorDocument 404 /errors/bad_urls.html. dogs/rottweiler.html sits in /var/www, outside the DocumentRoot.</p>
+                    <ul>
+                        <li>i) <b>8</b>: index.html, errors/bad_urls.html, fish/guppies.html, fish/catfish.html and the 4 in cats. Not rottweiler.html, because it's outside the DocumentRoot</li>
+                        <li>ii) From /var/www/html/cats/index.html: <code>/fish/guppies.html</code> and <code>/cats/index.html</code> (or <code>/cats/</code>). Absolute starts at the DocumentRoot, not the file system root</li>
+                        <li>iii) <code>../fish/guppies.html</code> (up from cats, then into fish) and <code>persian.html</code> (same folder)</li>
+                        <li>iv) <code>/</code> &rarr; /var/www/html/index.html. <code>/cats/</code> &rarr; /var/www/html/cats/index.html. <code>/dogs/rottweiler.html</code> &rarr; /var/www/html/dogs/rottweiler.html doesn't exist, so 404 and /var/www/html/errors/bad_urls.html</li>
+                    </ul>
+                </details>
+
+            <h3 id="sec-q3-could">Could also be asked</h3>
+                <p>Using the <a href="#sec-q3">made-up server</a> above where it helps (Lectures 1, 5, 6, 7).</p>
+                <ul>
+                    <li><b>Up two folders:</b> from /a/b/page.html to /x.html is <code>../../x.html</code>, one <code>../</code> per folder. (Follows from the <code>../</code> rule)</li>
+                    <li><b>Down a folder:</b> from /srv/site/index.html to hats.html is <code>shop/hats.html</code></li>
+                    <li><b>A folder with no index.html</b> (<code>/blog/</code>): 404, so oops.html. Unless <code>Options +Indexes</code> is on, in which case Apache shows a directory listing. That needs mod_autoindex, and some people think it's a bad idea because it reveals your files. DirectoryIndex itself needs mod_dir</li>
+                    <li><b>Requesting the error page itself</b> (<code>/oops.html</code>): it's served like any other file. (Follows from the DocumentRoot rule)</li>
+                    <li><b>ServerName</b> is the server's name (the host in its URLs). <b>Listen 80</b> is the port it waits on. <b>DocumentRoot</b> is the folder the site lives in</li>
+                    <li><b>Ports:</b> <code>http://www.shop.ie:8080/</code> uses port 8080. Leave it out and it's 80 (443 for HTTPS). Ports let one computer with one IP address run many network programs</li>
+                    <li><b>Name the parts</b> of a URL: <code>scheme://host:port/pathname?query#fragment</code>. Most are optional</li>
+                    <li><b>Schemes:</b> http, https (the same but encrypted), file (loads from local disk, so it breaks on other machines), mailto (an email link, which email harvesters collect)</li>
+                    <li><b>Host:</b> an IP address or a hostname. www.cs.ucc.ie is the server name www plus the domain cs.ucc.ie. DNS maps names to IP addresses</li>
+                    <li><b>Which kind of link?</b> External: scheme + host + absolute pathname. Internal: leave out the scheme and host if you can (in case the hostname changes). Nearby file &rarr; relative, otherwise absolute</li>
+                    <li><b>Status codes:</b> 200 OK, 301 Moved Permanently, 400 Bad Request, 403 Forbidden, 404 Not Found, 500 Internal Server Error. 2xx success, 3xx redirect, 4xx client error, 5xx server error</li>
+                    <li><b>Client-server:</b> the client (a browser, a search engine, an email harvester) sends an HTTP request. The server hosts the resources and sends back a response (Lecture 1)</li>
+                    <li><b>Unix rules:</b> <code>/</code> separates folders. Names are case-sensitive, so <code>Cow.jpg</code> isn't <code>cow.jpg</code> and you'd get a 404. Never use spaces</li>
+                    <li><b>Permissions:</b> owner, group and other, each with read, write and execute. Execute on a folder lets you go into it</li>
                 </ul>
 
     </section>
@@ -365,13 +517,36 @@ DirectoryIndex index.html
                 <p><b>Work out exactly what the long selector picks. Then find a short selector that picks the same elements and nothing else.</b></p>
                 <p>E.G. <code>#A &gt; #C &gt; li ~ li</code> picks F and G. <code>li + li</code> picks the same two, and there are no other <code>li</code>s on the page, so it's a valid shorter answer. <code>.hot</code> is wrong because it picks D and G.</p>
 
-            <h3>2022 answers</h3>
+            <h3 id="sec-q4-asked">Asked so far</h3>
+                <p><b>(2022)</b> The milk pudding lists: h1#A, then ul#B holding li#C (Ingredients, with ul#D: E milk .liquid, F cardamom .solid, G sugar .solid) and li#H (Method, with ul#I: J, then K, L, M all .cool).</p>
                 <ul>
-                    <li><code>h1 li</code>: cardamom isn't selected, because the h1 only contains text, so no <code>li</code> is inside it</li>
-                    <li><code>li .solid</code>: cardamom is selected, because it has class solid and it's inside <code>li#C</code> (a descendant, 2 levels down)</li>
-                    <li><code>li &gt; .solid</code>: cardamom isn't selected, because its parent is <code>ul#D</code>, not an <code>li</code></li>
-                    <li><code>* + *</code>: <b>7</b> (B, F, G, H, K, L, M), because those are the elements with another element straight before them, same parent. Worth adding: in a full page, <code>body</code> would match too, because it comes straight after <code>head</code></li>
-                    <li><code>#B &gt; #H &gt; * &gt; li ~ li</code> picks K, L, M, and <b><code>.cool</code></b> picks exactly the same 3</li>
+                    <li>i) <code>h1 li</code>: why isn't cardamom selected? Because the h1 only contains text, so no li is inside it</li>
+                    <li>ii) <code>li .solid</code>: why is it selected? Because it has class solid and it's inside li#C (a descendant, 2 levels down)</li>
+                    <li>iii) <code>li &gt; .solid</code>: why not? Because its parent is ul#D, not an li</li>
+                    <li>iv) <code>* + *</code>: how many? <b>7</b> (B, F, G, H, K, L, M), because those are the elements with another element straight before them, same parent. Worth adding: in a full page, <code>body</code> would match too, because it comes straight after <code>head</code></li>
+                    <li>v) Shortest equivalent of <code>#B &gt; #H &gt; * &gt; li ~ li</code>: it picks K, L, M, and <b><code>.cool</code></b> picks exactly the same 3</li>
+                </ul>
+                <details><summary>Sample paper answers - do the paper timed first</summary>
+                    <p><b>(Sample)</b> The mojito recipe: section#A, then h1#B and ol#C. The ol has 7 li (D, F, H, J, L, N, P), each holding one b (E, G, I, K, M, O, Q). "crush" is b#E in li#D.</p>
+                    <ul>
+                        <li>i) <code>section &gt; b</code>: "crush" isn't selected, because &gt; means child, and E's parent is li#D, not the section. No b is a child of the section</li>
+                        <li>ii) <code>section b</code>: it is selected, because a space means descendant at any depth (section &rarr; ol &rarr; li &rarr; b)</li>
+                        <li>iii) <code>li + li</code>: F, H, J, L, N, P each have an li straight before them, same parent. D is the first child, so nothing comes before it</li>
+                        <li>iv) <code>b + b</code>: nothing, because each b is the only element in its own li. The b's are in different li's, so they aren't siblings</li>
+                        <li>v) <code>h1 li</code>: no li is selected, because the h1 only contains text. The li's are in the ol, the h1's sibling</li>
+                    </ul>
+                </details>
+
+            <h3 id="sec-q4-could">Could also be asked</h3>
+                <p>Using menu.html above (Lecture 11). The selectors are checked in a browser.</p>
+                <ul>
+                    <li><b>Every combinator, why / why not:</b> <code>div &gt; ul</code> selects C, because the div is its parent. <code>h2 ~ ul</code> selects C, a later sibling of the h2. <code>li ~ .hot</code> selects only G, because D is the first li, so no li comes before it. <code>ul + p</code> selects H, straight after the ul</li>
+                    <li><b>Counting</b> inside the div: <code>* &gt; *</code> = 8 (B to I, everything with an element parent). <code>* ~ *</code> = 4 (C, F, G, H, everything with an earlier sibling). <code>* *</code> = 8 (everything inside another element). Say what you counted, and mention that in a full page head, body and the div itself would count too</li>
+                    <li><b>Shortest equivalent:</b> work out exactly what the long selector picks, then find a shorter one that picks the same and nothing else (see <a href="#sec-q4-shortest">above</a>)</li>
+                    <li><b>Which ids are selected?</b> <code>#E</code> = E only. <code>.hot</code> = D and G. <code>li</code> = D, F, G</li>
+                    <li><b>id or class?</b> An id is used once per page (it must be unique). A class groups several elements, so it should be used repeatedly. Don't stick an id or class on everything ("id-itis"): use combinators instead</li>
+                    <li><b><code>*</code> vs <code>body</code></b> with a border: <code>* { border: ... }</code> boxes every element, but <code>body { border: ... }</code> only boxes the body, because border isn't inherited</li>
+                    <li><b>Not in the exam:</b> filter selectors (<code>:first-child</code>, <code>:hover</code>, <code>[attr]</code>, <code>::first-letter</code>). Lecture 11 says so</li>
                 </ul>
 
     </section>
@@ -394,7 +569,7 @@ DirectoryIndex index.html
 
             <aside class="callout">
                 <span class="callout-title">How to write it</span>
-                <p>For each rule: <b>does it select the element directly or only an ancestor?</b> Give its specificity as (a,b,c). Then say which step decides it. Three short sentences gets the 3 marks.</p>
+                <p>For each rule: <b>does it select the element directly or only an ancestor?</b> Give its specificity as (ids, classes, elements), e.g. (1,0,1). That's just shorthand for Lecture 12's rule: an id beats a class, a class beats elements, then the longer selector wins. Then say which step decides it. Three short sentences gets the 3 marks.</p>
             </aside>
 
             <h3>E.G. Why is "du jour" (E) blue? Same HTML as Q4</h3>
@@ -415,7 +590,8 @@ DirectoryIndex index.html
             </ol>
             <p><b>Check:</b> each answer names the rule that wins, says whether it's direct or inherited, and gives the step that decided it.</p>
 
-            <h3>2022 answers ("Chill the pudding" = <code>li#K.cool</code>, inside <code>ul#I</code> inside <code>li#H</code>)</h3>
+            <h3 id="sec-q5-asked">Asked so far</h3>
+                <p><b>(2022)</b> "Chill the pudding" = <code>li#K.cool</code>, inside <code>ul#I</code> inside <code>li#H</code>. It's blue every time. Explain why.</p>
                 <ol>
                     <li><code>ul</code> green, <code>.cool</code> blue: <code>.cool</code> selects K directly, but <code>ul</code> only reaches K by inheritance. Direct beats inherited</li>
                     <li><code>li</code> green, <code>.cool</code> blue: both select K directly. <code>.cool</code> (0,1,0) beats <code>li</code> (0,0,1)</li>
@@ -423,6 +599,30 @@ DirectoryIndex index.html
                     <li><code>#K</code> blue, <code>#H</code> green: <code>#H</code> is K's ancestor, so it can only be inherited. <code>#K</code> is direct, so it wins, even though <code>#H</code> is also an id and comes later</li>
                     <li><code>li ~ li</code> green, <code>li + li</code> blue: both select K (J is straight before it) and both are (0,0,2). Same specificity, so the later rule wins</li>
                 </ol>
+                <details><summary>Sample paper answers - do the paper timed first</summary>
+                    <p><b>(Sample)</b> "crush" = b#E inside li#D. It's blue every time.</p>
+                    <ol>
+                        <li><code>section</code> green, <code>li</code> blue: neither selects the b, so E inherits from li#D. The li rule sets D directly, which beats D inheriting green from the section. So D is blue and E inherits blue</li>
+                        <li><code>#E</code> blue, <code>section &gt; ol &gt; li &gt; b</code> green: both direct. #E (1,0,0) beats (0,0,4), even though green is later and longer</li>
+                        <li><code>#A</code> green, <code>section &gt; ol &gt; li &gt; b</code> blue: #A only selects the section, so green could only be inherited. The blue rule selects E directly, and direct beats inherited, even from an id</li>
+                        <li><code>ol li</code> green, <code>section li</code> blue: neither selects the b, so E inherits from D. Both select D and are (0,0,2), so the later rule wins: D is blue, and E inherits blue</li>
+                        <li><code>#D b</code> green, <code>#C b</code> blue: both select E directly and are (1,0,1). Same specificity, so the later rule wins. D being "closer" doesn't matter</li>
+                    </ol>
+                </details>
+
+            <h3 id="sec-q5-could">Could also be asked</h3>
+                <p>Using menu.html (Lectures 10, 12). Each checked in a browser.</p>
+                <ul>
+                    <li><b>Class vs element:</b> <code>.hot { blue } li { green }</code> makes D blue, because .hot (0,1,0) beats li (0,0,1), even though li is later</li>
+                    <li><b>id vs anything without an id:</b> <code>#D { green } ul .hot { blue }</code> makes D green, because one id (1,0,0) beats any number of classes and elements (0,1,1)</li>
+                    <li><b>Blocking inheritance:</b> <code>p { red } i { blue }</code> makes the i inside H ("VAT") blue. The i rule selects it directly, so it never inherits the p's red (Lecture 10)</li>
+                    <li><b>A property that isn't inherited:</b> <code>li { border: 1px solid }</code> doesn't put a border on the i inside D, because borders aren't inherited. Only text-ish properties (colour, font, spacing) are</li>
+                    <li><b>No rule at all:</b> the element takes the value of its nearest ancestor that has one. With nothing set anywhere, it's the browser's default</li>
+                    <li><b>Origin:</b> with no CSS at all, i and em are italic and h1 is big and bold. That's the browser's (user-agent) stylesheet. Any rule of yours, e.g. <code>i { font-style: normal }</code>, wins, because author beats user-agent (Lecture 12)</li>
+                    <li><b>Where the CSS is:</b> two equally specific rules in an external file and an embedded <code>&lt;style&gt;</code>: the embedded one counts as later, so it wins. Inline (<code>style="..."</code>) counts as later still (Lecture 12)</li>
+                    <li><b>Conflict on purpose:</b> <code>i { blue } .game { red }</code> makes every i blue except video games, which are red. The class is more specific (Lecture 12)</li>
+                    <li><b>The classic mistake</b> (Lecture 12): using a conflict when inheritance would do. E.g. set the colour once on a parent and only override where it differs</li>
+                </ul>
 
     </section>
 
@@ -438,9 +638,6 @@ DirectoryIndex index.html
                 <li><b>Custom properties</b> (<a href="../week_10/19_november_2026.html">19</a>) - CSS variables, e.g. <code>--main: red;</code> then <code>var(--main)</code></li>
                 <li><b>Floating and positioning</b> (<a href="../week_11/24_november_2026.html">20</a>) - taking elements out of the normal flow</li>
                 <li><b>Dynamic effects</b> (<a href="../week_11/26_november_2026.html">21</a>) - transitions and transforms</li>
-                <li><b>URL parts</b> (<a href="../week_3/12am_tuesday_and_3pm_thursday.html">5</a>) - <code>scheme://host:port/pathname?query#fragment</code>. Port 80 by default (443 for HTTPS)</li>
-                <li><b>Status codes</b> - 2xx success, 3xx redirect, 4xx client error (404), 5xx server error</li>
-                <li><b>Character sets</b> (<a href="../week_4/8_october_2026.html">8</a>) - Unicode, UTF-8, and <code>&amp;lt;</code> <code>&amp;gt;</code> <code>&amp;amp;</code> for reserved characters</li>
             </ul>
 
     </section>
