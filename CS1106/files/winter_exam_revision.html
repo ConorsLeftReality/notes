@@ -156,14 +156,10 @@
             </div>
             <p>Then draw it: 4 rectangles, ovals hanging off each one (keys underlined), 3 diamonds on the lines between them, with <b>1/N/M</b> written at each end and a <i>date</i> oval on BOOKS.</p>
 
-            <h3 id="sec-q1-asked">Practice scenarios</h3>
-                <p>Lecture 16's example is the travel one. The others are extra ER practice (the same kind of question). The answers are the entities, relationships and cardinalities to draw.</p>
+            <h3 id="sec-q1-asked">Lecture 16's example</h3>
+                <p>The answer is the entities, relationships and cardinalities to draw.</p>
                 <ul>
-                    <li>TV series. SERIES(<u>name</u>, creator). EPISODE is <b>weak</b> (number, title, director, first_aired), with key = series + number, and SERIES 1:N EPISODE through a double diamond. CHARACTER(name), with SERIES 1:N CHARACTER. CHARACTER M:N EPISODE (appears in). ACTOR(<u>name</u>) 1:N CHARACTER (plays), since each character has one actor</li>
-                    <li>University. MODULE(<u>code</u>, title, credits), LECTURER(<u>staff_no</u>, name, office), STUDENT(<u>id</u>, name, dob). LECTURER M:N MODULE (teaches, attribute <b>semester</b>). STUDENT M:N MODULE (takes, attribute <b>semester</b>). LECTURER 1:N STUDENT (mentors)</li>
-                    <li><b>(Lecture 16's example)</b> Travel. TRAVELLER(<u>id</u>, name, dob), TRIP(<u>trip_id</u>), LOCATION(<u>id</u>, name, country). TRAVELLER M:N TRIP (participates). TRIP M:N LOCATION (involves), with <b>sequence number and date on the relationship</b>. TRAVELLER M:N LOCATION (rates), with <b>score on the relationship</b>. Lecture 16's annotations point out exactly those two</li>
-                    <li>Airline. AIRPORT(<u>code</u>). SERVICE(<u>code</u>, dep_time, arr_time, capacity), with two relationships to AIRPORT, <b>origin</b> and <b>destination</b>, each N:1. FLIGHT is a weak entity (service + date), since services don't run daily. CUSTOMER(<u>cust_no</u>, first, last, phone, email). BOOKING(<u>booking_code</u>, seats), linked CUSTOMER 1:N BOOKING and FLIGHT 1:N BOOKING</li>
-                    <li>Lapland. FAMILY(<u>id</u>, name, address, number of children) N:1 COUNTRY. CHILD(<u>id</u>, first, last, dob, gender, niceness) N:1 FAMILY. CHILD M:N PRESENT (wants). PRESENT(<u>code</u>, name, description) M:N COUNTRY (available in), with <b>price on the relationship</b>. The tables: each M:N becomes its own table, e.g. wants(child_id, product_code) and available(product_code, country, price)</li>
+                    <li>Travel. TRAVELLER(<u>id</u>, name, dob), TRIP(<u>trip_id</u>), LOCATION(<u>id</u>, name, country). TRAVELLER M:N TRIP (participates). TRIP M:N LOCATION (involves), with <b>sequence number and date on the relationship</b>. TRAVELLER M:N LOCATION (rates), with <b>score on the relationship</b>. Lecture 16's annotations point out exactly those two</li>
                 </ul>
 
             <h3 id="sec-q1-could">Could also be asked</h3>
@@ -424,104 +420,6 @@ FROM bookings AS b1
 WHERE b1.arr_date &lt; b2.dep_date AND b2.arr_date &lt; b1.dep_date;</code></pre>
                 </div>
                 <p>Lecture 16 joins with <code>A JOIN B JOIN C ON cond1 AND cond2</code>. That works too, but one ON per join is clearer.</p>
-
-                <p><b>Movies practice</b> (the Practicals 6 and 7 database)</p>
-                <div class="code-block">
-                    <div class="code-title">movies_practice.sql</div>
-                    <pre><code>-- 1950s films scoring 8.5+, alphabetically
-SELECT title FROM movies
-WHERE yr BETWEEN 1950 AND 1959 AND score &gt;= 8.5
-ORDER BY title;
-
--- Charlton Heston's films, chronologically
-SELECT m.title
-FROM movies AS m
-  JOIN castings AS c ON m.id = c.movieid
-  JOIN actors AS a ON c.actorid = a.id
-WHERE a.name = 'Charlton Heston'
-ORDER BY m.yr;
-
--- "good" years 1960-2000: 10+ films scoring 7.5+
-SELECT yr, COUNT(*)
-FROM movies
-WHERE yr BETWEEN 1960 AND 2000 AND score &gt;= 7.5
-GROUP BY yr
-HAVING COUNT(*) &gt;= 10;
-
--- pairs of Johns who co-starred, and how often
-SELECT a1.name, a2.name, COUNT(*)
-FROM castings AS c1
-  JOIN castings AS c2 ON c1.movieid = c2.movieid AND c1.actorid &lt; c2.actorid
-  JOIN actors AS a1 ON c1.actorid = a1.id
-  JOIN actors AS a2 ON c2.actorid = a2.id
-WHERE a1.name LIKE 'John %' AND a2.name LIKE 'John %'
-GROUP BY a1.id, a2.id, a1.name, a2.name;
-
--- 1961 films without Peck, Hepburn or Grant
-SELECT title, score FROM movies
-WHERE yr = 1961
-  AND id NOT IN (SELECT c.movieid
-                 FROM castings AS c JOIN actors AS a ON c.actorid = a.id
-                 WHERE a.name IN ('Gregory Peck', 'Audrey Hepburn', 'Cary Grant'));
-
--- John Travolta's best and worst film
-SELECT title, yr, score FROM movies
-WHERE id IN (SELECT c.movieid FROM castings AS c JOIN actors AS a ON c.actorid = a.id
-             WHERE a.name = 'John Travolta')
-  AND (score = (SELECT MAX(m.score) FROM movies AS m
-                  JOIN castings AS c ON m.id = c.movieid
-                  JOIN actors AS a ON c.actorid = a.id
-                WHERE a.name = 'John Travolta')
-    OR score = (SELECT MIN(m.score) FROM movies AS m
-                  JOIN castings AS c ON m.id = c.movieid
-                  JOIN actors AS a ON c.actorid = a.id
-                WHERE a.name = 'John Travolta'));
-
--- the cast of Gone with the Wind
-SELECT a.name
-FROM actors AS a
-  JOIN castings AS c ON a.id = c.actorid
-  JOIN movies AS m ON c.movieid = m.id
-WHERE m.title = 'Gone with the Wind';
-
--- actors in at least ten films
-SELECT a.name
-FROM actors AS a JOIN castings AS c ON a.id = c.actorid
-GROUP BY a.id, a.name
-HAVING COUNT(*) &gt;= 10;
-
--- same year as Citizen Kane, better score
-SELECT title FROM movies
-WHERE yr = (SELECT yr FROM movies WHERE title = 'Citizen Kane')
-  AND score &gt; (SELECT score FROM movies WHERE title = 'Citizen Kane');
-
--- trios of actors together in 3+ films
-SELECT a1.name, a2.name, a3.name
-FROM castings AS c1
-  JOIN castings AS c2 ON c1.movieid = c2.movieid AND c1.actorid &lt; c2.actorid
-  JOIN castings AS c3 ON c2.movieid = c3.movieid AND c2.actorid &lt; c3.actorid
-  JOIN actors AS a1 ON c1.actorid = a1.id
-  JOIN actors AS a2 ON c2.actorid = a2.id
-  JOIN actors AS a3 ON c3.actorid = a3.id
-GROUP BY a1.id, a2.id, a3.id, a1.name, a2.name, a3.name
-HAVING COUNT(*) &gt;= 3;
-
--- worst film(s) of each year, ties included
-SELECT m.yr, m.title
-FROM movies AS m
-  JOIN (SELECT yr, MIN(score) AS worst FROM movies GROUP BY yr) AS w
-    ON m.yr = w.yr AND m.score = w.worst
-ORDER BY m.yr;
-
--- 6+ films and never in a bad one (score under 5)
-SELECT a.name
-FROM actors AS a JOIN castings AS c ON a.id = c.actorid
-WHERE a.id NOT IN (SELECT c2.actorid
-                   FROM castings AS c2 JOIN movies AS m ON c2.movieid = m.id
-                   WHERE m.score &lt; 5)
-GROUP BY a.id, a.name
-HAVING COUNT(*) &gt;= 6;</code></pre>
-                </div>
 
             <h3 id="sec-q3-hotels">Could also be asked: hotels (Practical 8's queries)</h3>
                 <p>The practicals' schema: no booking_num. Room types are written 'Double' and so on, so match the data's capitals.</p>
