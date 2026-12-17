@@ -4,7 +4,7 @@
 ## FORMAT: MODULECODE, Heading, URL, Link text
 
 MA1001, Revision, https://claude.ai/artifact/XRTfX421EV9iZq4aiqbiQs, MA1001 Revision Deck (slides, weeks 1-11)
-CS1106, Revision, files/winter_exam_revision.html, Winter Exam Revision (from past papers)
+CS1106, Revision, files/winter_exam_revision.html, Winter Exam Revision (2026 format)
 CS1111, Revision, files/winter_exam_revision.html, Winter Exam Revision (by topic, 2026 layout)
 CS1111, Revision, files/sample_exam_paper.html, Sample Exam Paper (new layout, with answers)
 CS1112, Revision, files/winter_exam_revision.html, Winter Exam Revision (from the lectures)

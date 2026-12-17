@@ -22,7 +22,7 @@
     <div class="notepad-body">
 
     <h1>CS1106 - Winter Exam Revision</h1>
-    <p class="note-meta">Revision &middot; CS1106 &middot; Based on the Winter 2023, 2024 and 2025 papers</p>
+    <p class="note-meta">Revision &middot; CS1106 &middot; This year's format from Lecture 16 ("The Exam"), with every 2021-2025 paper and the practical worksheets</p>
 
     <aside class="callout warning">
         <span class="callout-title">Bring your exam timetable!</span>
@@ -34,9 +34,11 @@
         <legend>Contents</legend>
         <ul class="list-arrow">
         <li><a href="#sec-format">Exam Format</a></li>
-        <li><a href="#sec-er">Q1 - ER Diagrams</a></li>
-        <li><a href="#sec-q2">Q2 - One Table (DDL and DML)</a></li>
-        <li><a href="#sec-q3">Q3 - Queries (the big one)</a></li>
+        <li><a href="#sec-papers">Practice Papers</a></li>
+        <li><a href="#sec-q1">Q1 - ER Diagram (20 marks)</a></li>
+        <li><a href="#sec-q2">Q2 - Normalisation and CREATE TABLE (20 marks)</a></li>
+        <li><a href="#sec-q3">Q3 - SELECT Queries (30 marks)</a></li>
+        <li><a href="#sec-other">Less Likely / Could Still Come Up</a></li>
 
         <!--
         <li><a href="#sec-id">SECTION_NAME</a></li>
@@ -49,134 +51,809 @@
     <section class="note-section" id="sec-format">
 
         <h2>Exam Format</h2>
-            <p><b>1.5 hours, 70 marks, answer ALL questions.</b> No calculators. It's been the exact same 3 questions for the last 3 years:</p>
+            <p>From <a href="https://ucc.instructure.com/courses/95030/files/11169450?wrap=1">Lecture 16 - The Exam</a> (Canvas, Semester Examination module). <b>The lecturer changed this year</b>, and Canvas warns the question style may differ from old papers, so this page follows Lecture 16's layout only.</p>
             <ul>
-                <li><b>Q1 (10 marks)</b> - draw an <b>ER diagram</b> from a written scenario</li>
-                <li><b>Q2 (18 marks)</b> - one table: CREATE TABLE, INSERT, UPDATE, DELETE and simple SELECTs</li>
-                <li><b>Q3 (42 marks)</b> - 6 queries (7 marks each) over a 3-4 table schema. <b>This is 60% of the paper</b></li>
+                <li><b>Date:</b> not on Canvas. <b>Check your exam timetable</b> <!-- TODO: add the exam date and time --></li>
+                <li><b>70 marks, answer ALL 3 questions.</b> The other 30 marks were the mid-term test</li>
+                <li><b>Length:</b> Lecture 16 doesn't say. Every past paper was <b>1.5 hours</b>, so plan for 90 minutes: about <b>1.3 minutes per mark</b></li>
+                <li><b>No calculators</b> (2024 and 2025 papers). Pen and paper, closed book</li>
+                <li><b>Scope:</b> "everything covered in lectures and practicals"</li>
             </ul>
-            <p>Past scenarios:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Question</th><th>What you do</th><th>Marks</th><th>Time</th></tr></thead>
+                    <tr><td><a href="#sec-q1">Q1</a></td><td>Draw an <b>ER diagram in Chen notation</b> from a written description</td><td>20</td><td>25 min</td></tr>
+                    <tr><td><a href="#sec-q2">Q2</a></td><td>Say what <b>normal form</b> a table is in, <b>decompose it to 3NF</b>, write <b>CREATE TABLE</b> for each new table</td><td>20</td><td>25 min</td></tr>
+                    <tr><td><a href="#sec-q3">Q3</a></td><td><b>7 SELECT queries</b> on a database <b>from the practicals</b>, worth 2, 3, 5, 4, 4, 6, 6</td><td>30</td><td>40 min</td></tr>
+                </table>
+            </div>
+
+            <aside class="callout">
+                <span class="callout-title">How to answer</span>
+                <p><b>Q1:</b> label everything. Every entity, attribute, key (underlined), relationship (a verb) and cardinality is something the marker can tick. <b>Q2:</b> write the dependencies out (<code>X &rarr; Y</code>) before you split, so your 3NF tables are justified. <b>Q3:</b> a half-right query still gets marks, so always write something. Build it FROM/JOIN first, then WHERE, then GROUP BY, then ORDER BY.</p>
+            </aside>
+
+            <h3>Paper vs paper</h3>
+            <p>Five old papers (all Dr Herley) plus Lecture 16. <b>Q1 has been an ER diagram every year</b> and <b>Q3 has been queries on one database every year</b>. Q2 is the one that changed: it used to be one table of INSERT/UPDATE/DELETE, and is now normalisation.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Paper</th><th>Q1 (ER)</th><th>Q2</th><th>Q3 (queries)</th></tr></thead>
+                    <tr><td><b>2026 (Lecture 16)</b></td><td>ER, Chen notation, <b>20</b></td><td><b>Normalise to 3NF + CREATE TABLE, 20</b></td><td>7 queries on a <b>practicals</b> database, <b>30</b></td></tr>
+                    <tr><td>2025</td><td>TV series, episodes, characters, actors (10)</td><td>Gruff Tours trips: CREATE, INSERT, UPDATE + design a bookings table (18)</td><td>world (cities, countries, languages), 6 &times; 7</td></tr>
+                    <tr><td>2024</td><td>Modules, lecturers, students (10)</td><td>Presents: CREATE, INSERT, DELETE, UPDATE, 2 SELECTs (18)</td><td><b>movies</b>, 6 &times; 7</td></tr>
+                    <tr><td>2023</td><td>Travellers, trips, locations (10)</td><td>Restaurant reviews: CREATE, INSERT, DELETE, UPDATE, 2 SELECTs (18)</td><td><b>hotels</b>, 6 &times; 7 (Lecture 16 uses this one)</td></tr>
+                    <tr><td>2022</td><td>Airline services and bookings (10)</td><td>Exams Office: CREATE, INSERT, UPDATE, DELETE, 2 SELECTs (18)</td><td><b>movies</b>, 6 &times; 7</td></tr>
+                    <tr><td>2021 (online)</td><td>Lapland presents + write the schema (10)</td><td>Children table: INSERT, DELETE, UPDATE, 2 SELECTs (15)</td><td>world, 6 queries (45)</td></tr>
+                </table>
+            </div>
             <ul>
-                <li><b>2023:</b> travellers/trips/locations (ER), restaurant reviews (Q2), hotel bookings (Q3)</li>
-                <li><b>2024:</b> university modules/lecturers/students (ER), Christmas presents (Q2), movies/actors/castings (Q3)</li>
-                <li><b>2025:</b> TV series/episodes/characters/actors (ER), Gruff Tours trips (Q2), world cities/countries/languages (Q3)</li>
+                <li><b>Repeats every year:</b> an ER diagram from a story. Queries on one 3-4 table database: join + filter + sort, GROUP BY/HAVING, "biggest/smallest", pairs (self join), "did NOT" (NOT IN)</li>
+                <li><b>Rotates:</b> which database Q3 uses (world, movies, hotels)</li>
+                <li><b>New this year:</b> normalisation (never on an old paper; the only example is in Lecture 16)</li>
+                <li><b>Dropped:</b> INSERT/UPDATE/DELETE (old Q2), see <a href="#sec-other">Less Likely</a></li>
             </ul>
+
+            <h3>Where each topic came up</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Topic</th><th>Lectures</th><th>Came up</th></tr></thead>
+                    <tr><td><a href="#sec-q1">ER diagram from a description</a></td><td>11, 14</td><td>Q1 every year 2021-2025, Lecture 16</td></tr>
+                    <tr><td><a href="#sec-q1-could">ER to tables (schema)</a></td><td>11, 14</td><td>2021 Q1 (ii), 2025 Q2 (iv)</td></tr>
+                    <tr><td><a href="#sec-q2">Normal forms, dependencies, decompose to 3NF</a></td><td>12, 13</td><td>Lecture 16 only</td></tr>
+                    <tr><td><a href="#sec-q2-create">CREATE TABLE with types and keys</a></td><td>6</td><td>Q2 (i) 2022-2025, Lecture 16</td></tr>
+                    <tr><td><a href="#sec-q3">Join + filter + sort</a></td><td>7, 8</td><td>Q3 every year</td></tr>
+                    <tr><td><a href="#sec-q3">GROUP BY / HAVING</a></td><td>5</td><td>Q3 every year</td></tr>
+                    <tr><td><a href="#sec-q3">Subqueries, NOT IN, biggest/smallest</a></td><td>10</td><td>Q3 every year</td></tr>
+                    <tr><td><a href="#sec-q3">Self joins (pairs)</a></td><td>7</td><td>2022, 2023, 2024, 2025</td></tr>
+                    <tr><td><a href="#sec-q3">UNION / INTERSECT / EXCEPT</a></td><td>9</td><td>Can replace a subquery in any of them</td></tr>
+                </table>
+            </div>
+
+            <aside class="callout">
+                <span class="callout-title">Short on time?</span>
+                <p>Q3 is 30 marks and almost certainly on the <b>hotels</b> database (see <a href="#sec-q3-predict">the prediction</a>). Learn its 4 tables and do <a href="#sec-q3-hotels">Practical 8's queries</a> first. Then the <a href="#sec-q2">3NF method</a> (it's mechanical), then <a href="#sec-q1">Chen notation</a>.</p>
+            </aside>
 
     </section>
 
-    <section class="note-section" id="sec-er">
+    <section class="note-section" id="sec-papers">
 
-        <h2>Q1 - ER Diagrams</h2>
-            <p>Read the scenario and pick out the <b>nouns</b> (entities) and the <b>verbs</b> between them (relationships)</p>
+        <h2>Practice Papers</h2>
+            <p>No sample paper in this year's format exists, so these are ranked by how close they are to it.</p>
+            <ol>
+                <li><a href="https://ucc.instructure.com/courses/95030/files/11169450?wrap=1">Lecture 16 - The Exam</a> - <b>the closest</b>. The format, a Q2 normalisation example and two hotels queries with answers</li>
+                <li><a href="https://ucc.instructure.com/courses/95030/files/11116160?wrap=1">Practical 8 worksheet</a> - <b>the hotels database</b> with 27 queries and an ER homework. Probably the Q3 database</li>
+                <li><a href="https://ucc.instructure.com/courses/95030/files/10803904?wrap=1">2023 paper</a> - Lecture 16's own example. Q1 and Q3 (hotels) fit this year</li>
+                <li><a href="https://ucc.instructure.com/courses/95030/files/10803907?wrap=1">2024 paper</a> - Q1 and Q3 (movies, a practicals database) fit</li>
+                <li><a href="https://ucc.instructure.com/courses/95030/files/10803905?wrap=1">2022 paper</a> - Q1 and Q3 (movies) fit</li>
+                <li><a href="https://ucc.instructure.com/courses/95030/files/10803909?wrap=1">2025 paper</a> - Q1 fits. Q3 is the big world database, not the practicals' one-table countries</li>
+                <li><a href="https://ucc.instructure.com/courses/95030/files/10803903?wrap=1">2021 paper</a> - least useful: online open-book, 45-mark Q3 on the world database</li>
+            </ol>
+            <p>Ignore every old Q2 except its CREATE TABLE part. All papers are on Canvas under Teaching Arrangements &rarr; Assessment Arrangements.</p>
+            <h3>Practicals (Q3 uses one of these databases)</h3>
+            <p><a href="https://ucc.instructure.com/courses/95030/files/10868917?wrap=1">01</a> and <a href="https://ucc.instructure.com/courses/95030/files/10958748?wrap=1">04</a> students &middot; <a href="https://ucc.instructure.com/courses/95030/files/10935520?wrap=1">02</a> and <a href="https://ucc.instructure.com/courses/95030/files/10935521?wrap=1">03</a> countries &middot; <a href="https://ucc.instructure.com/courses/95030/files/10987031?wrap=1">05</a> friends &middot; <a href="https://ucc.instructure.com/courses/95030/files/11017953?wrap=1">06</a> and <a href="https://ucc.instructure.com/courses/95030/files/11057539?wrap=1">07</a> movies &middot; <a href="https://ucc.instructure.com/courses/95030/files/11116160?wrap=1">08</a> hotels. There are no official solutions, so check your answers by running them in SQLite.</p>
+
+    </section>
+
+    <section class="note-section" id="sec-q1">
+
+        <h2>Q1 - ER Diagram (20 marks)</h2>
+            <p>From <a href="../week_10/17_november_2026.html">Lecture 11</a> and <a href="../week_11/25_november_2026.html">Lecture 14</a>. An ER diagram was Q1 on <b>every paper, 2021-2025</b> (10 marks then, 20 now). Lecture 16 says: identify the entities and relationships from a description and draw them in <b>Chen notation</b>. The description only covers what the database needs, not the whole business.</p>
+            <p><b>Method: nouns &rarr; entities, verbs &rarr; relationships. Give every entity its attributes and an underlined key, put a cardinality on every relationship, and put any fact about "the pair" on the relationship.</b></p>
+
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Shape (Chen)</th><th>Means</th></tr></thead>
+                    <tr><td>Rectangle</td><td>Entity, e.g. <b>Student</b></td></tr>
+                    <tr><td>Double rectangle</td><td><b>Weak entity</b>: can't be identified on its own, needs its owner (an Episode needs its Series)</td></tr>
+                    <tr><td>Oval</td><td>Attribute. <b>Key = underlined</b>. Derived (e.g. age) = dashed. Composite (full name &rarr; first, last) = ovals branching off. Multivalued (several locations) = double oval</td></tr>
+                    <tr><td>Diamond</td><td>Relationship, labelled with a verb. Double diamond = the identifying relationship of a weak entity</td></tr>
+                    <tr><td>1 / N / M on the lines</td><td>Cardinality: <b>1:1</b>, <b>1:N</b> or <b>M:N</b></td></tr>
+                </table>
+            </div>
+            <p><b>Traps:</b></p>
             <ul>
-                <li>Every entity gets its attributes and a <b>key</b> (underline it)</li>
-                <li>Label every relationship with its cardinality: <b>1:1</b>, <b>1:N</b> or <b>M:N</b></li>
-                <li>Watch for attributes that belong to a <b>relationship</b>, not an entity, e.g. a traveller's score for a location (2023), the character an actor plays in a series (2025)</li>
-                <li>Watch for "but not the same ones every semester" type wording - that usually means the relationship needs a date/semester on it</li>
+                <li>An attribute that belongs to <b>the pair</b> goes on the diamond, e.g. a traveller's <b>score</b> for a location (2023), an employee's <b>hours</b> on a project (Lecture 14)</li>
+                <li>An attribute that <b>points at another entity</b> (manager, department, mentor) is a hidden relationship. Draw it as a diamond, not an oval (Lecture 14)</li>
+                <li>"Not the same ones every semester" means the relationship needs a <b>semester</b> attribute (2024)</li>
+                <li>A relationship between an entity and itself is fine (supervises, knows): a <b>reflexive</b> relationship</li>
+                <li>Don't add entities the description doesn't need</li>
             </ul>
-            <p>See <a href="../week_10/17_november_2026.html">Lecture 11 - Designing Databases</a> and <a href="../week_10/18_november_2026.html">Lecture 12 - Normalisation</a></p>
-            <p><b>Best practice for Q1:</b> <a href="../week_11/25_november_2026.html">Lecture 14 - ER Modelling Example</a> works through a whole scenario (the COMPANY database) the same way the exam does: nouns to entities, verbs to relationships, then cardinalities. <a href="../week_11/24_november_2026.html">Lecture 13 - Normalisation Example</a> shows splitting one messy table into proper tables, which also helps with the 2025-style design question in Q2</p>
+
+            <h3>E.G. A gym</h3>
+            <p>"Members have a number, name and phone. Each class has a code, a title and a room. Each class is led by one instructor (staff number, name), and an instructor can lead many classes. Members book classes for particular dates. Each member has a home branch (name, town)."</p>
+            <div class="code-block">
+                <div class="code-title">gym_er_plan.txt</div>
+                <pre><code>1. Nouns -> entities (key underlined = _x_)
+   MEMBER     (_member_no_, name, phone)
+   CLASS      (_code_, title, room)
+   INSTRUCTOR (_staff_no_, name)
+   BRANCH     (_name_, town)
+
+2. Verbs -> relationships, with cardinality
+   INSTRUCTOR --1-- &lt;LEADS&gt;   --N-- CLASS     (one instructor leads many classes)
+   MEMBER     --M-- &lt;BOOKS&gt;   --N-- CLASS     attribute on the diamond: date
+   MEMBER     --N-- &lt;BELONGS&gt; --1-- BRANCH    (a home branch)
+
+3. Check: every entity has a key, every diamond has a verb
+   and a cardinality, "date" sits on BOOKS (it's a fact about
+   that member + that class), not on MEMBER or CLASS.</code></pre>
+            </div>
+            <p>Then draw it: 4 rectangles, ovals hanging off each one (keys underlined), 3 diamonds on the lines between them, with <b>1/N/M</b> written at each end and a <i>date</i> oval on BOOKS.</p>
+
+            <h3 id="sec-q1-asked">Asked so far</h3>
+                <p>The answers below are the entities, relationships and cardinalities to draw.</p>
+                <ul>
+                    <li><b>(2025)</b> TV series. SERIES(<u>name</u>, creator). EPISODE is <b>weak</b> (number, title, director, first_aired), with key = series + number, and SERIES 1:N EPISODE through a double diamond. CHARACTER(name), with SERIES 1:N CHARACTER. CHARACTER M:N EPISODE (appears in). ACTOR(<u>name</u>) 1:N CHARACTER (plays), since each character has one actor</li>
+                    <li><b>(2024)</b> University. MODULE(<u>code</u>, title, credits), LECTURER(<u>staff_no</u>, name, office), STUDENT(<u>id</u>, name, dob). LECTURER M:N MODULE (teaches, attribute <b>semester</b>). STUDENT M:N MODULE (takes, attribute <b>semester</b>). LECTURER 1:N STUDENT (mentors)</li>
+                    <li><b>(2023, used in Lecture 16)</b> Travel. TRAVELLER(<u>id</u>, name, dob), TRIP(<u>trip_id</u>), LOCATION(<u>id</u>, name, country). TRAVELLER M:N TRIP (participates). TRIP M:N LOCATION (involves), with <b>sequence number and date on the relationship</b>. TRAVELLER M:N LOCATION (rates), with <b>score on the relationship</b>. Lecture 16's annotations point out exactly those two</li>
+                    <li><b>(2022)</b> Airline. AIRPORT(<u>code</u>). SERVICE(<u>code</u>, dep_time, arr_time, capacity), with two relationships to AIRPORT, <b>origin</b> and <b>destination</b>, each N:1. FLIGHT is a weak entity (service + date), since services don't run daily. CUSTOMER(<u>cust_no</u>, first, last, phone, email). BOOKING(<u>booking_code</u>, seats), linked CUSTOMER 1:N BOOKING and FLIGHT 1:N BOOKING</li>
+                    <li><b>(2021)</b> Lapland. FAMILY(<u>id</u>, name, address, number of children) N:1 COUNTRY. CHILD(<u>id</u>, first, last, dob, gender, niceness) N:1 FAMILY. CHILD M:N PRESENT (wants). PRESENT(<u>code</u>, name, description) M:N COUNTRY (available in), with <b>price on the relationship</b>. Part (ii) asked for the tables too: each M:N becomes its own table, e.g. wants(child_id, product_code) and available(product_code, country, price)</li>
+                </ul>
+
+            <h3 id="sec-q1-could">Could also be asked</h3>
+                <ul>
+                    <li><b>The hotels database</b> (Practical 8's homework, so very likely). HOTEL(<u>hotel_num</u>, name, city) 1:N ROOM (room_num, type, price). ROOM is weak, since room_num is only unique within a hotel, so key = hotel + room_num. GUEST(<u>guest_num</u>, name, address) M:N ROOM through <b>BOOKS</b>, with arr_date and dep_date on the diamond. <b>Weakness</b> the sheet asks about: bookings' key is (hotel_num, guest_num), so a guest can only ever book a hotel <b>once</b>. A booking number (as on the 2023 paper) or arr_date in the key fixes it</li>
+                    <li><b>The movies database:</b> MOVIE M:N ACTOR (castings, attribute ord). ACTOR 1:N MOVIE as <b>director</b>, since directors are stored in actors</li>
+                    <li><b>The friends database:</b> PERSON M:N PERSON through <b>knows</b> (reflexive). Food is a <b>multivalued</b> attribute of PERSON, which is why it became its own likes table</li>
+                    <li><b>A ternary relationship:</b> a doctor treats a patient using a medicine, so one diamond touches 3 entities (Lecture 11)</li>
+                    <li><b>1:1:</b> an employee manages a department, with start_date on MANAGES (Lecture 14)</li>
+                    <li><b>Reflexive:</b> an employee supervises employees (1:N, Lecture 14)</li>
+                    <li><b>Composite / derived / multivalued attributes:</b> full name &rarr; first + last, age derived from dob, a department's several locations</li>
+                    <li><b>Turn your ER into tables:</b> each entity becomes a table. A 1:N relationship becomes a foreign key on the N side. An M:N becomes its own table, keyed on both foreign keys plus any relationship attributes. A weak entity's key includes its owner's key</li>
+                </ul>
 
     </section>
 
     <section class="note-section" id="sec-q2">
 
-        <h2>Q2 - One Table (DDL and DML)</h2>
-            <p>Easy marks, 3 each. Know the syntax off by heart. See <a href="../week_5/13_october_2026.html">Lecture 6</a></p>
-            <div class="code-block">
-                <div class="code-title">q2_patterns.sql</div>
-                <pre><code>CREATE TABLE trips (
-    id INTEGER PRIMARY KEY,
-    title VARCHAR(100) NOT NULL,
-    dep_date DATE,
-    length INTEGER,
-    places INTEGER,
-    price DECIMAL(7,2)
+        <h2>Q2 - Normalisation and CREATE TABLE (20 marks)</h2>
+            <p>From Lectures <a href="../week_10/18_november_2026.html">12</a> and <a href="../week_11/24_november_2026.html">13</a> (normal forms) and <a href="../week_5/13_october_2026.html">6</a> (CREATE TABLE). <b>Never on an old paper</b>: the only example is in Lecture 16. You get one wide table and some facts. You say its normal form, decompose it to 3NF and write CREATE TABLE for each new table, choosing the data types yourself (no data needed).</p>
+            <p><b>Method: find the key &rarr; write every dependency X &rarr; Y &rarr; anything depending on PART of the key is a partial dependency (breaks 2NF) &rarr; anything depending on a NON-key column is a transitive dependency (breaks 3NF) &rarr; give each determinant its own table &rarr; keep a link table for the original key.</b></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Form</th><th>Rule</th><th>Broken by</th></tr></thead>
+                    <tr><td>1NF</td><td>Every value atomic, no repeating groups, rows identifiable by a key ("the key")</td><td>A list in a cell, or Actor1, Actor2, Actor3 columns</td></tr>
+                    <tr><td>2NF</td><td>1NF + no <b>partial</b> dependencies ("the whole key")</td><td>A column depending on only part of a composite key</td></tr>
+                    <tr><td>3NF</td><td>2NF + no <b>transitive</b> dependencies ("and nothing but the key")</td><td>key &rarr; A &rarr; B, where A isn't a key</td></tr>
+                </table>
+            </div>
+            <p><b>X &rarr; Y</b> (functional dependency) means: two rows that agree on X always agree on Y. A table with a <b>single-column key can't have a partial dependency</b>, so it's automatically 2NF once it's 1NF.</p>
+
+            <h3>Asked so far (Lecture 16's example)</h3>
+                <p><code>(student_id, student_name, course_code, course_title, instructor_id, instructor_name, room, fee)</code>. Each course is taught by one instructor, and the fee depends only on the course.</p>
+                <div class="code-block">
+                    <div class="code-title">lecture16_normalise.txt</div>
+                    <pre><code>Key: one row per student per course -> (student_id, course_code)
+
+Dependencies:
+  student_id    -> student_name                          (part of key)
+  course_code   -> course_title, instructor_id, fee, room (part of key)
+  instructor_id -> instructor_name               (non-key -> non-key)
+
+Normal form: values are atomic and there's a key, so 1NF.
+  student_name depends on only part of the key  -> NOT 2NF.
+  So the table is in 1NF.
+
+2NF: split out the partial dependencies
+  Students(student_id, student_name)
+  Courses(course_code, course_title, instructor_id, instructor_name, room, fee)
+  Enrolments(student_id, course_code)
+
+3NF: course_code -> instructor_id -> instructor_name is transitive
+  Courses(course_code, course_title, instructor_id, room, fee)
+  Instructors(instructor_id, instructor_name)
+
+Check: every non-key column depends on the key, the whole key
+and nothing but the key. Joining the 4 tables gives back the
+original table.</code></pre>
+                </div>
+                <p>Room isn't mentioned in the facts, so <b>state your assumption</b> (here: each course has one room).</p>
+                <div class="code-block">
+                    <div class="code-title" id="sec-q2-create">lecture16_tables.sql</div>
+                    <pre><code>CREATE TABLE instructors (
+    instructor_id   INTEGER NOT NULL,
+    instructor_name VARCHAR(50) NOT NULL,
+    PRIMARY KEY (instructor_id)
 );
 
-INSERT INTO trips VALUES
-    (1, 'Treasures of Sicily', '2026-07-04', 7, 30, 1299.99),
-    (2, 'Rome in a Weekend', '2026-09-12', 3, 20, 549.00),
-    (3, 'Lakes of Kerry', '2027-01-01', 5, 25, 799.50);
+CREATE TABLE courses (
+    course_code   CHAR(6) NOT NULL,
+    course_title  VARCHAR(80) NOT NULL,
+    instructor_id INTEGER NOT NULL,
+    room          VARCHAR(10),
+    fee           DECIMAL(7,2),
+    PRIMARY KEY (course_code),
+    FOREIGN KEY (instructor_id) REFERENCES instructors(instructor_id)
+);
 
-UPDATE trips
-SET price = price * 2
-WHERE dep_date BETWEEN '2026-07-01' AND '2026-07-31';
+CREATE TABLE students (
+    student_id   CHAR(9) NOT NULL,
+    student_name VARCHAR(50) NOT NULL,
+    PRIMARY KEY (student_id)
+);
 
-DELETE FROM trips
-WHERE dep_date &lt; '2024-01-01';
+CREATE TABLE enrolments (
+    student_id  CHAR(9) NOT NULL,
+    course_code CHAR(6) NOT NULL,
+    PRIMARY KEY (student_id, course_code),
+    FOREIGN KEY (student_id)  REFERENCES students(student_id),
+    FOREIGN KEY (course_code) REFERENCES courses(course_code)
+);</code></pre>
+                </div>
+                <p>Create the referenced table <b>before</b> the one with the foreign key.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Type</th><th>Use for</th></tr></thead>
+                        <tr><td><code>INTEGER</code> / <code>INT</code></td><td>ids, counts, years</td></tr>
+                        <tr><td><code>CHAR(n)</code></td><td>exactly n characters: codes like student numbers (shorter ones get padded)</td></tr>
+                        <tr><td><code>VARCHAR(n)</code></td><td>up to n characters: names, titles, addresses</td></tr>
+                        <tr><td><code>DATE</code></td><td>dates, written <code>'YYYY-MM-DD'</code></td></tr>
+                        <tr><td><code>DECIMAL(p,s)</code></td><td>money: <code>DECIMAL(7,2)</code> = up to 99999.99</td></tr>
+                        <tr><td><code>FLOAT</code></td><td>scores, ratings</td></tr>
+                    </table>
+                </div>
+                <p>Constraints (Lecture 13's exercise): <b>PRIMARY KEY</b> (composite for link tables), <b>FOREIGN KEY ... REFERENCES</b>, <b>NOT NULL</b> on anything required.</p>
 
-SELECT *
-FROM presents
-WHERE occasion = 'birthday'
-ORDER BY price_limit DESC;</code></pre>
+            <h3>E.G. A flat bookings sheet</h3>
+            <p><code>(guest_num, guest_name, guest_address, hotel_num, hotel_name, city, room_num, room_type, price, arr_date, dep_date)</code>. One row per stay. A room number is only unique within its hotel. Price depends on the room.</p>
+            <div class="code-block">
+                <div class="code-title">bookings_normalise.txt</div>
+                <pre><code>Key: (guest_num, hotel_num, arr_date)
+Dependencies:
+  guest_num            -> guest_name, guest_address  (part of key: breaks 2NF)
+  hotel_num            -> hotel_name, city           (part of key: breaks 2NF)
+  (hotel_num, room_num)-> room_type, price           (non-key room_num: breaks 3NF)
+  key                  -> room_num, dep_date
+
+Normal form: 1NF (atomic, has a key, but has partial dependencies)
+
+3NF tables:
+  guests(guest_num, guest_name, guest_address)
+  hotels(hotel_num, hotel_name, city)
+  rooms(hotel_num, room_num, room_type, price)
+  bookings(guest_num, hotel_num, arr_date, room_num, dep_date)
+
+Check: that's the practicals' hotels database, with arr_date
+added to the bookings key so a guest can book a hotel twice.</code></pre>
             </div>
-            <p>Increase by 5% = <code>SET rating = rating * 1.05</code>. Dates are always <code>'YYYY-MM-DD'</code> in quotes.</p>
-            
-            <aside class="callout">
-                <span class="callout-title">2025 had a design part (8 marks)</span>
-                <p>"Add customers who book trips". A customer can book many trips and a trip has many customers, so it's <b>M:N</b>: make a <code>customers(id, name, address)</code> table and a <b>link table</b> <code>bookings(customer_id, trip_id)</code> with both as the key, and each one a foreign key to its table.</p>
-            </aside>
+
+            <h3>Related old-paper parts (the CREATE TABLE half)</h3>
+                <ul>
+                    <li><b>(2025)</b> trips(id, title, dep_date, length, places, price): <code>id INTEGER PRIMARY KEY, title VARCHAR(100) NOT NULL, dep_date DATE, length INTEGER, places INTEGER, price DECIMAL(7,2)</code>. Part (iv) is the same skill as normalisation: customers and trips are <b>M:N</b>, so add customers(id, name, address) and a link table bookings(customer_id, trip_id), keyed on both, each a foreign key</li>
+                    <li><b>(2024)</b> presents(id, recipient, occasion, occ_date, price_limit): <code>INTEGER</code>, <code>VARCHAR</code>, <code>VARCHAR</code>, <code>DATE</code>, <code>DECIMAL(7,2)</code>, PRIMARY KEY (id)</li>
+                    <li><b>(2023)</b> reviews(id, name, city, country, review_date, category, rating): category <code>INTEGER</code> (1 to 6), rating <code>FLOAT</code> (0 to 10)</li>
+                    <li><b>(2022)</b> exams(module_code, title, exam_date, start_time, duration, venue, num_students): key = module_code. Duration in hours as <code>DECIMAL(3,1)</code></li>
+                </ul>
+
+            <h3 id="sec-q2-could">Could also be asked</h3>
+                <ul>
+                    <li><b>A UNF table</b> (a list in a cell, like Lecture 13's Actors column): it's <b>not even 1NF</b>. Split it to one row per value, then carry on</li>
+                    <li><b>A table that's already 2NF:</b> a single-column key with no partial dependencies, but a transitive one (e.g. movie &rarr; director &rarr; director_country, Lecture 13). Answer "2NF", then split out Directors</li>
+                    <li><b>A table that's already 3NF:</b> say so, and justify it by showing every column depends only on the key</li>
+                    <li><b>List the functional dependencies</b> of a table, or explain what X &rarr; Y means</li>
+                    <li><b>Candidate vs primary key:</b> candidate = unique and minimal. Primary = the candidate the designer picks. <b>Natural</b> key (student number, EirCode) vs <b>surrogate</b> (a made-up auto-increment id)</li>
+                    <li><b>Why normalise?</b> "One fact in one place": no redundancy, so you can't update a fact in one row and not another, and you use less storage</li>
+                    <li><b>BCNF:</b> a stricter 3NF, where every determinant must be a candidate key. Just know the name</li>
+                    <li><b>Constraints in your CREATE TABLE:</b> composite primary keys, foreign keys, NOT NULL</li>
+                </ul>
 
     </section>
 
     <section class="note-section" id="sec-q3">
 
-        <h2>Q3 - Queries (the big one)</h2>
-            <p>The same handful of patterns come up every year. If you can do these, you can do Q3:</p>
+        <h2>Q3 - SELECT Queries (30 marks)</h2>
+            <p>From Lectures <a href="../week_4/6_october_2026.html">5</a>, <a href="../week_6/20_october_2026.html">7</a>, <a href="../week_7/27_october_2026.html">8</a>, <a href="../week_8/3_november_2026.html">9</a> and <a href="../week_9/10_november_2026.html">10</a>. Queries were Q3 on <b>every paper</b>. This year it's <b>7 queries worth 2, 3, 5, 4, 4, 6, 6</b> on <b>a database from the practicals</b>.</p>
+            <p><b>Method: (1) find the tables and how they join (key = foreign key), (2) FROM + JOIN ... ON, (3) WHERE, (4) GROUP BY if it says "each / per / number of / total / average", with HAVING for conditions on groups, (5) SELECT the columns, (6) ORDER BY.</b></p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Marks</th><th>Likely type</th></tr></thead>
+                    <tr><td>2-3</td><td>One table: WHERE, LIKE, BETWEEN, ORDER BY, COUNT</td></tr>
+                    <tr><td>4-5</td><td>A join, or GROUP BY + HAVING</td></tr>
+                    <tr><td>6</td><td>Subquery, NOT IN ("never / did not"), biggest per group, pairs (self join), "available on a date"</td></tr>
+                </table>
+            </div>
+            <p><b>Traps:</b></p>
             <ul>
-                <li><b>Join + filter + ORDER BY</b> (often 2 sort keys, one DESC). Use <code>DISTINCT</code> if they say "each hotel should appear at most once". See <a href="../week_6/20_october_2026.html">Lecture 7</a> and <a href="../week_7/27_october_2026.html">Lecture 8</a></li>
-                <li><b>GROUP BY + HAVING</b> - "for each city/year... only those with at least 1000". See <a href="../week_4/6_october_2026.html">Lecture 5</a></li>
-                <li><b>Biggest/smallest</b> - sometimes "do not use MAX", so use <code>&gt;= ALL</code> or ORDER BY + LIMIT 1</li>
-                <li><b>Pairs</b> - self join the table to itself, with <code>a.id &lt; b.id</code> so each pair only shows once</li>
-                <li><b>"Did NOT..."</b> - <code>NOT IN (subquery)</code>. See <a href="../week_9/10_november_2026.html">Lecture 10</a></li>
-                <li><b>Compare to an aggregate</b> - per capita GNP bigger than the English-speaking average: subquery that works out the average</li>
-                <li><b>Dates</b> - a month is a BETWEEN, and two bookings <b>overlap</b> if each one starts before the other ends</li>
+                <li>No aggregates in WHERE (<code>WHERE price = MIN(price)</code> is an error). Use a subquery or HAVING</li>
+                <li>Pairs: join the table to itself with <code>a.id &lt; b.id</code> so each pair shows once</li>
+                <li>"At most once" = <code>DISTINCT</code></li>
+                <li>Dates are strings <code>'YYYY-MM-DD'</code>. A month = <code>BETWEEN '2026-11-01' AND '2026-11-30'</code></li>
+                <li>Two stays overlap if each starts before the other ends. Someone is in on night N if <code>arr_date &lt;= N AND N &lt; dep_date</code></li>
+                <li>SQLite has <b>no ALL</b>: for "biggest without MAX" use <code>ORDER BY ... DESC LIMIT 1</code> or <code>NOT EXISTS</code></li>
+                <li>Integer division: <code>3/4</code> is 0 in SQLite, so multiply by <code>1.0</code> first</li>
             </ul>
-            <div class="code-block">
-                <div class="code-title">q3_patterns.sql</div>
-                <pre><code>-- Largest city WITHOUT using MAX (2025)
-SELECT name
-FROM cities
-WHERE population &gt;= ALL (SELECT population FROM cities);
 
--- Pairs of cities with the same name in different countries (2025)
-SELECT c1.name, c1.country_code, c2.country_code
-FROM cities AS c1 JOIN cities AS c2
-    ON c1.name = c2.name AND c1.country_code &lt; c2.country_code;
+            <h3 id="sec-q3-predict">Which database? (prediction: hotels)</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Database (practical)</th><th>Tables</th><th>Evidence</th></tr></thead>
+                        <tr><td><b>hotels (08)</b></td><td>hotels, rooms, bookings, guests</td><td><b>Most likely.</b> Both Q3 examples in Lecture 16 are hotels queries, right next to the 2,3,5,4,4,6,6 slide. It's the last practical, and its worksheet has 27 queries plus the ER homework</td></tr>
+                        <tr><td><b>movies (06, 07)</b></td><td>movies, actors, castings</td><td><b>Runner-up.</b> Two whole practicals, and it was Q3 in 2022 and 2024</td></tr>
+                        <tr><td>friends (05)</td><td>persons, knows, likes</td><td>Used in Lecture 7's join examples. Good for self-join questions</td></tr>
+                        <tr><td>students (01, 04)</td><td>one table</td><td>Too simple for 6-mark joins</td></tr>
+                        <tr><td>countries (02, 03)</td><td>one table</td><td>Too simple for 6-mark joins (not the 3-table world database from 2021/2025)</td></tr>
+                    </table>
+                </div>
+                <div class="code-block">
+                    <div class="code-title">practical_schemas.txt</div>
+                    <pre><code>hotels.sqlite (Practical 8)
+  hotels(hotel_num, hotel_name, city)                    key hotel_num
+  rooms(room_num, hotel_num, room_type, price)           key (room_num, hotel_num)
+  bookings(hotel_num, guest_num, arr_date, dep_date, room_num)
+                                                         key (hotel_num, guest_num)
+  guests(guest_num, guest_name, guest_address)           key guest_num
+  room_type is 'Single', 'Double' or 'Twin'. No booking_num (the 2023 paper had one)
 
--- Films from 1961 NOT starring Gregory Peck (2024)
-SELECT title, score
-FROM movies
-WHERE yr = 1961
-AND id NOT IN (SELECT c.movieid
-               FROM castings AS c JOIN actors AS a ON c.actorid = a.id
-               WHERE a.name = 'Gregory Peck');
+movies.sqlite (Practicals 6, 7)
+  movies(id, title, yr, score, votes, director)  director -> actors.id
+  actors(id, name)
+  castings(movieid, actorid, ord)
 
--- "Good" years: 10 or more films scoring 7.5+ (2024)
+friends.sqlite (Practical 5)
+  persons(person_id, first_name, last_name, birth_date, street, town, county)
+  knows(person_id, friend_id)
+  likes(person_id, food)
+
+students.sqlite (Practicals 1, 4)
+  students(id_number, first_name, last_name, date_of_birth, hometown, course, points)
+
+countries.sqlite (Practicals 2, 3)
+  countries(name, region, area, population, gdp)</code></pre>
+                </div>
+
+            <h3 id="sec-q3-asked">Asked so far</h3>
+                <p><b>Lecture 16 / 2023 - hotels</b> (2023 schema, which has a booking_num)</p>
+                <div class="code-block">
+                    <div class="code-title">hotels_2023.sql</div>
+                    <pre><code>-- (i) Dublin hotels with a double room from 100 to 200, each once
+SELECT DISTINCT h.hotel_name
+FROM hotels AS h JOIN rooms AS r ON h.hotel_num = r.hotel_num
+WHERE h.city = 'Dublin' AND r.room_type = 'double'
+  AND r.price BETWEEN 100 AND 200;
+
+-- (ii) Galway hotels whose cheapest single is over 250
+SELECT h.hotel_name
+FROM hotels AS h JOIN rooms AS r ON h.hotel_num = r.hotel_num
+WHERE h.city = 'Galway' AND r.room_type = 'single'
+GROUP BY h.hotel_num, h.hotel_name
+HAVING MIN(r.price) &gt; 250;
+
+-- (iii) James Bond's Cork bookings in July 2023 (Lecture 16's answer)
+SELECT h.hotel_name AS "Hotel", b.arr_date AS "Arriving", b.dep_date AS "Departing"
+FROM guests AS g
+  JOIN bookings AS b ON g.guest_num = b.guest_num
+  JOIN hotels AS h ON b.hotel_num = h.hotel_num
+WHERE g.guest_name = 'James Bond' AND h.city = 'Cork'
+  AND b.arr_date BETWEEN '2023-07-01' AND '2023-07-31'
+ORDER BY b.arr_date;
+
+-- (iv) per city: number of singles and average price, 1000+ only
+SELECT h.city, COUNT(*), AVG(r.price)
+FROM hotels AS h JOIN rooms AS r ON h.hotel_num = r.hotel_num
+WHERE r.room_type = 'single'
+GROUP BY h.city
+HAVING COUNT(*) &gt;= 1000
+ORDER BY COUNT(*) DESC;
+
+-- (v) Galway doubles free on the night of 31 Dec 2023 (Lecture 16's answer,
+--     plus the Galway filter it left out)
+SELECT h.hotel_name, r.price
+FROM hotels AS h JOIN rooms AS r ON h.hotel_num = r.hotel_num
+WHERE h.city = 'Galway' AND r.room_type = 'double'
+  AND (r.hotel_num, r.room_num) NOT IN
+      (SELECT hotel_num, room_num FROM bookings
+       WHERE arr_date &lt;= '2023-12-31' AND '2023-12-31' &lt; dep_date);
+
+-- (vi) pairs of overlapping bookings, same hotel, same guest
+SELECT h.hotel_name, g.guest_name,
+       b1.arr_date, b1.dep_date, b2.arr_date, b2.dep_date
+FROM bookings AS b1
+  JOIN bookings AS b2 ON b1.hotel_num = b2.hotel_num
+                     AND b1.guest_num = b2.guest_num
+                     AND b1.booking_num &lt; b2.booking_num
+  JOIN hotels AS h ON b1.hotel_num = h.hotel_num
+  JOIN guests AS g ON b1.guest_num = g.guest_num
+WHERE b1.arr_date &lt; b2.dep_date AND b2.arr_date &lt; b1.dep_date;</code></pre>
+                </div>
+                <p>Lecture 16 joins with <code>A JOIN B JOIN C ON cond1 AND cond2</code>. That works too, but one ON per join is clearer.</p>
+
+                <p><b>2024 and 2022 - movies</b></p>
+                <div class="code-block">
+                    <div class="code-title">movies_past.sql</div>
+                    <pre><code>-- 2024 (i) 1950s films scoring 8.5+, alphabetically
+SELECT title FROM movies
+WHERE yr BETWEEN 1950 AND 1959 AND score &gt;= 8.5
+ORDER BY title;
+
+-- 2024 (ii) Charlton Heston's films, chronologically
+SELECT m.title
+FROM movies AS m
+  JOIN castings AS c ON m.id = c.movieid
+  JOIN actors AS a ON c.actorid = a.id
+WHERE a.name = 'Charlton Heston'
+ORDER BY m.yr;
+
+-- 2024 (iii) "good" years 1960-2000: 10+ films scoring 7.5+
 SELECT yr, COUNT(*)
 FROM movies
 WHERE yr BETWEEN 1960 AND 2000 AND score &gt;= 7.5
 GROUP BY yr
 HAVING COUNT(*) &gt;= 10;
 
--- Overlapping bookings for the same guest in the same hotel (2023)
-SELECT h.hotel_name, g.guest_name, b1.arr_date, b1.dep_date, b2.arr_date, b2.dep_date
+-- 2024 (iv) pairs of Johns who co-starred, and how often
+SELECT a1.name, a2.name, COUNT(*)
+FROM castings AS c1
+  JOIN castings AS c2 ON c1.movieid = c2.movieid AND c1.actorid &lt; c2.actorid
+  JOIN actors AS a1 ON c1.actorid = a1.id
+  JOIN actors AS a2 ON c2.actorid = a2.id
+WHERE a1.name LIKE 'John %' AND a2.name LIKE 'John %'
+GROUP BY a1.id, a2.id, a1.name, a2.name;
+
+-- 2024 (v) 1961 films without Peck, Hepburn or Grant
+SELECT title, score FROM movies
+WHERE yr = 1961
+  AND id NOT IN (SELECT c.movieid
+                 FROM castings AS c JOIN actors AS a ON c.actorid = a.id
+                 WHERE a.name IN ('Gregory Peck', 'Audrey Hepburn', 'Cary Grant'));
+
+-- 2024 (vi) John Travolta's best and worst film
+SELECT title, yr, score FROM movies
+WHERE id IN (SELECT c.movieid FROM castings AS c JOIN actors AS a ON c.actorid = a.id
+             WHERE a.name = 'John Travolta')
+  AND (score = (SELECT MAX(m.score) FROM movies AS m
+                  JOIN castings AS c ON m.id = c.movieid
+                  JOIN actors AS a ON c.actorid = a.id
+                WHERE a.name = 'John Travolta')
+    OR score = (SELECT MIN(m.score) FROM movies AS m
+                  JOIN castings AS c ON m.id = c.movieid
+                  JOIN actors AS a ON c.actorid = a.id
+                WHERE a.name = 'John Travolta'));
+
+-- 2022 (i) the cast of Gone with the Wind
+SELECT a.name
+FROM actors AS a
+  JOIN castings AS c ON a.id = c.actorid
+  JOIN movies AS m ON c.movieid = m.id
+WHERE m.title = 'Gone with the Wind';
+
+-- 2022 (ii) actors in at least ten films
+SELECT a.name
+FROM actors AS a JOIN castings AS c ON a.id = c.actorid
+GROUP BY a.id, a.name
+HAVING COUNT(*) &gt;= 10;
+
+-- 2022 (iii) same year as Citizen Kane, better score
+SELECT title FROM movies
+WHERE yr = (SELECT yr FROM movies WHERE title = 'Citizen Kane')
+  AND score &gt; (SELECT score FROM movies WHERE title = 'Citizen Kane');
+
+-- 2022 (iv) trios of actors together in 3+ films
+SELECT a1.name, a2.name, a3.name
+FROM castings AS c1
+  JOIN castings AS c2 ON c1.movieid = c2.movieid AND c1.actorid &lt; c2.actorid
+  JOIN castings AS c3 ON c2.movieid = c3.movieid AND c2.actorid &lt; c3.actorid
+  JOIN actors AS a1 ON c1.actorid = a1.id
+  JOIN actors AS a2 ON c2.actorid = a2.id
+  JOIN actors AS a3 ON c3.actorid = a3.id
+GROUP BY a1.id, a2.id, a3.id, a1.name, a2.name, a3.name
+HAVING COUNT(*) &gt;= 3;
+
+-- 2022 (v) worst film(s) of each year, ties included
+SELECT m.yr, m.title
+FROM movies AS m
+  JOIN (SELECT yr, MIN(score) AS worst FROM movies GROUP BY yr) AS w
+    ON m.yr = w.yr AND m.score = w.worst
+ORDER BY m.yr;
+
+-- 2022 (vi) 6+ films and never in a bad one (score under 5)
+SELECT a.name
+FROM actors AS a JOIN castings AS c ON a.id = c.actorid
+WHERE a.id NOT IN (SELECT c2.actorid
+                   FROM castings AS c2 JOIN movies AS m ON c2.movieid = m.id
+                   WHERE m.score &lt; 5)
+GROUP BY a.id, a.name
+HAVING COUNT(*) &gt;= 6;</code></pre>
+                </div>
+
+                <p><b>2025 and 2021 - world</b> (cities, countries, country_languages: <b>not</b> a practicals database, but the same skills)</p>
+                <div class="code-block">
+                    <div class="code-title">world_past.sql</div>
+                    <pre><code>-- 2025 (i) languages of India and their percentages
+SELECT l.language, l.percentage
+FROM countries AS c JOIN country_languages AS l ON c.code = l.country_code
+WHERE c.name = 'India';
+
+-- 2025 (ii) cities of 5 million+, by continent, then country population
+SELECT ci.name, co.name, co.continent
+FROM cities AS ci JOIN countries AS co ON ci.country_code = co.code
+WHERE ci.population &gt;= 5000000
+ORDER BY co.continent, co.population DESC;
+
+-- 2025 (iii) the biggest city, without MAX on the SELECT line
+SELECT name FROM cities
+ORDER BY population DESC
+LIMIT 1;
+
+-- 2025 (iv) cities with the same name in different countries, each pair once
+SELECT c1.name, c1.country_code, c2.country_code
+FROM cities AS c1
+  JOIN cities AS c2 ON c1.name = c2.name AND c1.country_code &lt; c2.country_code;
+
+-- 2025 (v) per capita GNP above the English-speaking countries' overall figure
+SELECT name, gnp * 1.0 / population
+FROM countries
+WHERE population &gt; 0
+  AND gnp * 1.0 / population &gt;
+      (SELECT SUM(c.gnp) * 1.0 / SUM(c.population)
+       FROM countries AS c JOIN country_languages AS l ON c.code = l.country_code
+       WHERE l.language = 'English' AND l.is_official = 'T');
+
+-- 2025 (vi) languages with 20 million+ speakers, most first
+SELECT l.language, SUM(c.population * l.percentage / 100) AS speakers
+FROM countries AS c JOIN country_languages AS l ON c.code = l.country_code
+GROUP BY l.language
+HAVING SUM(c.population * l.percentage / 100) &gt;= 20000000
+ORDER BY speakers DESC;
+
+-- 2021 (i) countries where 25%+ speak French
+SELECT c.name
+FROM countries AS c JOIN country_languages AS l ON c.code = l.country_code
+WHERE l.language = 'French' AND l.percentage &gt;= 25;
+
+-- 2021 (ii) per continent, the number of cities over 5 million
+SELECT co.continent, COUNT(*)
+FROM cities AS ci JOIN countries AS co ON ci.country_code = co.code
+WHERE ci.population &gt; 5000000
+GROUP BY co.continent;
+
+-- 2021 (iv) the most populous capital (capital = a city id)
+SELECT ci.name
+FROM countries AS co JOIN cities AS ci ON co.capital = ci.id
+ORDER BY ci.population DESC
+LIMIT 1;
+
+-- 2021 (v) languages at 15%+ in 3+ countries, in each of 3+ continents
+SELECT language
+FROM (SELECT l.language, co.continent
+      FROM country_languages AS l JOIN countries AS co ON l.country_code = co.code
+      WHERE l.percentage &gt;= 15
+      GROUP BY l.language, co.continent
+      HAVING COUNT(*) &gt;= 3) AS per_continent
+GROUP BY language
+HAVING COUNT(*) &gt;= 3;
+
+-- 2021 (vi) best and worst life expectancy in each continent
+SELECT c.continent, c.name, c.life_expectancy
+FROM countries AS c
+  JOIN (SELECT continent, MAX(life_expectancy) AS hi, MIN(life_expectancy) AS lo
+        FROM countries GROUP BY continent) AS x
+    ON c.continent = x.continent
+   AND (c.life_expectancy = x.hi OR c.life_expectancy = x.lo)
+ORDER BY c.continent;</code></pre>
+                </div>
+                <p>2021 (iii) is 2025 (vi) without the HAVING.</p>
+
+                <p><b>Old Q2 SELECT parts</b> (the 2-3 mark style)</p>
+                <ul>
+                    <li><b>(2024)</b> January 2025 rows: <code>WHERE occ_date BETWEEN '2025-01-01' AND '2025-01-31'</code>. Birthdays by price: <code>WHERE occasion = 'birthday' ORDER BY price_limit DESC</code></li>
+                    <li><b>(2023)</b> Mid-range Dublin restaurants: <code>WHERE city = 'Dublin' AND category IN (3, 4) AND rating &gt;= 7.5</code>. Cork by category then rating: <code>ORDER BY category DESC, rating DESC</code></li>
+                    <li><b>(2022)</b> Per venue: <code>SELECT venue, MIN(exam_date), MAX(exam_date), SUM(num_students) ... GROUP BY venue</code></li>
+                    <li><b>(2021)</b> Under 10 on 25 Dec 2021: <code>WHERE dob &gt; '2011-12-25'</code>. Boys and girls: <code>SELECT gender, COUNT(*) FROM children GROUP BY gender</code></li>
+                </ul>
+
+            <h3 id="sec-q3-hotels">Could also be asked: hotels (Practical 8's queries)</h3>
+                <p>The practicals' schema: no booking_num. Room types are written 'Double' and so on, so match the data's capitals.</p>
+                <div class="code-block">
+                    <div class="code-title">hotels_practical8.sql</div>
+                    <pre><code>-- 1 Cork hotels
+SELECT * FROM hotels WHERE city = 'Cork';
+-- 2 guests living in Limerick, by name
+SELECT guest_name, guest_address FROM guests
+WHERE guest_address LIKE '%Limerick%' ORDER BY guest_name;
+-- 3 doubles under 130, cheapest first
+SELECT hotel_num, room_num FROM rooms
+WHERE room_type = 'Double' AND price &lt; 130 ORDER BY price;
+-- 4 bookings with no departure date
+SELECT * FROM bookings WHERE dep_date IS NULL;
+-- 5 how many hotels
+SELECT COUNT(*) FROM hotels;
+-- 6 per hotel id, rooms under 170
+SELECT hotel_num, COUNT(*) FROM rooms WHERE price &lt; 170 GROUP BY hotel_num;
+-- 7 per hotel name, rooms under 120
+SELECT h.hotel_name, COUNT(*)
+FROM hotels AS h JOIN rooms AS r ON h.hotel_num = r.hotel_num
+WHERE r.price &lt; 120
+GROUP BY h.hotel_num, h.hotel_name;
+-- 8 hotels with a double under 120
+SELECT COUNT(DISTINCT hotel_num) FROM rooms WHERE room_type = 'Double' AND price &lt; 120;
+-- 9, 10, 11 average price: overall, in Cork, doubles in Cork
+SELECT AVG(price) FROM rooms;
+SELECT AVG(r.price) FROM rooms AS r JOIN hotels AS h ON r.hotel_num = h.hotel_num
+WHERE h.city = 'Cork';
+SELECT AVG(r.price) FROM rooms AS r JOIN hotels AS h ON r.hotel_num = h.hotel_num
+WHERE h.city = 'Cork' AND r.room_type = 'Double';
+-- 12 November bookings per hotel (arrival in November)
+SELECT hotel_num, COUNT(*) FROM bookings
+WHERE arr_date BETWEEN '2026-11-01' AND '2026-11-30'
+GROUP BY hotel_num;
+-- 13 rooms in Hotel Splendide
+SELECT r.price, r.room_type
+FROM rooms AS r JOIN hotels AS h ON r.hotel_num = h.hotel_num
+WHERE h.hotel_name = 'Hotel Splendide';
+-- 14 Galway hotels and their room counts
+SELECT h.hotel_name, COUNT(*)
+FROM hotels AS h JOIN rooms AS r ON h.hotel_num = r.hotel_num
+WHERE h.city = 'Galway'
+GROUP BY h.hotel_num, h.hotel_name;
+-- 15 guests at Highland Suites arriving in January
+SELECT g.guest_name
+FROM guests AS g
+  JOIN bookings AS b ON g.guest_num = b.guest_num
+  JOIN hotels AS h ON b.hotel_num = h.hotel_num
+WHERE h.hotel_name = 'Highland Suites'
+  AND b.arr_date BETWEEN '2027-01-01' AND '2027-01-31';
+-- 16 pairs of different hotels with the same name
+SELECT h1.hotel_num, h2.hotel_num, h1.hotel_name
+FROM hotels AS h1
+  JOIN hotels AS h2 ON h1.hotel_name = h2.hotel_name AND h1.hotel_num &lt; h2.hotel_num;
+-- 17 guests in the Budget Hotel today, by checkout date
+SELECT g.guest_name
+FROM guests AS g
+  JOIN bookings AS b ON g.guest_num = b.guest_num
+  JOIN hotels AS h ON b.hotel_num = h.hotel_num
+WHERE h.hotel_name = 'Budget Hotel'
+  AND b.arr_date &lt;= DATE('now') AND DATE('now') &lt; b.dep_date
+ORDER BY b.dep_date;
+-- 18 guests booked in two cities for the same dates
+SELECT DISTINCT g.guest_name
 FROM bookings AS b1
-    JOIN bookings AS b2 ON b1.hotel_num = b2.hotel_num
-                       AND b1.guest_num = b2.guest_num
-                       AND b1.booking_num &lt; b2.booking_num
-    JOIN hotels AS h ON b1.hotel_num = h.hotel_num
-    JOIN guests AS g ON b1.guest_num = g.guest_num
-WHERE b1.arr_date &lt; b2.dep_date AND b2.arr_date &lt; b1.dep_date;</code></pre>
-            </div>
-            
-            <aside class="callout">
-                <span class="callout-title">Tip</span>
-                <p>7 marks each, so even a half-right query gets marks. Write the FROM/JOIN part first, then WHERE, then GROUP BY/ORDER BY.</p>
-            </aside>
+  JOIN bookings AS b2 ON b1.guest_num = b2.guest_num
+                     AND b1.arr_date = b2.arr_date AND b1.dep_date = b2.dep_date
+                     AND b1.hotel_num &lt; b2.hotel_num
+  JOIN hotels AS h1 ON b1.hotel_num = h1.hotel_num
+  JOIN hotels AS h2 ON b2.hotel_num = h2.hotel_num
+  JOIN guests AS g ON b1.guest_num = g.guest_num
+WHERE h1.city &lt;&gt; h2.city;
+-- 19 guests with more than 3 stays at a "Grand Hotel"
+SELECT g.guest_name
+FROM guests AS g
+  JOIN bookings AS b ON g.guest_num = b.guest_num
+  JOIN hotels AS h ON b.hotel_num = h.hotel_num
+WHERE h.hotel_name = 'Grand Hotel'
+GROUP BY g.guest_num, g.guest_name
+HAVING COUNT(*) &gt; 3;
+-- 20 Central Plaza occupancy on 1 Jan 2027 (bookings / rooms)
+SELECT (SELECT COUNT(*) FROM bookings AS b JOIN hotels AS h ON b.hotel_num = h.hotel_num
+        WHERE h.hotel_name = 'Central Plaza'
+          AND b.arr_date &lt;= '2027-01-01' AND '2027-01-01' &lt; b.dep_date) * 1.0
+     / (SELECT COUNT(*) FROM rooms AS r JOIN hotels AS h ON r.hotel_num = h.hotel_num
+        WHERE h.hotel_name = 'Central Plaza');
+-- 21 the guest with the most bookings in 2026
+SELECT g.guest_name, COUNT(*)
+FROM guests AS g JOIN bookings AS b ON g.guest_num = b.guest_num
+WHERE b.arr_date BETWEEN '2026-01-01' AND '2026-12-31'
+GROUP BY g.guest_num, g.guest_name
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+-- 22 the hotel with the most guests in 2026
+SELECT h.hotel_name, COUNT(DISTINCT b.guest_num)
+FROM hotels AS h JOIN bookings AS b ON h.hotel_num = b.hotel_num
+WHERE b.arr_date BETWEEN '2026-01-01' AND '2026-12-31'
+GROUP BY h.hotel_num, h.hotel_name
+ORDER BY COUNT(DISTINCT b.guest_num) DESC
+LIMIT 1;
+-- 23 pairs of guests at the same address
+SELECT g1.guest_name, g2.guest_name, g1.guest_address
+FROM guests AS g1
+  JOIN guests AS g2 ON g1.guest_address = g2.guest_address
+                   AND g1.guest_num &lt; g2.guest_num;
+-- 24 the 2026 day with the most arrivals
+SELECT arr_date, COUNT(*) FROM bookings
+WHERE arr_date BETWEEN '2026-01-01' AND '2026-12-31'
+GROUP BY arr_date
+ORDER BY COUNT(*) DESC
+LIMIT 1;
+-- 25 the longest stay in 2026, in nights
+SELECT MAX(JULIANDAY(dep_date) - JULIANDAY(arr_date)) FROM bookings
+WHERE arr_date BETWEEN '2026-01-01' AND '2026-12-31';
+-- 26 (and 27) free rooms in Hotel Splendide on the night of 1 Jan 2027
+SELECT r.room_num, r.price
+FROM rooms AS r JOIN hotels AS h ON r.hotel_num = h.hotel_num
+WHERE h.hotel_name = 'Hotel Splendide'
+  AND (r.hotel_num, r.room_num) NOT IN
+      (SELECT hotel_num, room_num FROM bookings
+       WHERE arr_date &lt;= '2027-01-01' AND '2027-01-01' &lt; dep_date);</code></pre>
+                </div>
+                <p>For 27, change the date to <code>'2026-12-06'</code>. Questions 12 and 15 don't give a year, so <b>say which one you assumed</b>. For 19, the practicals' bookings key (hotel_num, guest_num) allows only one booking per guest per hotel. More than 3 is only possible because several hotels share a name (that's question 16's point), so mention it.</p>
+
+            <h3 id="sec-q3-could">Could also be asked: the other practical databases</h3>
+                <div class="code-block">
+                    <div class="code-title">movies_practical7.sql</div>
+                    <pre><code>-- films by the director of Citizen Kane, chronologically
+SELECT title, yr FROM movies
+WHERE director = (SELECT director FROM movies WHERE title = 'Citizen Kane')
+ORDER BY yr;
+-- the best-scoring film(s)
+SELECT title, score FROM movies
+WHERE score = (SELECT MAX(score) FROM movies);
+-- films with both Humphrey Bogart and Katharine Hepburn (Lecture 9)
+SELECT c.movieid FROM castings AS c JOIN actors AS a ON a.id = c.actorid
+WHERE a.name = 'Humphrey Bogart'
+INTERSECT
+SELECT c.movieid FROM castings AS c JOIN actors AS a ON a.id = c.actorid
+WHERE a.name = 'Katharine Hepburn';
+-- the director with the most films
+SELECT director, COUNT(*) FROM movies
+GROUP BY director
+ORDER BY COUNT(*) DESC
+LIMIT 1;</code></pre>
+                </div>
+                <div class="code-block">
+                    <div class="code-title">friends_practical5.sql</div>
+                    <pre><code>-- people who like pizza (names, not just ids)
+SELECT p.first_name, p.last_name
+FROM persons AS p JOIN likes AS l ON p.person_id = l.person_id
+WHERE l.food = 'Pizza';
+-- people who know nobody
+SELECT first_name, last_name FROM persons
+WHERE person_id NOT IN (SELECT person_id FROM knows);
+-- mutual friends: A knows B and B knows A, each pair once
+SELECT k1.person_id, k1.friend_id
+FROM knows AS k1
+  JOIN knows AS k2 ON k1.person_id = k2.friend_id AND k1.friend_id = k2.person_id
+WHERE k1.person_id &lt; k1.friend_id;
+-- friends of friends of person '123456' (not themselves)
+SELECT DISTINCT k2.friend_id
+FROM knows AS k1 JOIN knows AS k2 ON k1.friend_id = k2.person_id
+WHERE k1.person_id = '123456' AND k2.friend_id &lt;&gt; '123456';
+-- pairs of people from the same county (Lecture 7)
+SELECT p1.first_name, p2.first_name, p1.county
+FROM persons AS p1
+  JOIN persons AS p2 ON p1.county = p2.county AND p1.person_id &lt; p2.person_id;</code></pre>
+                </div>
+                <div class="code-block">
+                    <div class="code-title">students_countries.sql</div>
+                    <pre><code>-- students with more points than average (Lecture 10)
+SELECT first_name, last_name FROM students
+WHERE points &gt; (SELECT AVG(points) FROM students);
+-- per course: number of students and average points, 10+ only
+SELECT course, COUNT(*), AVG(points) FROM students
+GROUP BY course HAVING COUNT(*) &gt;= 10;
+-- top student in each course
+SELECT s.course, s.first_name, s.last_name, s.points
+FROM students AS s
+  JOIN (SELECT course, MAX(points) AS best FROM students GROUP BY course) AS t
+    ON s.course = t.course AND s.points = t.best;
+-- population density in Europe, densest first (Lecture 5)
+SELECT name, population * 1.0 / area FROM countries
+WHERE region = 'Europe' ORDER BY population * 1.0 / area DESC;
+-- regions with over a billion people
+SELECT region, SUM(population) FROM countries
+GROUP BY region HAVING SUM(population) &gt; 1000000000;
+-- the biggest country in each region
+SELECT c.region, c.name
+FROM countries AS c
+  JOIN (SELECT region, MAX(area) AS big FROM countries GROUP BY region) AS m
+    ON c.region = m.region AND c.area = m.big;</code></pre>
+                </div>
 
     </section>
+
+    <section class="note-section" id="sec-other">
+
+        <h2>Less Likely / Could Still Come Up</h2>
+            <ul>
+                <li><b>INSERT, UPDATE, DELETE</b> (<a href="../week_5/13_october_2026.html">Lecture 6</a>) - the old Q2 (3 marks each), dropped from Lecture 16's format. <code>INSERT INTO t (a, b) VALUES (1, 'x');</code>, <code>UPDATE t SET price = price * 1.05 WHERE ...;</code>, <code>DELETE FROM t WHERE ...;</code>. No WHERE hits every row</li>
+                <li><b>Outer joins</b> (<a href="../week_6/20_october_2026.html">Lecture 7</a>) - LEFT JOIN keeps every row of the left table, e.g. hotels with no bookings show up with NULLs</li>
+                <li><b>NATURAL JOIN and CROSS JOIN</b> (Lecture 7) - a natural join matches same-named columns. A cross join pairs every row with every row (|R| &times; |S| rows)</li>
+                <li><b>(min, max) notation and role names</b> on ER diagrams (<a href="../week_11/25_november_2026.html">Lecture 14</a>)</li>
+                <li><b>BCNF</b> and normal forms past 3NF (Lecture 12) - there are 6, but most designs stop at 3</li>
+                <li><b>NULL</b> - test with <code>IS NULL</code>, never <code>= NULL</code></li>
+            </ul>
+
+    </section>
+
 
     <!-- SECTION TEMPLATE -->
     <!--
@@ -227,7 +904,7 @@ WHERE b1.arr_date &lt; b2.dep_date AND b2.arr_date &lt; b1.dep_date;</code></pre
 
     <div class="status-bar">
     <p class="status-bar-field">CS1106 - Winter Exam Revision</p>
-    <p class="status-bar-field">Winter Exams 2026</p>
+    <p class="status-bar-field">Winter Exams 2026 - Lecture 16 format</p>
     </div>
 </div>
 
